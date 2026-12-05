@@ -423,8 +423,14 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 </section>
 <section id="verify">
 <h2>5. Verify the Modifications</h2>
-<pre><code>grep -n -A 4 "rtw_coex_limited_wl" drivers/net/wireless/realtek/rtw88/coex.c
-grep -n -A 6 "RTW_CHIP_TYPE_8723D" drivers/net/wireless/realtek/rtw88/coex.c</code></pre>
+<pre><code># 1. Verify AMPDU clamp exception
+grep -n -A 8 "rtw_coex_limited_wl" drivers/net/wireless/realtek/rtw88/coex.c
+
+# 2. Verify BT idle/paused 100% Wi-Fi allocation
+grep -n -A 10 "rtw_coex_action_bt_idle" drivers/net/wireless/realtek/rtw88/coex.c
+
+# 3. Verify dynamic A2DP 2-slot PS-Null timing
+grep -n -A 22 "rtw_coex_action_bt_a2dp" drivers/net/wireless/realtek/rtw88/coex.c</code></pre>
 </section>
 <section id="build">
 <h2>6. Build and Install</h2>
@@ -438,6 +444,7 @@ sudo modprobe rtw88_8723de</code></pre>
 <h3>Verify Active Module</h3>
 <pre><code>modinfo -F filename rtw88_core
 sudo cat /sys/kernel/debug/ieee80211/phy*/rtw88/coex_info | grep -E "BT status|TDMA|Table"</code></pre>
+<p><em>Tip: If you cloned the repository, you can also run <code>./install_v6.sh --verify</code> (read-only) for a human-readable summary of the live antenna split and priority mode.</em></p>
 <h3>Rollback</h3>
 <pre><code>sudo rm -f /usr/lib/modules/$(uname -r)/updates/rtw88_core.ko*
 sudo depmod -a

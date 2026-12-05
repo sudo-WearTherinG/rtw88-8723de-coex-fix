@@ -26,7 +26,7 @@ chmod +x install_v6.sh
 
 ### Finding A: Starved TDMA Slice & Missing PS-Null Buffering (`rtw_coex_action_bt_a2dp`)
 - In stock `coex.c`, when `efuse->share_ant` is true and A2DP audio streams, `rtw_coex_action_bt_a2dp()` selects `TDMA case-13/14` (`51 08 03 10 54/55`) with `Table 9/12`.
-- Byte 1 (`0x08`) restricts Wi-Fi to the minimum possible airtime slice (~16%), while Byte 0 (`0x51`, bit `0x20` = 0) omits 802.11 Power-Save `Null` frame notification before switching the shared antenna to Bluetooth.
+- Byte 1 (`0x08`) restricts Wi-Fi to the minimum possible airtime slice (**8% Wi-Fi / 92% Bluetooth**, live HW Reg `0x08`), while Byte 0 (`0x51`, bit `0x20` = 0) omits 802.11 Power-Save `Null` frame notification before switching the shared antenna to Bluetooth.
 - As a result, the AP continues transmitting 802.11n HT frames during Bluetooth's slot, causing massive HT CRC errors, collapsing RX rate control to `CCK_1M` (1 Mbps / ~40–500 KB/s), and triggering `failed to get tx report from firmware`.
 - **Verified in `v1`:** Switching `RTW_CHIP_TYPE_8723D` to 2-slot PS-Null TDMA (`case-4` `61 20 03 11 11` idle / `case-3` `61 30 03 11 11` busy) + `Table 14/12` restored `MCS5–MCS7` RX rates, eliminated firmware TX timeouts, and raised simultaneous A2DP + download throughput to **1.8–3.4 MB/s** with zero audio dropouts.
 
@@ -161,3 +161,16 @@ To verify long-duration link stability when Bluetooth is connected (`conn-idle` 
    - `install_v6.sh` (`--install`, `--uninstall`, `--verify` with live hardware register percentage calculation and `Human Summary`)
    - `test_10min_idle.sh` & `test_logs/` (archived raw reports for stock cold boot and `v6`)
    - `~/rtw88_upstream/0001-wifi-rtw88-coex-improve-Wi-Fi-throughput-and-A2DP-coex.patch` (`scripts/checkpatch.pl --strict`: **0 errors, 0 warnings, 0 checks**)
+
+### 14. Live Stock Register Proof During Active A2DP (`8% Wi-Fi / 92% Bluetooth`)
+Running `./install_v6.sh --verify` on the stock kernel (`DE232D7C09CB58A219551C8`) while streaming A2DP audio directly confirmed the hardware register starvation:
+
+```text
+BT status/ rssi/ retry/ pop  = busy/ -46dBm/ 0/ 0
+Profiles                    = A2DP, (multi-link 0)
+TDMA                        = 51 08 03 10 54 (case-13)
+Table/ 0x6c0/ 0x6c4/ 0x6c8   = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Antenna Split               : 8% Wi-Fi / 92% Bluetooth (Live HW Reg 0x08)
+```
+
+With `v6` active (`B0345CE999596A2B2BF6E19`), `RTW_CHIP_TYPE_8723D` switches to **48% Wi-Fi / 52% Bluetooth (`61 30 03 11 11`, `case-3` + PS-Null)** during active transfers (`6x` more Wi-Fi airtime) and **32% Wi-Fi / 68% Bluetooth (`61 20 03 11 11`, `case-4` + PS-Null)** when Wi-Fi is idle (`4x` more Wi-Fi airtime).
