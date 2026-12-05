@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RTL8723DE Shutdown Patch - Manual Installation Guide</title>
+<title>RTL8723DE Wi-Fi + Bluetooth A2DP Coexistence - Manual Patch Guide</title>
 
 <style>
 :root {
@@ -306,7 +306,7 @@ footer {
 <section><h2>1. Overview</h2><p>This guide explains how to manually apply the RTL8723DE Wi-Fi + Bluetooth A2DP coexistence fix (<code>v6</code>) to <code>drivers/net/wireless/realtek/rtw88/coex.c</code>.</p><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>drivers/net/wireless/realtek/rtw88/coex.c</code></td><td>Wi-Fi + Bluetooth coexistence TDMA &amp; PTA priority tables</td></tr></tbody></table>
 <div class="instruction warning"><strong>Important:</strong> Replace only the specified code blocks. Preserve surrounding kernel source code.</div></section>
 <nav class="toc"><strong>Contents</strong><ol><li><a href="#download-source">Download kernel driver source</a></li><li><a href="#mod-ampdu">Lift 0x20 AMPDU aggregation clamp</a></li><li><a href="#mod-idle">Full Wi-Fi airtime when Bluetooth is idle/paused</a></li><li><a href="#mod-a2dp">Dynamic 2-slot PS-Null timing during A2DP audio</a></li><li><a href="#verify">Verify modifications</a></li><li><a href="#build">Build and install</a></li></ol></nav>
-<div class="page-navigation"><a href="README.md" class="nav-button">Back to Main Documentation</a></div>
+<div class="page-navigation"><a href="https://github.com" class="nav-button">Back to Main Documentation</a></div>
 <section id="download-source">
 <h3>Hardware Compatibility &amp; Supported Realtek Cards</h3>
 <table>
@@ -317,7 +317,7 @@ footer {
 <tr><td><span class="fail">UNCHANGED</span></td><td><strong>RTL8821CE / RTL8822BE / RTL8822CE</strong></td><td>Guarded by chip ID check; stock behavior preserved.</td></tr>
 </tbody>
 </table>
-<h2>Step 0: Download Your Running Kernel's Driver Source</h2>
+<h2>1. Download Your Running Kernel's Driver Source</h2>
 <pre><code>mkdir -p ~/rtw88-manual &amp;&amp; cd ~/rtw88-manual
 KVER=$(uname -r | cut -d'-' -f1)
 URL="https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/linux.git"
@@ -325,7 +325,7 @@ git clone --depth 1 --filter=blob:none --sparse -b "v${KVER}" "$URL" linux-rtw-f
 cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek/rtw88</code></pre>
 </section>
 <section id="mod-ampdu">
-<h2>1. Lift 0x20 AMPDU Aggregation Clamp</h2>
+<h2>2. Lift 0x20 AMPDU Aggregation Clamp</h2>
 <div class="file"><strong>File:</strong> <code>drivers/net/wireless/realtek/rtw88/coex.c</code><br><strong>Location:</strong> Inside <code>rtw_coex_limited_wl()</code> (around line 105)</div>
 <div class="change">
 <div class="change-header">Modification 1: Preserve full 802.11n packet bursts on RTL8723D</div>
@@ -343,7 +343,7 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 </div>
 </section>
 <section id="mod-idle">
-<h2>2. Full Wi-Fi Airtime When Bluetooth Is Idle or Paused</h2>
+<h2>3. Full Wi-Fi Airtime When Bluetooth Is Idle or Paused</h2>
 <div class="file"><strong>File:</strong> <code>drivers/net/wireless/realtek/rtw88/coex.c</code><br><strong>Location:</strong> Inside <code>rtw_coex_action_bt_idle()</code> (around line 1750)</div>
 <div class="change">
 <div class="change-header">Modification 2: Disable TDMA slicing when audio is paused (conn-idle)</div>
@@ -367,7 +367,7 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 </div>
 </section>
 <section id="mod-a2dp">
-<h2>3. Dynamic 2-Slot PS-Null Timing During A2DP Audio</h2>
+<h2>4. Dynamic 2-Slot PS-Null Timing During A2DP Audio</h2>
 <div class="file"><strong>File:</strong> <code>drivers/net/wireless/realtek/rtw88/coex.c</code><br><strong>Location:</strong> Inside <code>rtw_coex_action_bt_a2dp()</code> (around line 2070)</div>
 <div class="change">
 <div class="change-header">Modification 3: Switch between 48% Wi-Fi (busy) and 32% Wi-Fi (idle) with PS-Null</div>
@@ -422,12 +422,12 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 </div>
 </section>
 <section id="verify">
-<h2>4. Verify the Modifications</h2>
+<h2>5. Verify the Modifications</h2>
 <pre><code>grep -n -A 4 "rtw_coex_limited_wl" drivers/net/wireless/realtek/rtw88/coex.c
 grep -n -A 6 "RTW_CHIP_TYPE_8723D" drivers/net/wireless/realtek/rtw88/coex.c</code></pre>
 </section>
 <section id="build">
-<h2>5. Build and Install</h2>
+<h2>6. Build and Install</h2>
 <pre><code>cd ~/rtw88-manual/linux-rtw-fix/drivers/net/wireless/realtek/rtw88
 make -C /usr/lib/modules/$(uname -r)/build M=$(pwd) modules -j$(nproc)
 sudo mkdir -p /usr/lib/modules/$(uname -r)/updates
