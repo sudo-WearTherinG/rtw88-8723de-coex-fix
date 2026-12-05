@@ -10,7 +10,7 @@ Bluetooth coexistence currently degrades Wi-Fi throughput in three ways:
 1. In rtw_coex_action_bt_a2dp(), shared-antenna devices select TDMA
    case-13/14 (0x51, 0x08, 0x03, 0x10, 0x54/0x55) with 4-slot timing and
    PTA table 9/12. Both TDMA cases restrict the Wi-Fi window to 0x08
-   (~16%) and omit Power-Save Null-data notification (bit 0x20),
+   (~8%) and omit Power-Save Null-data notification (bit 0x20),
    causing AP transmissions during BT slots to fail 802.11n HT CRC,
    collapsing RX rate control to CCK_1M (1 Mbps / ~40-500 KB/s), and
    triggering firmware TX report timeouts.
