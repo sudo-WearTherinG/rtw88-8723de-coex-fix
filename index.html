@@ -2,146 +2,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RTL8723DE Wi-Fi + Bluetooth A2DP Coexistence - Manual Patch Guide</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>RTL8723DE Wi-Fi + Bluetooth A2DP Coexistence Fix</title>
 
-<style>
-:root {
-    color-scheme: light dark;
-    --bg: #ffffff;
-    --surface: #f6f8fa;
-    --border: #d1d9e0;
-    --text: #1f2328;
-    --muted: #59636e;
-    --accent: #0969da;
-    --old: #cf222e;
-    --new: #1a7f37;
-    --code: #161b22;
-    --code-text: #e6edf3;
-}
+    <style>
+        :root {
+            --bg: #101318;
+            --surface: #181d25;
+            --surface-alt: #202631;
+            --border: #303947;
+            --text: #e1e6ed;
+            --muted: #9ba8b8;
+            --accent: #72a7ff;
+            --green: #64d69a;
+            --red: #ff7777;
+            --yellow: #e9c46a;
+            --code: #111720;
+        }
 
-@media(prefers-color-scheme:dark) {
-    :root {
-        --bg:#0d1117;
-        --surface:#161b22;
-        --border:#30363d;
-        --text:#e6edf3;
-        --muted:#9198a1;
-        --accent:#4493f8;
-        --old:#ff7b72;
-        --new:#3fb950;
-        --code:#010409;
-        --code-text:#e6edf3;
-    }
-}
+        * {
+            box-sizing: border-box;
+        }
 
-* { box-sizing:border-box; }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 24px;
+        }
 
-body {
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    line-height:1.65;
-}
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+        }
 
-.container {
-    max-width:1000px;
-    margin:auto;
-    padding:40px 24px 80px;
-}
+        .container {
+            width: min(100% - 40px, 1050px);
+            margin: 0 auto;
+            padding: 50px 0 80px;
+        }
 
-h1,h2,h3 { line-height:1.3; }
+        header {
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 35px;
+        }
 
-h1 {
-    font-size:2rem;
-    border-bottom:1px solid var(--border);
-    padding-bottom:16px;
-}
-
-h2 {
-    font-size:1.45rem;
-    margin-top:45px;
-    border-bottom:1px solid var(--border);
-    padding-bottom:10px;
-}
-
-h3 { font-size:1.15rem; margin-top:30px; }
-
-p,li { color:var(--text); }
-
-.muted { color:var(--muted); }
-
-code {
-    font-family:Consolas,"Liberation Mono",monospace;
-    background:var(--surface);
-    padding:2px 5px;
-    border-radius:4px;
-    font-size:.88em;
-}
-
-pre {
-    background:var(--code);
-    color:var(--code-text);
-    padding:18px;
-    overflow-x:auto;
-    border:1px solid var(--border);
-    border-radius:8px;
-    font-size:.84rem;
-    line-height:1.55;
-}
-
-pre code {
-    background:transparent;
-    padding:0;
-    color:inherit;
-    font-size:inherit;
-}
-
-.file {
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:15px 0;
-    overflow-wrap:anywhere;
-}
-
-.file strong { color:var(--accent); }
-
-.note-box {
-    background:rgba(218, 54, 51, 0.08);
-    border:2px solid #d29922;
-    border-left:6px solid #cf222e;
-    border-radius:8px;
-    padding:16px 20px;
-    margin:22px 0;
-    box-shadow:0 2px 8px rgba(0,0,0,0.12);
-}
-
-.note-box .note-title {
-    display:inline-block;
-    background:#cf222e;
-    color:#ffffff;
-    font-weight:700;
-    font-size:0.82rem;
-    letter-spacing:0.04em;
-    text-transform:uppercase;
-    padding:3px 8px;
-    border-radius:4px;
-    margin-bottom:8px;
-}
-
-.note-box strong { color:var(--old); }
-
-.change {
-    border:1px solid var(--border);
-    border-radius:8px;
-    overflow:hidden;
-    margin:18px 0 28px;
-}
-
+        .eyebrow {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
 
 /* Page Navigation */
 
@@ -214,248 +131,274 @@ pre code {
 /* Page Navigation Ends */
 
 
+        h1 {
+            font-size: clamp(27px, 4vw, 39px);
+            line-height: 1.25;
+            letter-spacing: -1px;
+            margin: 14px 0;
+        }
 
-.change-header {
-    padding:11px 16px;
-    background:var(--surface);
-    border-bottom:1px solid var(--border);
-    font-weight:600;
-}
+        h2 {
+            font-size: 23px;
+            margin-top: 55px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
 
-.old-label,.new-label {
-    display:block;
-    padding:9px 16px;
-    font-weight:700;
-    border-bottom:1px solid var(--border);
-}
+        h3 {
+            font-size: 18px;
+            margin-top: 30px;
+        }
 
-.old-label { color:var(--old); }
-.new-label { color:var(--new); }
+        h4 {
+            font-size: 15px;
+            margin-top: 22px;
+        }
 
-.change pre {
-    margin:0;
-    border:0;
-    border-radius:0;
-}
+        p {
+            margin: 12px 0;
+        }
 
-.instruction {
-    padding:14px 18px;
-    background:var(--surface);
-    border-left:4px solid var(--accent);
-    border-radius:4px;
-    margin:18px 0;
-}
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
 
-.warning { border-left-color:#d29922; }
+        a:hover {
+            text-decoration: underline;
+        }
 
-.toc {
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:8px;
-    padding:18px 24px;
-    margin:25px 0;
-}
+        code {
+            background: var(--surface-alt);
+            color: #a8cbff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            overflow-wrap: anywhere;
+        }
 
-a { color:var(--accent); text-decoration:none; }
-a:hover { text-decoration:underline; }
+        pre {
+            background: var(--code);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px;
+            overflow-x: auto;
+            margin: 16px 0 24px;
+            line-height: 1.6;
+        }
 
-table {
-    width:100%;
-    border-collapse:collapse;
-    margin:18px 0;
-}
+        pre code {
+            background: transparent;
+            padding: 0;
+            color: #d5deeb;
+            font-size: 13px;
+            overflow-wrap: normal;
+            white-space: pre;
+        }
 
-th,td {
-    padding:10px;
-    border:1px solid var(--border);
-    text-align:left;
-}
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 28px;
+            font-size: 14px;
+        }
 
-th { background:var(--surface); }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
 
-footer {
-    margin-top:50px;
-    padding-top:20px;
-    border-top:1px solid var(--border);
-    color:var(--muted);
-}
+        th {
+            background: var(--surface-alt);
+            color: #cbdcff;
+            font-weight: 650;
+        }
 
-@media(max-width:600px) {
-    .container { padding:24px 15px 50px; }
-    h1 { font-size:1.6rem; }
-}
+        tr:nth-child(even) td {
+            background: rgba(255,255,255,0.015);
+        }
 
-.danger-note {
-    background: rgba(255, 123, 114, 0.08);
-    border: 1px solid var(--old);
-    border-left: 4px solid var(--old);
-    border-radius: 6px;
-    padding: 12px 15px;
-    margin: 14px 0;
-    color: var(--text);
-}
-.danger-note strong {
-    color: var(--old);
-}
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 18px 22px;
+            margin: 20px 0;
+        }
+
+        .warning {
+            border-left: 3px solid var(--yellow);
+        }
+
+        .danger {
+            border-left: 3px solid var(--red);
+        }
+
+        .success {
+            border-left: 3px solid var(--green);
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .status-pass {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .status-fail {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .toc {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 20px 25px;
+            margin: 25px 0 40px;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+        }
+
+        .toc ol {
+            padding-left: 22px;
+            margin-bottom: 0;
+        }
+
+        .toc li {
+            margin: 6px 0;
+        }
+
+        ul, ol {
+            padding-left: 24px;
+        }
+
+        li {
+            margin: 7px 0;
+        }
+
+        .patch {
+            border-left: 3px solid var(--accent);
+        }
+
+        .patch code {
+            color: #d5deeb;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 25px;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            margin-top: 65px;
+            padding-top: 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: min(100% - 24px, 1050px);
+                padding-top: 28px;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            pre {
+                padding: 13px;
+            }
+        }
+
+        @media print {
+            :root {
+                --bg: white;
+                --surface: #f5f5f5;
+                --surface-alt: #eaeaea;
+                --border: #ccc;
+                --text: #111;
+                --muted: #555;
+                --code: #f2f2f2;
+            }
+
+            body {
+                color: #111;
+                background: white;
+            }
+
+            .container {
+                width: 100%;
+                padding: 0;
+            }
+
+            pre, .panel, .toc {
+                break-inside: avoid;
+            }
+
+            a {
+                color: #164e9b;
+            }
+        }
+    .warn {
+            color: var(--yellow);
+            font-weight: 700;
+        }
 </style>
 </head>
 
 <body>
-<main class="container">
-<header><h1>Realtek RTL8723DE Wi-Fi + Bluetooth A2DP Coexistence Fix</h1><p class="muted">Manual kernel source modification guide for <code>drivers/net/wireless/realtek/rtw88/coex.c</code>.</p></header>
-<section><h2>1. Overview</h2><p>This guide explains how to manually apply the RTL8723DE Wi-Fi + Bluetooth A2DP coexistence fix (<code>v6</code>) to <code>drivers/net/wireless/realtek/rtw88/coex.c</code>.</p><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>drivers/net/wireless/realtek/rtw88/coex.c</code></td><td>Wi-Fi + Bluetooth coexistence TDMA &amp; PTA priority tables</td></tr></tbody></table>
-<div class="instruction warning"><strong>Important:</strong> Replace only the specified code blocks. Preserve surrounding kernel source code.</div></section>
-<nav class="toc"><strong>Contents</strong><ol><li><a href="#download-source">Download kernel driver source</a></li><li><a href="#mod-ampdu">Lift 0x20 AMPDU aggregation clamp</a></li><li><a href="#mod-idle">Full Wi-Fi airtime when Bluetooth is idle/paused</a></li><li><a href="#mod-a2dp">Dynamic 2-slot PS-Null timing during A2DP audio</a></li><li><a href="#verify">Verify modifications</a></li><li><a href="#build">Build and install</a></li></ol></nav>
-<div class="page-navigation"><a href="https://github.com" class="nav-button">Back to Main Documentation</a></div>
-<section id="download-source">
-<h3>Hardware Compatibility &amp; Supported Realtek Cards</h3>
-<table>
-<thead><tr><th>Status</th><th>Chip Models</th><th>Notes</th></tr></thead>
-<tbody>
-<tr><td><span class="pass">VERIFIED</span></td><td><strong>RTL8723DE</strong> (<code>10ec:d723</code>)</td><td>Tested across idle, A2DP audio, and download workloads.</td></tr>
-<tr><td><span class="warn">EXPECTED</span></td><td><strong>RTL8723DS / RTL8723DU</strong></td><td>Shares the same <code>RTW_CHIP_TYPE_8723D</code> coexistence code path.</td></tr>
-<tr><td><span class="fail">UNCHANGED</span></td><td><strong>RTL8821CE / RTL8822BE / RTL8822CE</strong></td><td>Guarded by chip ID check; stock behavior preserved.</td></tr>
-</tbody>
-</table>
-<h2>1. Download Your Running Kernel's Driver Source</h2>
-<pre><code>mkdir -p ~/rtw88-manual &amp;&amp; cd ~/rtw88-manual
-KVER=$(uname -r | cut -d'-' -f1)
-URL="https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/linux.git"
-git clone --depth 1 --filter=blob:none --sparse -b "v${KVER}" "$URL" linux-rtw-fix
-cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek/rtw88</code></pre>
-</section>
-<section id="mod-ampdu">
-<h2>2. Lift 0x20 AMPDU Aggregation Clamp</h2>
-<div class="file"><strong>File:</strong> <code>drivers/net/wireless/realtek/rtw88/coex.c</code><br><strong>Location:</strong> Inside <code>rtw_coex_limited_wl()</code> (around line 105)</div>
-<div class="change">
-<div class="change-header">Modification 1: Preserve full 802.11n packet bursts on RTL8723D</div>
-<span class="old-label">FIND THIS EXISTING CODE (IN SOURCE)</span>
-<pre><code>	if (!coex->under_5g && coex_dm->bt_status != COEX_BTSTATUS_NCON_IDLE) {
-		tx_limit = true;
-		tx_agg_ctrl = true;
-	}</code></pre>
-<span class="new-label">REPLACE WITH THIS CODE</span>
-<pre><code>	if (!coex->under_5g && coex_dm->bt_status != COEX_BTSTATUS_NCON_IDLE) {
-		tx_limit = true;
-		if (rtwdev->chip->id != RTW_CHIP_TYPE_8723D)
-			tx_agg_ctrl = true;
-	}</code></pre>
+<div class="container">
+<header>
+    <div class="eyebrow">Linux Kernel · Realtek rtw88 · Coexistence Analysis</div>
+    <h1>Realtek RTL8723DE Wi-Fi + Bluetooth A2DP Coexistence Fix</h1>
+    <p class="subtitle">Fixing 8% Wi-Fi airtime starvation and AMPDU aggregation clamping on single-antenna RTL8723DE cards.</p>
+    <div class="meta">
+        <span>Chipset: <strong>RTL8723DE (10ec:d723)</strong></span>
+        <span>File: <strong>drivers/net/wireless/realtek/rtw88/coex.c</strong></span>
+        <span>Version: <strong>v6 (Linux 7.2.15)</strong></span>
+    </div>
+</header>
+<div class="page-navigation">
+    <a href="apply_yourself_guide.html" class="nav-button">Manual Patch Guide</a>
+    <a href="https://github.com/sudo-WearTherinG/rtw88-8723de-coex-fix" class="nav-button">GitHub Repo</a>
 </div>
+<section id="root-cause">
+    <h2>1. Root-Cause Findings</h2>
+    <div class="panel danger"><strong>Stock Starvation (8% Wi-Fi / 92% BT):</strong> Stock <code>coex.c</code> uses <code>TDMA = 51 08 03 10 54</code> (<code>case-13</code>) during A2DP audio without PS-Null buffering, while <code>rtw_coex_limited_wl()</code> clamps 802.11n AMPDU bursts to <code>0x20</code>.</div>
+    <div class="panel success"><strong>v6 Fix:</strong> Grants <code>100% Wi-Fi</code> (<code>5.0–6.5 MB/s</code>) when BT is paused/disconnected, and uses 2-slot PS-Null TDMA (<code>48%</code> busy / <code>32%</code> idle) during A2DP playback.</div>
 </section>
-<section id="mod-idle">
-<h2>3. Full Wi-Fi Airtime When Bluetooth Is Idle or Paused</h2>
-<div class="file"><strong>File:</strong> <code>drivers/net/wireless/realtek/rtw88/coex.c</code><br><strong>Location:</strong> Inside <code>rtw_coex_action_bt_idle()</code> (around line 1750)</div>
-<div class="change">
-<div class="change-header">Modification 2: Disable TDMA slicing when audio is paused (conn-idle)</div>
-<span class="old-label">FIND THIS EXISTING CODE (IN SOURCE)</span>
-<pre><code>	if (efuse->share_ant) {
-		/* Shared-Ant */
-		if (!coex_stat->wl_gl_busy) {
-			table_case = 10;
-			tdma_case = 3;
-		} else if (coex_dm->bt_status == COEX_BTSTATUS_NCON_IDLE) {</code></pre>
-<span class="new-label">REPLACE WITH THIS CODE</span>
-<pre><code>	if (efuse->share_ant) {
-		/* Shared-Ant */
-		if (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
-			table_case = 2;
-			tdma_case = 0;
-		} else if (!coex_stat->wl_gl_busy) {
-			table_case = 10;
-			tdma_case = 3;
-		} else if (coex_dm->bt_status == COEX_BTSTATUS_NCON_IDLE) {</code></pre>
-</div>
+<section id="visual-proof">
+    <h2>2. Visual Proof (Before vs. After)</h2>
+    <h3>Before (Stock Kernel): 8% Wi-Fi Starvation</h3>
+    <p><img src="screenshots/stock-a2dp-8pct-wifi-starvation.png" alt="Stock 8% Wi-Fi" style="max-width:100%;border-radius:8px;border:1px solid #30363d;"></p>
+    <h3>After (v6 Patch): Full 5.0–6.5 MB/s Download Speed</h3>
+    <p><img src="screenshots/v6-patched-full-speed-download.png" alt="v6 Full Speed" style="max-width:100%;border-radius:8px;border:1px solid #30363d;"></p>
 </section>
-<section id="mod-a2dp">
-<h2>4. Dynamic 2-Slot PS-Null Timing During A2DP Audio</h2>
-<div class="file"><strong>File:</strong> <code>drivers/net/wireless/realtek/rtw88/coex.c</code><br><strong>Location:</strong> Inside <code>rtw_coex_action_bt_a2dp()</code> (around line 2070)</div>
-<div class="change">
-<div class="change-header">Modification 3: Switch between 48% Wi-Fi (busy) and 32% Wi-Fi (idle) with PS-Null</div>
-<span class="old-label">FIND THIS EXISTING CODE (IN SOURCE)</span>
-<pre><code>	if (efuse->share_ant) {
-		/* Shared-Ant */
-		if (coex_stat->wl_gl_busy && coex_stat->wl_noisy_level == 0)
-			table_case = 12;
-		else
-			table_case = 9;
-
-		if (coex_stat->wl_connecting || !coex_stat->wl_gl_busy)
-			tdma_case = 14;
-		else
-			tdma_case = 13;
-	} else {</code></pre>
-<span class="new-label">REPLACE WITH THIS CODE</span>
-<pre><code>	if (efuse->share_ant) {
-		/* Shared-Ant */
-		if (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
-			bool wl_need_wifi = coex_stat->wl_gl_busy ||
-					    (rtwdev->stats.tx_cnt +
-					     rtwdev->stats.rx_cnt > 60);
-
-			if (wl_need_wifi && coex_stat->wl_noisy_level == 0)
-				table_case = 14;
-			else
-				table_case = 12;
-
-			if (coex_stat->wl_connecting) {
-				tdma_case = 14;
-			} else if (!wl_need_wifi) {
-				slot_type = 0;
-				tdma_case = 4;
-			} else {
-				slot_type = 0;
-				tdma_case = 3;
-			}
-		} else {
-			if (coex_stat->wl_gl_busy &&
-			    coex_stat->wl_noisy_level == 0)
-				table_case = 12;
-			else
-				table_case = 9;
-
-			if (coex_stat->wl_connecting || !coex_stat->wl_gl_busy)
-				tdma_case = 14;
-			else
-				tdma_case = 13;
-		}
-	} else {</code></pre>
-</div>
+<section id="installation">
+    <h2>3. Quickstart</h2>
+    <pre><code>git clone https://github.com/sudo-WearTherinG/rtw88-8723de-coex-fix.git
+cd rtw88-8723de-coex-fix &amp;&amp; chmod +x install_v6.sh
+./install_v6.sh --install
+./install_v6.sh --verify</code></pre>
 </section>
-<section id="verify">
-<h2>5. Verify the Modifications</h2>
-<pre><code># 1. Verify AMPDU clamp exception
-grep -n -A 8 "rtw_coex_limited_wl" drivers/net/wireless/realtek/rtw88/coex.c
-
-# 2. Verify BT idle/paused 100% Wi-Fi allocation
-grep -n -A 10 "rtw_coex_action_bt_idle" drivers/net/wireless/realtek/rtw88/coex.c
-
-# 3. Verify dynamic A2DP 2-slot PS-Null timing
-grep -n -A 22 "rtw_coex_action_bt_a2dp" drivers/net/wireless/realtek/rtw88/coex.c</code></pre>
-</section>
-<section id="build">
-<h2>6. Build and Install</h2>
-<pre><code>cd ~/rtw88-manual/linux-rtw-fix/drivers/net/wireless/realtek/rtw88
-make -C /usr/lib/modules/$(uname -r)/build M=$(pwd) modules -j$(nproc)
-sudo mkdir -p /usr/lib/modules/$(uname -r)/updates
-sudo cp rtw88_core.ko /usr/lib/modules/$(uname -r)/updates/
-sudo depmod -a
-sudo modprobe -r rtw88_8723de rtw88_8723d rtw88_8723x rtw88_pci rtw88_core 2>/dev/null || true
-sudo modprobe rtw88_8723de</code></pre>
-<h3>Verify Active Module</h3>
-<pre><code>modinfo -F filename rtw88_core
-sudo cat /sys/kernel/debug/ieee80211/phy*/rtw88/coex_info | grep -E "BT status|TDMA|Table"</code></pre>
-<p><em>Tip: If you cloned the repository, you can also run <code>./install_v6.sh --verify</code> (read-only) for a human-readable summary of the live antenna split and priority mode.</em></p>
-<h3>Rollback</h3>
-<pre><code>sudo rm -f /usr/lib/modules/$(uname -r)/updates/rtw88_core.ko*
-sudo depmod -a
-sudo modprobe -r rtw88_8723de rtw88_8723d rtw88_8723x rtw88_pci rtw88_core 2>/dev/null || true
-sudo modprobe rtw88_8723de</code></pre>
-<div class="note-box">
-<span class="note-title">[ Important ] Secure Boot &amp; Compressed Modules</span><br>
-<strong>Using Secure Boot or a distro with <code>.ko.zst</code> compressed kernel modules?</strong><br>
-If <code>modprobe</code> rejects the unsigned module, disable Secure Boot in BIOS or sign <code>rtw88_core.ko</code> with <code>mokutil</code>. If <code>modinfo -F filename rtw88_core</code> still points to <code>kernel/.../rtw88_core.ko.zst</code> after <code>depmod -a</code>, compress it with:<br><br>
-<code>sudo zstd -f rtw88_core.ko -o /lib/modules/$(uname -r)/updates/rtw88_core.ko.zst &amp;&amp; sudo depmod -a</code>
-</div>
-</section>
-<footer><p>Realtek RTL8723DE Wi-Fi + Bluetooth A2DP Coexistence Patch</p><p>Modified kernel driver: drivers/net/wireless/realtek/rtw88/coex.c</p></footer>
-</main></body></html>
+<footer><p>Realtek RTL8723DE Wi-Fi + Bluetooth A2DP Coexistence Fix (v6)</p></footer>
+</div></body></html>
