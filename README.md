@@ -174,3 +174,13 @@ Antenna Split               : 8% Wi-Fi / 92% Bluetooth (Live HW Reg 0x08)
 ```
 
 With `v6` active (`B0345CE999596A2B2BF6E19`), `RTW_CHIP_TYPE_8723D` switches to **48% Wi-Fi / 52% Bluetooth (`61 30 03 11 11`, `case-3` + PS-Null)** during active transfers (`6x` more Wi-Fi airtime) and **32% Wi-Fi / 68% Bluetooth (`61 20 03 11 11`, `case-4` + PS-Null)** when Wi-Fi is idle (`4x` more Wi-Fi airtime).
+
+---
+
+## 15. Visual Proof (Stock Starvation vs. `v6` Full Line Speed)
+
+### Before (`Stock Kernel`): Wi-Fi Starved to `8%` During Active A2DP Audio
+![Stock Kernel 8% Wi-Fi Starvation](screenshots/stock-a2dp-8pct-wifi-starvation.png)
+
+### After (`v6` Patch): Full `5.0–6.5 MB/s` Line-Rate Throughput Restored
+![v6 Patched Full Speed Download](screenshots/v6-patched-full-speed-download.png)
