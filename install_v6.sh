@@ -1,0 +1,292 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+KVER="$(uname -r)"
+KFULL="$(echo "$KVER" | cut -d- -f1)"
+KMAJOR="$(echo "$KVER" | cut -d. -f1,2)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="${SCRIPT_DIR}/linux-rtw88-coex"
+RTW_DIR="${REPO_DIR}/drivers/net/wireless/realtek/rtw88"
+PATCH_OUT="${SCRIPT_DIR}/rtw88-8723d-a2dp-coex-v6.patch"
+UPDATES_DIR="/lib/modules/${KVER}/updates"
+BUILD_DIR="/lib/modules/${KVER}/build"
+
+ensure_source() {
+    local url="https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/linux.git"
+    if [[ ! -d "$REPO_DIR/.git" ]]; then
+        echo "==> Downloading Linux rtw88 source for kernel ${KVER}..."
+        git clone --progress --depth 1 --branch "v${KFULL}" --filter=blob:none --sparse "$url" "$REPO_DIR" || \
+        git clone --progress --depth 1 --branch "v${KMAJOR}" --filter=blob:none --sparse "$url" "$REPO_DIR" || \
+        git clone --progress --depth 1 --filter=blob:none --sparse "$url" "$REPO_DIR"
+        git -C "$REPO_DIR" sparse-checkout set drivers/net/wireless/realtek/rtw88
+    else
+        local tag
+        tag="$(git -C "$REPO_DIR" describe --tags --exact-match 2>/dev/null || true)"
+        if [[ "$tag" != "v${KFULL}" ]] && [[ "$tag" != "v${KMAJOR}" ]]; then
+            echo "==> Updating source tree to match running kernel ${KVER}..."
+            git -C "$REPO_DIR" reset --hard HEAD -q
+            if git -C "$REPO_DIR" fetch --depth 1 "$url" "refs/tags/v${KFULL}:refs/tags/v${KFULL}" 2>/dev/null; then
+                git -C "$REPO_DIR" checkout -f "v${KFULL}" -q
+            elif git -C "$REPO_DIR" fetch --depth 1 "$url" "refs/tags/v${KMAJOR}:refs/tags/v${KMAJOR}" 2>/dev/null; then
+                git -C "$REPO_DIR" checkout -f "v${KMAJOR}" -q
+            fi
+        fi
+    fi
+}
+
+apply_patch() {
+    ensure_source
+    cd "$RTW_DIR"
+    git reset --hard HEAD -q
+    git clean -fd -q
+
+    python3 - << 'PY'
+with open("coex.c", "r") as f:
+    src = f.read()
+
+# 1. Lift 0x20 AMPDU aggregation clamp on RTL8723D
+old_wl = """static void rtw_coex_limited_wl(struct rtw_dev *rtwdev)
+{
+\tstruct rtw_coex *coex = &rtwdev->coex;
+\tstruct rtw_coex_dm *coex_dm = &coex->dm;
+\tbool tx_limit = false;
+\tbool tx_agg_ctrl = false;
+
+\tif (!coex->under_5g && coex_dm->bt_status != COEX_BTSTATUS_NCON_IDLE) {
+\t\ttx_limit = true;
+\t\ttx_agg_ctrl = true;
+\t}
+
+\trtw_coex_limited_tx(rtwdev, tx_limit, tx_agg_ctrl);
+}"""
+
+new_wl = """static void rtw_coex_limited_wl(struct rtw_dev *rtwdev)
+{
+\tstruct rtw_coex *coex = &rtwdev->coex;
+\tstruct rtw_coex_dm *coex_dm = &coex->dm;
+\tbool tx_limit = false;
+\tbool tx_agg_ctrl = false;
+
+\tif (!coex->under_5g && coex_dm->bt_status != COEX_BTSTATUS_NCON_IDLE) {
+\t\ttx_limit = true;
+\t\tif (rtwdev->chip->id != RTW_CHIP_TYPE_8723D)
+\t\t\ttx_agg_ctrl = true;
+\t}
+
+\trtw_coex_limited_tx(rtwdev, tx_limit, tx_agg_ctrl);
+}"""
+
+# 2. BT Idle (Disconnected NCON_IDLE or Connected-Paused CON_IDLE):
+#    Give Wi-Fi full PTA authority (table 2: 0x66555555) + 100% airtime (tdma 0)
+#    so BT sniff/keep-alive polls never preempt Wi-Fi downloads when audio is paused
+old_idle = """\tif (efuse->share_ant) {
+\t\t/* Shared-Ant */
+\t\tif (!coex_stat->wl_gl_busy) {
+\t\t\ttable_case = 10;
+\t\t\ttdma_case = 3;
+\t\t} else if (coex_dm->bt_status == COEX_BTSTATUS_NCON_IDLE) {
+\t\t\ttable_case = 11;
+
+\t\t\tif (coex_stat->lo_pri_rx + coex_stat->lo_pri_tx > 250)
+\t\t\t\ttdma_case = 17;
+\t\t\telse
+\t\t\t\ttdma_case = 7;
+\t\t} else {
+\t\t\ttable_case = 12;
+\t\t\ttdma_case = 7;
+\t\t}
+\t} else {"""
+
+new_idle = """\tif (efuse->share_ant) {
+\t\t/* Shared-Ant */
+\t\tif (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
+\t\t\ttable_case = 2;
+\t\t\ttdma_case = 0;
+\t\t} else if (!coex_stat->wl_gl_busy) {
+\t\t\ttable_case = 10;
+\t\t\ttdma_case = 3;
+\t\t} else if (coex_dm->bt_status == COEX_BTSTATUS_NCON_IDLE) {
+\t\t\ttable_case = 11;
+
+\t\t\tif (coex_stat->lo_pri_rx + coex_stat->lo_pri_tx > 250)
+\t\t\t\ttdma_case = 17;
+\t\t\telse
+\t\t\t\ttdma_case = 7;
+\t\t} else {
+\t\t\ttable_case = 12;
+\t\t\ttdma_case = 7;
+\t\t}
+\t} else {"""
+
+# 3. Active A2DP Audio Streaming (local file or online stream):
+#    - 48% Wi-Fi (case-3) + Table 14 when browsing/downloading (>60 pkts or wl_gl_busy)
+#    - 32% Wi-Fi (case-4) + Table 12 when Wi-Fi is idle (protects lap-use BT audio)
+old_a2dp = """\tif (efuse->share_ant) {
+\t\t/* Shared-Ant */
+\t\tif (coex_stat->wl_gl_busy && coex_stat->wl_noisy_level == 0)
+\t\t\ttable_case = 12;
+\t\telse
+\t\t\ttable_case = 9;
+
+\t\tif (coex_stat->wl_connecting || !coex_stat->wl_gl_busy)
+\t\t\ttdma_case = 14;
+\t\telse
+\t\t\ttdma_case = 13;
+\t} else {"""
+
+new_a2dp = """\tif (efuse->share_ant) {
+\t\t/* Shared-Ant */
+\t\tif (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
+\t\t\tbool wl_need_wifi = coex_stat->wl_gl_busy ||
+\t\t\t\t\t    (rtwdev->stats.tx_cnt +
+\t\t\t\t\t     rtwdev->stats.rx_cnt > 60);
+
+\t\t\tif (wl_need_wifi && coex_stat->wl_noisy_level == 0)
+\t\t\t\ttable_case = 14;
+\t\t\telse
+\t\t\t\ttable_case = 12;
+
+\t\t\tif (coex_stat->wl_connecting) {
+\t\t\t\ttdma_case = 14;
+\t\t\t} else if (!wl_need_wifi) {
+\t\t\t\tslot_type = 0;
+\t\t\t\ttdma_case = 4;
+\t\t\t} else {
+\t\t\t\tslot_type = 0;
+\t\t\t\ttdma_case = 3;
+\t\t\t}
+\t\t} else {
+\t\t\tif (coex_stat->wl_gl_busy &&
+\t\t\t    coex_stat->wl_noisy_level == 0)
+\t\t\t\ttable_case = 12;
+\t\t\telse
+\t\t\t\ttable_case = 9;
+
+\t\t\tif (coex_stat->wl_connecting || !coex_stat->wl_gl_busy)
+\t\t\t\ttdma_case = 14;
+\t\t\telse
+\t\t\t\ttdma_case = 13;
+\t\t}
+\t} else {"""
+
+assert old_wl in src, "rtw_coex_limited_wl not found"
+assert old_idle in src, "rtw_coex_action_bt_idle not found"
+assert old_a2dp in src, "rtw_coex_action_bt_a2dp not found"
+src = (src.replace(old_wl, new_wl, 1)
+          .replace(old_idle, new_idle, 1)
+          .replace(old_a2dp, new_a2dp, 1))
+with open("coex.c", "w") as f:
+    f.write(src)
+PY
+
+    git diff > "$PATCH_OUT"
+    echo "==> Patch exported to: $PATCH_OUT"
+}
+
+reload_modules() {
+    echo "==> Reloading rtw88 modules..."
+    sudo modprobe -r rtw88_8723de rtw88_8723d rtw88_8723x rtw88_pci rtw88_core 2>/dev/null || true
+    sudo modprobe rtw88_8723de
+}
+
+do_verify() {
+    echo "==> Checking rtw88_core v6 status for kernel ${KVER}..."
+    local mod_path installed_src loaded_src
+    mod_path="$(modinfo -F filename rtw88_core 2>/dev/null || echo 'not found')"
+    installed_src="$(modinfo -F srcversion rtw88_core 2>/dev/null || echo 'unknown')"
+    loaded_src="$(cat /sys/module/rtw88_core/srcversion 2>/dev/null || echo 'not loaded')"
+
+    echo "Active module path : ${mod_path}"
+    echo "Installed srcversion: ${installed_src}"
+    echo "Loaded srcversion   : ${loaded_src}"
+
+    if [[ "$mod_path" == *"/updates/rtw88_core.ko"* ]] && [[ "$installed_src" == "$loaded_src" ]]; then
+        echo "Status              : INSTALLED & ACTIVE (loaded in running kernel)"
+    else
+        echo "Status              : STOCK OR RELOAD NEEDED"
+    fi
+
+    echo ""
+    echo "==> Live Coexistence Status (Raw):"
+    local raw_coex
+    raw_coex="$(sudo sh -c 'cat /sys/kernel/debug/ieee80211/phy*/rtw88/coex_info 2>/dev/null | grep -E "BT status|Profiles|Rate|TDMA|Table"' || true)"
+    echo "$raw_coex"
+
+    echo ""
+    echo "==> Human Summary:"
+    local bt_state profiles tdma_line table_line link_info rx_rate signal
+    bt_state="$(echo "$raw_coex" | awk -F'= ' '/BT status/ {print $2}' | cut -d'/' -f1 | xargs)"
+    profiles="$(echo "$raw_coex" | awk -F'= ' '/Profiles/ {print $2}' | cut -d'(' -f1 | tr -d ',' | xargs)"
+    tdma_line="$(echo "$raw_coex" | awk -F'= ' '/^TDMA / {print $2}')"
+    table_line="$(echo "$raw_coex" | awk -F'= ' '/Table\// {print $2}' | cut -d'/' -f1 | xargs)"
+    link_info="$(iw dev "$(iw dev | awk '/Interface/ {print $2; exit}')" link 2>/dev/null || true)"
+    rx_rate="$(echo "$link_info" | awk -F': ' '/rx bitrate/ {print $2}')"
+    signal="$(echo "$link_info" | awk -F': ' '/signal/ {print $2}')"
+
+    echo "Wi-Fi Speed / Signal : ${rx_rate:-Not connected} (${signal:-N/A})"
+
+    case "$bt_state" in
+        non-conn)
+            echo "Bluetooth State      : Disconnected / Off"
+            ;;
+        conn-idle)
+            echo "Bluetooth State      : Connected, Audio Paused / Silent"
+            ;;
+        busy)
+            echo "Bluetooth State      : Connected & Actively Streaming (${profiles:-Audio})"
+            ;;
+        *)
+            echo "Bluetooth State      : ${bt_state:-Unknown}"
+            ;;
+    esac
+
+    local tdma_b0 tdma_b1 wifi_pct bt_pct
+    tdma_b0="$(echo "$tdma_line" | awk '{print $1}')"
+    tdma_b1="$(echo "$tdma_line" | awk '{print $2}')"
+    if [[ "$tdma_b0" == "00" ]] || [[ -z "$tdma_b0" ]]; then
+        echo "Antenna Split        : 100% Wi-Fi / 0% Bluetooth (TDMA Off - Full Wi-Fi)"
+    elif [[ "$tdma_b1" =~ ^[0-9a-fA-F]{2}$ ]]; then
+        wifi_pct=$((16#$tdma_b1))
+        bt_pct=$((100 - wifi_pct))
+        echo "Antenna Split        : ${wifi_pct}% Wi-Fi / ${bt_pct}% Bluetooth (Live HW Reg 0x${tdma_b1})"
+    else
+        echo "Antenna Split        : ${tdma_line:-Unknown}"
+    fi
+
+    if [[ "$table_line" == 2* ]]; then
+        echo "Priority Mode        : Wi-Fi Wins Priority (Table 2)"
+    elif [[ "$table_line" == 14* ]]; then
+        echo "Priority Mode        : Balanced Coexistence + Router Buffering (Table 14)"
+    elif [[ "$table_line" == 12* ]]; then
+        echo "Priority Mode        : Audio-Protected Coexistence (Table 12)"
+    else
+        echo "Priority Mode        : Table ${table_line:-Unknown}"
+    fi
+}
+
+case "${1:-}" in
+    --install)
+        apply_patch
+        make -C "$BUILD_DIR" M="$RTW_DIR" modules -j"$(nproc)"
+        sudo mkdir -p "$UPDATES_DIR"
+        sudo cp "${RTW_DIR}/rtw88_core.ko" "${UPDATES_DIR}/"
+        sudo depmod -a
+        reload_modules
+        sleep 2
+        do_verify
+        ;;
+    --uninstall)
+        sudo rm -f "${UPDATES_DIR}/rtw88_core.ko"
+        sudo depmod -a
+        reload_modules
+        sleep 2
+        do_verify
+        ;;
+    --verify)
+        do_verify
+        ;;
+    *)
+        echo "Usage: $(basename "$0") [--install|--uninstall|--verify]"
+        exit 1
+        ;;
+esac

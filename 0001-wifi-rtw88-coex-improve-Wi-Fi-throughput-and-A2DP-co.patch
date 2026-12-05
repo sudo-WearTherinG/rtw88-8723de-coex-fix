@@ -1,0 +1,126 @@
+From c30f93b22ba7d6a953489058bf744726baaeb162 Mon Sep 17 00:00:00 2001
+From: Swapnil Shinde <shindeswapnil028@gmail.com>
+Date: Sat, 5 Dec 2026 19:04:19 +0530
+Subject: [PATCH] wifi: rtw88: coex: improve Wi-Fi throughput and A2DP
+ coexistence on RTL8723D
+
+On shared-antenna RTL8723D combo adapters (10ec:d723 / 0bda:b009),
+Bluetooth coexistence currently degrades Wi-Fi throughput in three ways:
+
+1. In rtw_coex_action_bt_a2dp(), shared-antenna devices select TDMA
+   case-13/14 (0x51, 0x08, 0x03, 0x10, 0x54/0x55) with 4-slot timing and
+   PTA table 9/12. Both TDMA cases restrict the Wi-Fi window to 0x08
+   (~16%) and omit Power-Save Null-data notification (bit 0x20),
+   causing AP transmissions during BT slots to fail 802.11n HT CRC,
+   collapsing RX rate control to CCK_1M (1 Mbps / ~40-500 KB/s), and
+   triggering firmware TX report timeouts.
+
+2. In rtw_coex_action_bt_idle(), shared-antenna setups enable TDMA
+   time-slicing (tdma_case 3/7/17) and BT-priority PTA tables even when
+   Bluetooth is unconnected (COEX_BTSTATUS_NCON_IDLE) or connected-idle
+   with audio paused (COEX_BTSTATUS_CON_IDLE), needlessly throttling
+   Wi-Fi downloads during passive BT states.
+
+3. In rtw_coex_limited_wl(), clamping AMPDU aggregation (ampdu_limit_en)
+   truncates 802.11n packet bursts during Wi-Fi's TDMA window, while
+   relying solely on wl_gl_busy (updated every 2s at >100 packets) misses
+   short web-browsing and media-buffering bursts.
+
+For RTW_CHIP_TYPE_8723D shared-antenna setups:
+- Use PTA table 2 (0x66555555) and TDMA case-0 in rtw_coex_action_bt_idle()
+  so Wi-Fi retains full throughput when Bluetooth is unconnected or
+  connected-idle without active audio streaming.
+- During A2DP streaming (outside initial Wi-Fi connection), react
+  immediately to traffic bursts (>60 packets or wl_gl_busy) with 2-slot
+  PS-Null TDMA case-3 (0x61, 0x30, 0x03, 0x11, 0x11) and PTA table
+  14/12, falling back to PS-Null case-4 (0x61, 0x20, 0x03, 0x11, 0x11)
+  when Wi-Fi is idle so Bluetooth retains sufficient airtime buffer.
+- Keep AMPDU aggregation unclamped (tx_agg_ctrl = false) during BT
+  coexistence.
+
+Tested on an HP Laptop 15-da0xxx (RTL8723DE, firmware 48.0.0, BT FW
+0x828a96f1): standalone Wi-Fi holds ~5.0-5.8 MB/s with BT off and
+~3.6-5.2 MB/s with BT on/connected-idle, while simultaneous A2DP
+playback + downloads sustain ~2.4-4.7 MB/s (up from 40-500 KB/s) with
+zero audio dropouts and zero firmware TX report timeouts.
+
+Signed-off-by: Swapnil Shinde <shindeswapnil028@gmail.com>
+---
+ drivers/net/wireless/realtek/rtw88/coex.c | 46 ++++++++++++++++++-----
+ 1 file changed, 36 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/net/wireless/realtek/rtw88/coex.c b/drivers/net/wireless/realtek/rtw88/coex.c
+index 37c336d..57c719a 100644
+--- a/drivers/net/wireless/realtek/rtw88/coex.c
++++ b/drivers/net/wireless/realtek/rtw88/coex.c
+@@ -103,7 +103,8 @@ static void rtw_coex_limited_wl(struct rtw_dev *rtwdev)
+ 
+ 	if (!coex->under_5g && coex_dm->bt_status != COEX_BTSTATUS_NCON_IDLE) {
+ 		tx_limit = true;
+-		tx_agg_ctrl = true;
++		if (rtwdev->chip->id != RTW_CHIP_TYPE_8723D)
++			tx_agg_ctrl = true;
+ 	}
+ 
+ 	rtw_coex_limited_tx(rtwdev, tx_limit, tx_agg_ctrl);
+@@ -1747,7 +1748,10 @@ static void rtw_coex_action_bt_idle(struct rtw_dev *rtwdev)
+ 
+ 	if (efuse->share_ant) {
+ 		/* Shared-Ant */
+-		if (!coex_stat->wl_gl_busy) {
++		if (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
++			table_case = 2;
++			tdma_case = 0;
++		} else if (!coex_stat->wl_gl_busy) {
+ 			table_case = 10;
+ 			tdma_case = 3;
+ 		} else if (coex_dm->bt_status == COEX_BTSTATUS_NCON_IDLE) {
+@@ -2069,15 +2073,37 @@ static void rtw_coex_action_bt_a2dp(struct rtw_dev *rtwdev)
+ 
+ 	if (efuse->share_ant) {
+ 		/* Shared-Ant */
+-		if (coex_stat->wl_gl_busy && coex_stat->wl_noisy_level == 0)
+-			table_case = 12;
+-		else
+-			table_case = 9;
++		if (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
++			bool wl_need_wifi = coex_stat->wl_gl_busy ||
++					    (rtwdev->stats.tx_cnt +
++					     rtwdev->stats.rx_cnt > 60);
+ 
+-		if (coex_stat->wl_connecting || !coex_stat->wl_gl_busy)
+-			tdma_case = 14;
+-		else
+-			tdma_case = 13;
++			if (wl_need_wifi && coex_stat->wl_noisy_level == 0)
++				table_case = 14;
++			else
++				table_case = 12;
++
++			if (coex_stat->wl_connecting) {
++				tdma_case = 14;
++			} else if (!wl_need_wifi) {
++				slot_type = 0;
++				tdma_case = 4;
++			} else {
++				slot_type = 0;
++				tdma_case = 3;
++			}
++		} else {
++			if (coex_stat->wl_gl_busy &&
++			    coex_stat->wl_noisy_level == 0)
++				table_case = 12;
++			else
++				table_case = 9;
++
++			if (coex_stat->wl_connecting || !coex_stat->wl_gl_busy)
++				tdma_case = 14;
++			else
++				tdma_case = 13;
++		}
+ 	} else {
+ 		/* Non-Shared-Ant */
+ 		table_case = 112;
+-- 
+2.56.0
+
