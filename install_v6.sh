@@ -267,7 +267,7 @@ do_verify() {
 case "${1:-}" in
     --install)
         apply_patch
-        make -C "$BUILD_DIR" M="$RTW_DIR" modules -j"$(nproc)"
+        make -C "$BUILD_DIR" M="$RTW_DIR" rtw88_core.ko -j"$(nproc)"
         sudo mkdir -p "$UPDATES_DIR"
         sudo cp "${RTW_DIR}/rtw88_core.ko" "${UPDATES_DIR}/"
         sudo depmod -a

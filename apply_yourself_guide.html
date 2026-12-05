@@ -319,9 +319,12 @@ footer {
 </table>
 <h2>1. Download Your Running Kernel's Driver Source</h2>
 <pre><code>mkdir -p ~/rtw88-manual &amp;&amp; cd ~/rtw88-manual
-KVER=$(uname -r | cut -d'-' -f1)
+KFULL=$(uname -r | cut -d'-' -f1)
+KMAJOR=$(uname -r | cut -d'.' -f1,2)
 URL="https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/linux.git"
-git clone --depth 1 --filter=blob:none --sparse -b "v${KVER}" "$URL" linux-rtw-fix
+git clone --depth 1 --filter=blob:none --sparse -b "v${KFULL}" "$URL" linux-rtw-fix || \
+git clone --depth 1 --filter=blob:none --sparse -b "v${KMAJOR}" "$URL" linux-rtw-fix || \
+git clone --depth 1 --filter=blob:none --sparse "$URL" linux-rtw-fix
 cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek/rtw88</code></pre>
 </section>
 <section id="mod-ampdu">
@@ -435,7 +438,7 @@ grep -n -A 22 "rtw_coex_action_bt_a2dp" drivers/net/wireless/realtek/rtw88/coex.
 <section id="build">
 <h2>6. Build and Install</h2>
 <pre><code>cd ~/rtw88-manual/linux-rtw-fix/drivers/net/wireless/realtek/rtw88
-make -C /usr/lib/modules/$(uname -r)/build M=$(pwd) modules -j$(nproc)
+make -C /usr/lib/modules/$(uname -r)/build M=$(pwd) rtw88_core.ko -j$(nproc)
 sudo mkdir -p /usr/lib/modules/$(uname -r)/updates
 sudo cp rtw88_core.ko /usr/lib/modules/$(uname -r)/updates/
 sudo depmod -a
