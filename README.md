@@ -1,5 +1,8 @@
 # Realtek RTL8723DE (`10ec:d723` / `0bda:b009`) 2.4 GHz Wi-Fi + Bluetooth Coexistence Analysis
 
+- **Interactive Web Guide:** [Open Interactive Guide](https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/index.html)
+- **Manual Source Patch Guide:** [View HTML Guide](https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/apply_yourself_guide.html)
+
 ## Quickstart (Any Linux Distro & Kernel)
 
 ### Prerequisites
