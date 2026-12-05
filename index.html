@@ -382,10 +382,6 @@
   <a href="https://github.com/sudo-WearTherinG/rtw88-8723de-coex-fix" class="nav-button">GitHub Repository</a>
 </div>
 
-<ul>
-<li><strong>Interactive Web Guide:</strong> <a href="https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/index.html">Open Interactive Guide</a></li>
-<li><strong>Manual Source Patch Guide:</strong> <a href="https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/apply_yourself_guide.html">View HTML Guide</a></li>
-</ul>
 <h2>Quickstart (Any Linux Distro &amp; Kernel)</h2>
 <h3>Prerequisites</h3>
 <p>Install your distro&#x27;s kernel headers, <code>git</code>, <code>make</code>, <code>gcc</code>, and <code>python3</code> (e.g. <code>sudo pacman -S linux-headers base-devel git python</code> on Arch/Omarchy, or <code>sudo apt install linux-headers-$(uname -r) build-essential git python3</code> on Debian/Ubuntu).</p>
@@ -460,12 +456,6 @@ chmod +x install_v6.sh
 <li><strong>Active Build:</strong> Stock <code>rtw88_core.ko.zst</code> (<code>DE232D7C09CB58A219551C8</code>) after <code>./install_v2.sh --uninstall</code></li>
 <li><strong>Measured Speed (BT ON + TWS A2DP Streaming, HTTP/2 TCP):</strong> <strong>1.6–2.2 MB/s sustained</strong> (started at 1.7 MB/s, peaked at 2.3 MB/s).</li>
 <li><strong>Net Improvement of <code>v2</code> over Stock (Same CDN, Same Signal, Same HTTP/2 Stack):</strong> <strong>+36% to +50% sustained throughput gain</strong> (<code>2.4–3.0 MB/s</code> vs <code>1.6–2.2 MB/s</code>), eliminating the <code>0x08</code> Wi-Fi window starvation, missing PS-Null buffering, and <code>0x20</code> AMPDU burst clamping.</li>
-</ul>
-<h3>8. Stock Driver A/B Comparison (<code>iso.omarchy.org</code> + TWS A2DP Streaming)</h3>
-<ul>
-<li><strong>Active Build:</strong> Stock <code>rtw88_core.ko.zst</code> (<code>DE232D7C09CB58A219551C8</code>) after <code>./install_v2.sh --uninstall</code></li>
-<li><strong>Measured Speed (BT ON + TWS A2DP Streaming, HTTP/2 TCP):</strong> <strong>1.6–2.2 MB/s sustained</strong> (started at 1.7 MB/s, peaked at 2.3 MB/s).</li>
-<li><strong>Net Improvement of <code>v2</code> over Stock (Same CDN, Same Signal, Same HTTP/2 Stack):</strong> <strong>+36% to +50% sustained throughput gain</strong> (<code>2.4–3.0 MB/s</code> vs <code>1.6–2.2 MB/s</code>), eliminating the <code>0x08</code> Wi-Fi window starvation, missing PS-Null buffering, and <code>0x20</code> AMPDU burst clamping.</li>
 <li><strong>Stock Driver (BT OFF Baseline on <code>iso.omarchy.org</code>):</strong> <strong>5.1 MB/s sustained</strong>, matching <code>v2</code> BT-OFF (<code>5.0–5.8 MB/s</code>) and confirming zero standalone Wi-Fi regression.</li>
 </ul>
 <h3>9. Cold-Boot Persistence &amp; Multi-Gigabyte Stress Check (<code>mmatechnical.com</code> 10 GB ISO)</h3>
@@ -481,8 +471,8 @@ chmod +x install_v6.sh
 <h2>11. <code>v3</code> Smart Dynamic Coexistence (<code>install_v3.sh</code> / <code>rtw88-8723d-a2dp-coex-v3.patch</code>)</h2>
 <h3>Root-Cause Discovery in <code>main.c</code> (<code>rtw_watch_dog_work</code>) &amp; <code>coex.c</code> (<code>rtw_coex_action_bt_idle</code>)</h3>
 <ol>
-<li>1. <strong>Unconnected Bluetooth Throttling (<code>COEX_BTSTATUS_NCON_IDLE</code>):</strong> In stock <code>rtw_coex_action_bt_idle()</code>, when Bluetooth is powered ON with <strong>no device connected</strong>, the driver still applies TDMA time-slicing (<code>tdma_case = 3/7/17</code>) and <code>Table 10/11</code>, unnecessarily slicing Wi-Fi airtime.</li>
-<li>2. <strong>2-Second / 100-Packet Watchdog Lag (<code>main.c:243</code>):</strong> <code>rtw_watch_dog_work()</code> only updates <code>RTW_FLAG_BUSY_TRAFFIC</code> (<code>wl_gl_busy</code>) every 2 seconds and requires <code>tx_cnt &gt; 100 || rx_cnt &gt; 100</code>. Short webpage navigation bursts and YouTube audio chunks (15–80 packets) never triggered <code>wl_gl_busy</code>, leaving A2DP in idle timing during web browsing.</li>
+<li><strong>Unconnected Bluetooth Throttling (<code>COEX_BTSTATUS_NCON_IDLE</code>):</strong> In stock <code>rtw_coex_action_bt_idle()</code>, when Bluetooth is powered ON with <strong>no device connected</strong>, the driver still applies TDMA time-slicing (<code>tdma_case = 3/7/17</code>) and <code>Table 10/11</code>, unnecessarily slicing Wi-Fi airtime.</li>
+<li><strong>2-Second / 100-Packet Watchdog Lag (<code>main.c:243</code>):</strong> <code>rtw_watch_dog_work()</code> only updates <code>RTW_FLAG_BUSY_TRAFFIC</code> (<code>wl_gl_busy</code>) every 2 seconds and requires <code>tx_cnt &gt; 100 || rx_cnt &gt; 100</code>. Short webpage navigation bursts and YouTube audio chunks (15–80 packets) never triggered <code>wl_gl_busy</code>, leaving A2DP in idle timing during web browsing.</li>
 </ol>
 <h3><code>v3</code> Airtime Split Matrix (<code>RTW_CHIP_TYPE_8723D</code>)</h3>
 <table><thead><tr><th>State</th><th>Wi-Fi Share</th><th>BT Share</th><th>TDMA / PTA Profile</th></tr></thead><tbody>
@@ -496,21 +486,21 @@ chmod +x install_v6.sh
 <h2>12. <code>v6</code> Final Smart Coexistence (<code>install_v6.sh</code> / <code>rtw88-8723d-a2dp-coex-v6.patch</code>)</h2>
 <h3>Key Improvements in <code>v6</code> (<code>srcversion: B0345CE999596A2B2BF6E19</code>)</h3>
 <ol>
-<li>1. <strong>Unconnected &amp; Paused-Audio Wi-Fi Authority (<code>rtw_coex_action_bt_idle</code>):</strong></li>
+<li><strong>Unconnected &amp; Paused-Audio Wi-Fi Authority (<code>rtw_coex_action_bt_idle</code>):</strong></li>
 </ol>
 <ul>
 <li>Sets <strong><code>table_case = 2</code> (<code>0x66555555</code>)</strong> and <strong><code>tdma_case = 0</code></strong> for <code>RTW_CHIP_TYPE_8723D</code> whenever Bluetooth is disconnected (<code>COEX_BTSTATUS_NCON_IDLE</code>) or connected with audio paused (<code>COEX_BTSTATUS_CON_IDLE</code>).</li>
 <li>Prevents Bluetooth sniff/keep-alive polls from preempting Wi-Fi TCP packet trains (which occurred under <code>Table 14</code> <code>0xaaaa5aaa</code>), restoring <strong>3.6–5.2 MB/s</strong> download throughput even while TWS earbuds remain paired and connected.</li>
 </ul>
 <ol>
-<li>2. <strong>Instant Burst-Aware A2DP Coexistence (<code>rtw_coex_action_bt_a2dp</code>):</strong></li>
+<li><strong>Instant Burst-Aware A2DP Coexistence (<code>rtw_coex_action_bt_a2dp</code>):</strong></li>
 </ol>
 <ul>
 <li>Triggers <strong><code>table_case = 14</code> + 2-slot PS-Null <code>tdma_case = 3</code> (<code>61 30 03 11 11</code>, 48% Wi-Fi / 52% BT)</strong> immediately when <code>coex_stat-&gt;wl_gl_busy</code> or <code>rtwdev-&gt;stats.tx_cnt + rtwdev-&gt;stats.rx_cnt &gt; 60</code> (page loads, media chunks, downloads).</li>
 <li>Drops smoothly to <strong><code>table_case = 12</code> + PS-Null <code>tdma_case = 4</code> (<code>61 20 03 11 11</code>, 32% Wi-Fi / 68% BT)</strong> during idle/background keepalives (<code>&lt;= 60</code> packets), preventing lap-distance RF attenuation from causing A2DP audio dropouts.</li>
 </ul>
 <ol>
-<li>3. <strong>Unclamped 802.11n AMPDU Aggregation (<code>rtw_coex_limited_wl</code>):</strong></li>
+<li><strong>Unclamped 802.11n AMPDU Aggregation (<code>rtw_coex_limited_wl</code>):</strong></li>
 </ol>
 <ul>
 <li>Keeps <code>tx_agg_ctrl = false</code> (<code>ampdu_limit_en = false</code>) on <code>RTW_CHIP_TYPE_8723D</code>, removing the <code>0x20</code> <code>REG_AMPDU_MAX_TIME_V1</code> burst truncation during coexistence.</li>
@@ -536,9 +526,9 @@ chmod +x install_v6.sh
 </tbody></table>
 <h3>Additional Real-World Observations</h3>
 <ol>
-<li>1. <strong>Periodic Multi-Second Latency Spikes During Idle:</strong> Even with <code>iw dev wlo1 get power_save</code> confirmed <code>off</code>, brief ~2–3 second latency spikes occur roughly every 2–3 minutes when the system is completely idle due to NetworkManager&#x27;s periodic background multi-channel Wi-Fi scan (<code>rtw_coex_action_wl_linkscan</code>), which temporarily leaves channel 1 to scan channels 2–13.</li>
-<li>2. <strong>PipeWire A2DP Suspend Delay on Pause:</strong> When pausing media playback in a browser, PipeWire keeps the Bluetooth A2DP sink active for ~3–5 seconds before suspending to <code>conn-idle</code>; once suspended, <code>v6</code> immediately restores <code>TDMA case-0</code> (<code>100%</code> Wi-Fi) and download throughput climbs back to full line speed (<code>3.6–5.2 MB/s</code>).</li>
-<li>3. <strong>Archived Test Logs &amp; Tooling (<code>~/rtw88_coex_patch/</code>):</strong></li>
+<li><strong>Periodic Multi-Second Latency Spikes During Idle:</strong> Even with <code>iw dev wlo1 get power_save</code> confirmed <code>off</code>, brief ~2–3 second latency spikes occur roughly every 2–3 minutes when the system is completely idle due to NetworkManager&#x27;s periodic background multi-channel Wi-Fi scan (<code>rtw_coex_action_wl_linkscan</code>), which temporarily leaves channel 1 to scan channels 2–13.</li>
+<li><strong>PipeWire A2DP Suspend Delay on Pause:</strong> When pausing media playback in a browser, PipeWire keeps the Bluetooth A2DP sink active for ~3–5 seconds before suspending to <code>conn-idle</code>; once suspended, <code>v6</code> immediately restores <code>TDMA case-0</code> (<code>100%</code> Wi-Fi) and download throughput climbs back to full line speed (<code>3.6–5.2 MB/s</code>).</li>
+<li><strong>Archived Test Logs &amp; Tooling (<code>~/rtw88_coex_patch/</code>):</strong></li>
 </ol>
 <ul>
 <li><code>install_v6.sh</code> (<code>--install</code>, <code>--uninstall</code>, <code>--verify</code> with live hardware register percentage calculation and <code>Human Summary</code>)</li>
