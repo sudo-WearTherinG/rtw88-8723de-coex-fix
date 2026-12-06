@@ -393,7 +393,7 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 		if (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
 			bool wl_need_wifi = coex_stat->wl_gl_busy ||
 					    (rtwdev->stats.tx_cnt +
-					     rtwdev->stats.rx_cnt > 60);
+					     rtwdev->stats.rx_cnt > 20);
 
 			if (wl_need_wifi && coex_stat->wl_noisy_level == 0)
 				table_case = 14;

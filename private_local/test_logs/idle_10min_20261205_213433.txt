@@ -1,0 +1,19 @@
+=== 10-Minute Idle Wi-Fi + BT Connected Stability Test (20261205_213433) ===
+Start Time: Sat Dec  5 09:34:33 PM IST 2026
+
+--- [1] Initial Hardware & Coex State ---
+
+==> Live Coexistence Status (Raw):
+[Tx Rate] =  MCS6     (0x12)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = conn-idle/ -62dBm/ 0/ 98
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+
+==> Human Summary:
+Wi-Fi Speed / Signal : 65.0 MBit/s MCS 7 (-46 dBm)
+Bluetooth State      : Connected, Audio Paused / Silent
+Antenna Split        : 100% Wi-Fi / 0% Bluetooth (TDMA Off - Full Wi-Fi)
+Priority Mode        : Wi-Fi Wins Priority (Table 2)

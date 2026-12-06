@@ -310,7 +310,7 @@ chmod +x install_v6.sh
 <li>2. <strong>Instant Burst-Aware A2DP Coexistence (<code>rtw_coex_action_bt_a2dp</code>):</strong></li>
 </ol>
 <ul>
-<li>Triggers <strong><code>table_case = 14</code> + 2-slot PS-Null <code>tdma_case = 3</code> (<code>61 30 03 11 11</code>, 48% Wi-Fi / 52% BT)</strong> immediately when <code>coex_stat-&gt;wl_gl_busy</code> or <code>rtwdev-&gt;stats.tx_cnt + rtwdev-&gt;stats.rx_cnt &gt; 60</code> (page loads, media chunks, downloads).</li>
+<li>Triggers <strong><code>table_case = 14</code> + 2-slot PS-Null <code>tdma_case = 3</code> (<code>61 30 03 11 11</code>, 48% Wi-Fi / 52% BT)</strong> immediately when <code>coex_stat-&gt;wl_gl_busy</code> or <code>rtwdev-&gt;stats.tx_cnt + rtwdev-&gt;stats.rx_cnt &gt; 20</code> (page loads, media chunks, downloads).</li>
 <li>Drops smoothly to <strong><code>table_case = 12</code> + PS-Null <code>tdma_case = 4</code> (<code>61 20 03 11 11</code>, 32% Wi-Fi / 68% BT)</strong> during idle/background keepalives (<code>&lt;= 60</code> packets), preventing lap-distance RF attenuation from causing A2DP audio dropouts.</li>
 </ul>
 <ol>

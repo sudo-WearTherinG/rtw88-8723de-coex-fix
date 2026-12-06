@@ -1,0 +1,619 @@
+================================================================================
+Realtek RTL8723DE (10ec:d723 / 0bda:b009) — Live YouTube + A2DP Coexistence Log
+Kernel: 7.3.6-11-omarchy | Driver: rtw88_core (v6 patched) | Interval: 0.5s
+================================================================================
+
+WHAT THIS LOG PROVES (30-SECOND LIVE CAPTURE SUMMARY):
+- Total Samples Captured : 60 snapshots (0.5s apart over 30 seconds)
+- Video Chunk Fetching   : 16 samples -> 48% Wi-Fi / 52% BT (TDMA case-3, Table 14)
+  (Triggered automatically when YouTube downloads a video segment >60 pkts/s)
+- Buffer Full / Playing  : 36 samples -> 32% Wi-Fi / 68% BT (TDMA case-4, Table 12)
+  (Once RAM buffer is full, gives maximum protection to Bluetooth TWS audio)
+- Audio Paused / Silent  : 8 samples -> 100% Wi-Fi / 0% BT (TDMA case-0, Table 2)
+  (Zero antenna toggling when audio pauses; instant full-speed Wi-Fi)
+- BT Retries / FW Errors : 0 retries, 0 firmware timeouts across all 60 samples
+
+================================================================================
+RAW KERNEL DEBUGFS SNAPSHOTS WITH PLAIN-ENGLISH TRANSLATION
+================================================================================
+
+17:03:11.8
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:12.4
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:12.9
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:13.5
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:14.1
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:14.7
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:15.2
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:15.8
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:16.3
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:16.9
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:17.5
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:18.0
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:18.6
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -50dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:19.1
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:19.7
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:20.3
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:20.8
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:21.4
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:22.0
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:22.5
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:23.1
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:23.7
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:24.3
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:24.9
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:25.5
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:26.1
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:26.7
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:27.2
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:27.8
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:28.4
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:28.9
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:29.5
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS7     (0x13)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:30.0
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:30.6
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:31.2
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:31.8
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -60dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 20 03 11 11 (case-4)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Video buffer full / audio playing: 32% Wi-Fi / 68% BT (Audio-Protected Table 12, 0 BT retries)
+---
+17:03:32.5
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = conn-idle/ -56dBm/ 0/ 31
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Audio paused (conn-idle): 100% Wi-Fi / 0% BT (TDMA Off, Table 2)
+---
+17:03:33.0
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = conn-idle/ -56dBm/ 0/ 31
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Audio paused (conn-idle): 100% Wi-Fi / 0% BT (TDMA Off, Table 2)
+---
+17:03:33.6
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = conn-idle/ -56dBm/ 0/ 31
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Audio paused (conn-idle): 100% Wi-Fi / 0% BT (TDMA Off, Table 2)
+---
+17:03:34.2
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = conn-idle/ -56dBm/ 0/ 31
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Audio paused (conn-idle): 100% Wi-Fi / 0% BT (TDMA Off, Table 2)
+---
+17:03:34.7
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS6     (0x12)
+BT status/ rssi/ retry/ pop              = conn-idle/ -56dBm/ 0/ 31
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Audio paused (conn-idle): 100% Wi-Fi / 0% BT (TDMA Off, Table 2)
+---
+17:03:35.3
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = conn-idle/ -56dBm/ 0/ 31
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Audio paused (conn-idle): 100% Wi-Fi / 0% BT (TDMA Off, Table 2)
+---
+17:03:35.8
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = conn-idle/ -56dBm/ 0/ 31
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Audio paused (conn-idle): 100% Wi-Fi / 0% BT (TDMA Off, Table 2)
+---
+17:03:36.4
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS5     (0x11)
+BT status/ rssi/ retry/ pop              = conn-idle/ -56dBm/ 0/ 31
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] Audio paused (conn-idle): 100% Wi-Fi / 0% BT (TDMA Off, Table 2)
+---
+17:03:37.0
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS5     (0x11)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:37.6
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:38.1
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:38.7
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS3     (0xf)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:39.3
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:39.8
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:40.4
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:41.0
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:41.6
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:42.2
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:42.8
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS3     (0xf)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:43.3
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:43.9
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:44.5
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:45.1
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---
+17:03:45.7
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = busy/ -56dBm/ 0/ 31
+Profiles                                 = A2DP, (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+-> [HUMAN SUMMARY] YouTube downloading video chunk: 48% Wi-Fi / 52% BT (PS-Null ON, Table 14, 0 BT retries)
+---

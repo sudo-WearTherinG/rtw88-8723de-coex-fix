@@ -128,7 +128,7 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
    - Sets **`table_case = 2` (`0x66555555`)** and **`tdma_case = 0`** for `RTW_CHIP_TYPE_8723D` whenever Bluetooth is disconnected (`COEX_BTSTATUS_NCON_IDLE`) or connected with audio paused (`COEX_BTSTATUS_CON_IDLE`).
    - Prevents Bluetooth sniff/keep-alive polls from preempting Wi-Fi TCP packet trains (which occurred under `Table 14` `0xaaaa5aaa`), restoring **3.6–5.2 MB/s** download throughput even while TWS earbuds remain paired and connected.
 2. **Instant Burst-Aware A2DP Coexistence (`rtw_coex_action_bt_a2dp`):**
-   - Triggers **`table_case = 14` + 2-slot PS-Null `tdma_case = 3` (`61 30 03 11 11`, 48% Wi-Fi / 52% BT)** immediately when `coex_stat->wl_gl_busy` or `rtwdev->stats.tx_cnt + rtwdev->stats.rx_cnt > 60` (page loads, media chunks, downloads).
+   - Triggers **`table_case = 14` + 2-slot PS-Null `tdma_case = 3` (`61 30 03 11 11`, 48% Wi-Fi / 52% BT)** immediately when `coex_stat->wl_gl_busy` or `rtwdev->stats.tx_cnt + rtwdev->stats.rx_cnt > 20` (page loads, media chunks, downloads).
    - Drops smoothly to **`table_case = 12` + PS-Null `tdma_case = 4` (`61 20 03 11 11`, 32% Wi-Fi / 68% BT)** during idle/background keepalives (`<= 60` packets), preventing lap-distance RF attenuation from causing A2DP audio dropouts.
 3. **Unclamped 802.11n AMPDU Aggregation (`rtw_coex_limited_wl`):**
    - Keeps `tx_agg_ctrl = false` (`ampdu_limit_en = false`) on `RTW_CHIP_TYPE_8723D`, removing the `0x20` `REG_AMPDU_MAX_TIME_V1` burst truncation during coexistence.

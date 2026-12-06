@@ -68,9 +68,13 @@ new_wl = """static void rtw_coex_limited_wl(struct rtw_dev *rtwdev)
 \tbool tx_agg_ctrl = false;
 
 \tif (!coex->under_5g && coex_dm->bt_status != COEX_BTSTATUS_NCON_IDLE) {
-\t\ttx_limit = true;
-\t\tif (rtwdev->chip->id != RTW_CHIP_TYPE_8723D)
+\t\tif (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
+\t\t\tif (coex_dm->bt_status == COEX_BTSTATUS_ACL_BUSY)
+\t\t\t\ttx_limit = true;
+\t\t} else {
+\t\t\ttx_limit = true;
 \t\t\ttx_agg_ctrl = true;
+\t\t}
 \t}
 
 \trtw_coex_limited_tx(rtwdev, tx_limit, tx_agg_ctrl);
@@ -139,7 +143,7 @@ new_a2dp = """\tif (efuse->share_ant) {
 \t\tif (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
 \t\t\tbool wl_need_wifi = coex_stat->wl_gl_busy ||
 \t\t\t\t\t    (rtwdev->stats.tx_cnt +
-\t\t\t\t\t     rtwdev->stats.rx_cnt > 60);
+\t\t\t\t\t     rtwdev->stats.rx_cnt > 20);
 
 \t\t\tif (wl_need_wifi && coex_stat->wl_noisy_level == 0)
 \t\t\t\ttable_case = 14;

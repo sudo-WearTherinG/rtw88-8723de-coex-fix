@@ -1,0 +1,172 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+KVER="$(uname -r)"
+RTW_DIR="/home/penguine/rtw88_coex_patch/linux-rtw88-coex/drivers/net/wireless/realtek/rtw88"
+PATCH_OUT="/home/penguine/rtw88_coex_patch/rtw88-8723d-a2dp-coex-v2.patch"
+UPDATES_DIR="/lib/modules/${KVER}/updates"
+BUILD_DIR="/lib/modules/${KVER}/build"
+
+BUSY_CASE=3
+IDLE_CASE=4
+PROFILE_LABEL="v2: Balanced TDMA (Case-3/4) + Unclamped AMPDU Aggregation"
+
+apply_patch() {
+    cd "$RTW_DIR"
+    git reset --hard HEAD -q
+    git clean -fd -q
+
+    BUSY_CASE="$BUSY_CASE" IDLE_CASE="$IDLE_CASE" python3 - << 'PY'
+import os
+
+busy_case = os.environ["BUSY_CASE"]
+idle_case = os.environ["IDLE_CASE"]
+
+with open("coex.c", "r") as f:
+    src = f.read()
+
+old_wl = """static void rtw_coex_limited_wl(struct rtw_dev *rtwdev)
+{
+\tstruct rtw_coex *coex = &rtwdev->coex;
+\tstruct rtw_coex_dm *coex_dm = &coex->dm;
+\tbool tx_limit = false;
+\tbool tx_agg_ctrl = false;
+
+\tif (!coex->under_5g && coex_dm->bt_status != COEX_BTSTATUS_NCON_IDLE) {
+\t\ttx_limit = true;
+\t\ttx_agg_ctrl = true;
+\t}
+
+\trtw_coex_limited_tx(rtwdev, tx_limit, tx_agg_ctrl);
+}"""
+
+new_wl = """static void rtw_coex_limited_wl(struct rtw_dev *rtwdev)
+{
+\tstruct rtw_coex *coex = &rtwdev->coex;
+\tstruct rtw_coex_dm *coex_dm = &coex->dm;
+\tbool tx_limit = false;
+\tbool tx_agg_ctrl = false;
+
+\tif (!coex->under_5g && coex_dm->bt_status != COEX_BTSTATUS_NCON_IDLE) {
+\t\ttx_limit = true;
+\t\tif (rtwdev->chip->id != RTW_CHIP_TYPE_8723D)
+\t\t\ttx_agg_ctrl = true;
+\t}
+
+\trtw_coex_limited_tx(rtwdev, tx_limit, tx_agg_ctrl);
+}"""
+
+old_a2dp = """\tif (efuse->share_ant) {
+\t\t/* Shared-Ant */
+\t\tif (coex_stat->wl_gl_busy && coex_stat->wl_noisy_level == 0)
+\t\t\ttable_case = 12;
+\t\telse
+\t\t\ttable_case = 9;
+
+\t\tif (coex_stat->wl_connecting || !coex_stat->wl_gl_busy)
+\t\t\ttdma_case = 14;
+\t\telse
+\t\t\ttdma_case = 13;
+\t} else {"""
+
+new_a2dp = f"""\tif (efuse->share_ant) {{
+\t\t/* Shared-Ant */
+\t\tif (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {{
+\t\t\tif (coex_stat->wl_gl_busy &&
+\t\t\t    coex_stat->wl_noisy_level == 0)
+\t\t\t\ttable_case = 14;
+\t\t\telse
+\t\t\t\ttable_case = 12;
+
+\t\t\tif (coex_stat->wl_connecting) {{
+\t\t\t\ttdma_case = 14;
+\t\t\t}} else if (!coex_stat->wl_gl_busy) {{
+\t\t\t\tslot_type = 0;
+\t\t\t\ttdma_case = {idle_case};
+\t\t\t}} else {{
+\t\t\t\tslot_type = 0;
+\t\t\t\ttdma_case = {busy_case};
+\t\t\t}}
+\t\t}} else {{
+\t\t\tif (coex_stat->wl_gl_busy &&
+\t\t\t    coex_stat->wl_noisy_level == 0)
+\t\t\t\ttable_case = 12;
+\t\t\telse
+\t\t\t\ttable_case = 9;
+
+\t\t\tif (coex_stat->wl_connecting || !coex_stat->wl_gl_busy)
+\t\t\t\ttdma_case = 14;
+\t\t\telse
+\t\t\t\ttdma_case = 13;
+\t\t}}
+\t}} else {{"""
+
+assert old_wl in src, "rtw_coex_limited_wl not found"
+assert old_a2dp in src, "rtw_coex_action_bt_a2dp not found"
+src = src.replace(old_wl, new_wl, 1).replace(old_a2dp, new_a2dp, 1)
+with open("coex.c", "w") as f:
+    f.write(src)
+PY
+
+    git diff > "$PATCH_OUT"
+    echo "==> Patch exported to: $PATCH_OUT"
+}
+
+reload_modules() {
+    echo "==> Reloading rtw88 modules..."
+    sudo modprobe -r rtw88_8723de rtw88_8723d rtw88_8723x rtw88_pci rtw88_core 2>/dev/null || true
+    sudo modprobe rtw88_8723de
+}
+
+do_verify() {
+    echo "==> Checking rtw88_core v2 status for kernel ${KVER}..."
+    local mod_path installed_src loaded_src
+    mod_path="$(modinfo -F filename rtw88_core 2>/dev/null || echo 'not found')"
+    installed_src="$(modinfo -F srcversion rtw88_core 2>/dev/null || echo 'unknown')"
+    loaded_src="$(cat /sys/module/rtw88_core/srcversion 2>/dev/null || echo 'not loaded')"
+
+    echo "Active module path : ${mod_path}"
+    echo "Installed srcversion: ${installed_src}"
+    echo "Loaded srcversion   : ${loaded_src}"
+
+    if [[ "$mod_path" == *"/updates/rtw88_core.ko"* ]] && [[ "$installed_src" == "$loaded_src" ]]; then
+        echo "Status              : INSTALLED & ACTIVE (loaded in running kernel)"
+    else
+        echo "Status              : STOCK OR RELOAD NEEDED"
+    fi
+
+    echo ""
+    echo "==> Contents of ${UPDATES_DIR}:"
+    ls -la "${UPDATES_DIR}/" 2>/dev/null || true
+
+    echo ""
+    echo "==> Live Coexistence Status:"
+    sudo sh -c 'cat /sys/kernel/debug/ieee80211/phy*/rtw88/coex_info 2>/dev/null | grep -E "BT status|Profiles|Rate|TDMA|Table|430/ 434"' || true
+}
+
+case "${1:-}" in
+    --install)
+        apply_patch
+        make -C "$BUILD_DIR" M="$RTW_DIR" modules -j"$(nproc)"
+        sudo mkdir -p "$UPDATES_DIR"
+        sudo cp "${RTW_DIR}/rtw88_core.ko" "${UPDATES_DIR}/"
+        sudo depmod -a
+        reload_modules
+        sleep 2
+        do_verify
+        ;;
+    --uninstall)
+        sudo rm -f "${UPDATES_DIR}/rtw88_core.ko"
+        sudo depmod -a
+        reload_modules
+        sleep 2
+        do_verify
+        ;;
+    --verify)
+        do_verify
+        ;;
+    *)
+        echo "Usage: $(basename "$0") [--install|--uninstall|--verify]"
+        exit 1
+        ;;
+esac
