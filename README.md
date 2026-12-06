@@ -3,6 +3,8 @@
 - **Interactive Web Guide:** [Open Interactive Guide](https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/index.html)
 - **Manual Source Patch Guide:** [View HTML Guide](https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/apply_yourself_guide.html)
 
+- **Companion Warm-Reboot Fix (`btusb.c`):** [linux-rtl8723de-driver-patch](https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch/) ([Web Guide](https://sudo-wearthering.github.io/linux-rtl8723de-driver-patch/))
+
 ## Quickstart (Any Linux Distro & Kernel)
 
 ### Prerequisites
@@ -70,7 +72,7 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
 - **Conclusion:** Hardware is operating at full 20 MHz 1x1 `MCS 7` PHY ceiling with zero MAC-layer retries; `v1` (`rtw88-8723d-a2dp-coex.patch`) is complete and ready for multi-day daily-driver validation prior to `linux-wireless` submission.
 
 ### 6. `v2` High-Speed CDN Verification (`iso.omarchy.org`)
-- **Test URL:** `https://iso.omarchy.org/omarchy-4.6.0-x86.iso`
+- **Test URL:** `https://iso.omarchy.org/omarchy-4.6.0-x86.iso
 - **Active Build:** `v2` (`install_v2.sh` — `TDMA case-3` `61 30 03 11 11` + `Table 14` + `tx_agg_ctrl = false` unclamped AMPDU)
 - **Measured Speed:** **4.5–6.0 MB/s** (~36–48 Mbps, saturating the 50 Mbps / 6.25 MB/s ISP line).
 - **Updated Conclusion:** Lifting `tx_agg_ctrl` (`ampdu_limit_en = false`) alongside PS-Null TDMA `case-3` on `RTW_CHIP_TYPE_8723D` unlocks full ~50 Mbps line-rate throughput on fast edge CDNs.

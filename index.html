@@ -1,475 +1,367 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1020">
-<meta name="description" content="A technical investigation into RTL8723DE 2.4 GHz Wi-Fi and Bluetooth coexistence, including driver changes, register analysis and measured results.">
-<title>RTL8723DE Coexistence Lab | Wi-Fi + Bluetooth</title>
+<title>Fixing RTL8723DE 2.4 GHz Wi-Fi &amp; Bluetooth A2DP Coexistence in rtw88</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+  * { box-sizing: border-box; }
+  body {
+    background: #16181d;
+    color: #e2e6ec;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 36px 20px 72px;
+  }
+  h1 {
+    font-size: 1.8rem;
+    line-height: 1.3;
+    color: #ffffff;
+    margin: 0 0 8px;
+  }
+  .byline {
+    color: #9aa4b2;
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 1.35rem;
+    color: #ffffff;
+    border-bottom: 1px solid #2d333f;
+    padding-bottom: 8px;
+    margin-top: 42px;
+  }
+  h3 {
+    font-size: 1.1rem;
+    color: #f0f4f8;
+    margin-top: 26px;
+  }
+  p, ul, ol { margin: 12px 0; }
+  li { margin: 6px 0; }
+  a { color: #58a6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
 
-:root{
-  --bg:#080d19;--panel:#101827;--panel2:#131f31;--panel3:#0c1423;
-  --line:rgba(160,181,212,.14);--line2:rgba(160,181,212,.24);
-  --text:#e8eef8;--muted:#98a8bf;--dim:#71829c;
-  --cyan:#62e4df;--blue:#7da9ff;--violet:#b49aff;--green:#79e0ae;
-  --amber:#f5c777;--red:#ff8d93;--shadow:0 24px 70px rgba(0,0,0,.28);
-  --mono:'DM Mono',ui-monospace,monospace;--sans:'DM Sans',system-ui,sans-serif;
-  --display:'Manrope','DM Sans',sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:32px}
-body{margin:0;background:
- radial-gradient(900px 600px at 80% -10%,rgba(85,116,221,.16),transparent 60%),
- radial-gradient(700px 500px at -15% 30%,rgba(57,201,190,.09),transparent 60%),var(--bg);
- color:var(--text);font:15px/1.72 var(--sans)}
-a{color:var(--cyan);text-decoration:none}
-a:hover{text-decoration:underline}
-button{font:inherit}
-::selection{background:rgba(98,228,223,.25)}
-.shell{width:min(1440px,100%);margin:auto;padding:0 34px}
-.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;font:700 13px var(--display);letter-spacing:.11em;text-transform:uppercase}
-.brand-mark{width:31px;height:31px;border:1px solid rgba(98,228,223,.5);border-radius:9px;display:grid;place-items:center;color:var(--cyan);background:rgba(98,228,223,.08);font:500 12px var(--mono)}
-.top-actions{display:flex;align-items:center;gap:10px}
-.top-link,.theme-btn{border:1px solid var(--line2);background:rgba(16,24,39,.7);color:var(--muted);padding:8px 12px;border-radius:8px;font-size:12px}
-.theme-btn{cursor:pointer}
-.hero{padding:76px 0 56px;position:relative}
-.eyebrow{display:flex;align-items:center;gap:10px;color:var(--cyan);font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase}
-.eyebrow:before{content:"";height:1px;width:28px;background:var(--cyan)}
-.hero h1{font:800 clamp(38px,6vw,76px)/1.04 var(--display);letter-spacing:-.055em;max-width:950px;margin:22px 0 18px}
-.hero h1 span{color:var(--cyan)}
-.hero-copy{max-width:760px;color:#aab8cc;font-size:17px;line-height:1.8;margin:0}
-.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);border-radius:999px;padding:6px 11px;color:var(--muted);font:11px var(--mono);background:rgba(16,24,39,.6)}
-.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(121,224,174,.7)}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 17px;border-radius:9px;font-weight:700;font-size:13px;transition:.2s;border:1px solid var(--line2)}
-.btn-primary{background:var(--cyan);color:#06131a;border-color:var(--cyan)}
-.btn-primary:hover{background:#8af4ed;text-decoration:none;transform:translateY(-1px)}
-.btn-ghost{background:rgba(16,24,39,.7);color:var(--text)}
-.btn-ghost:hover{border-color:var(--cyan);text-decoration:none}
-.hero-visual{position:absolute;right:25px;top:95px;width:290px;height:220px;opacity:.75;pointer-events:none}
-.hero-visual svg{width:100%;height:100%}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 54px}
-.stat{padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(19,31,49,.92),rgba(12,20,35,.9));min-height:104px}
-.stat-label{color:var(--dim);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.stat-value{font:700 27px var(--display);letter-spacing:-.04em;margin-top:7px}
-.stat-note{color:var(--muted);font-size:11px;margin-top:1px}
-.content-grid{display:grid;grid-template-columns:245px minmax(0,1fr);gap:38px;align-items:start;padding-bottom:100px}
-.sidebar{position:sticky;top:22px;border:1px solid var(--line);border-radius:13px;background:rgba(13,21,35,.86);padding:17px;max-height:calc(100vh - 44px);overflow:auto}
-.side-title{font:500 10px var(--mono);color:var(--dim);letter-spacing:.15em;text-transform:uppercase;padding:4px 9px 12px}
-.sidebar a{display:flex;gap:10px;align-items:baseline;padding:7px 9px;color:#91a1b8;border-radius:6px;font-size:12px;line-height:1.45}
-.sidebar a .num{font:10px var(--mono);color:#52647e}
-.sidebar a:hover,.sidebar a.active{background:rgba(98,228,223,.08);color:var(--cyan);text-decoration:none}
-.sidebar a.active .num{color:var(--cyan)}
-.side-divider{height:1px;background:var(--line);margin:12px 0}
-.side-note{padding:11px;background:rgba(98,228,223,.06);border:1px solid rgba(98,228,223,.16);border-radius:8px;color:var(--muted);font-size:11px;line-height:1.6}
-article{min-width:0}
-.section{margin:0 0 58px;scroll-margin-top:25px}
-.section-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
-.section-no{flex:0 0 38px;height:38px;border:1px solid rgba(98,228,223,.35);border-radius:10px;display:grid;place-items:center;color:var(--cyan);background:rgba(98,228,223,.07);font:12px var(--mono)}
-.section-head h2{font:700 25px/1.25 var(--display);letter-spacing:-.035em;margin:2px 0 5px}
-.section-head p{color:var(--muted);font-size:13px;margin:0}
-h3{font:700 17px var(--display);letter-spacing:-.02em;margin:30px 0 10px}
-p{margin:10px 0 15px;color:#bac6d7}
-.lead{font-size:16px;color:#d0d9e6}
-.muted{color:var(--muted)}
-code,.code{font:12px/1.6 var(--mono);color:#a9e9e4;background:rgba(98,228,223,.075);border:1px solid rgba(98,228,223,.12);padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}
-pre{position:relative;background:#070c15;border:1px solid var(--line2);border-radius:10px;padding:19px 20px;overflow:auto;color:#c5d5e8;font:12px/1.75 var(--mono);margin:16px 0 22px}
-pre code{background:none;border:0;padding:0;color:inherit}
-.copy{position:absolute;right:10px;top:10px;background:#152238;border:1px solid var(--line2);border-radius:6px;padding:5px 9px;color:#a9bacf;font:10px var(--mono);cursor:pointer}
-.copy:hover{color:var(--cyan);border-color:var(--cyan)}
-.callout{display:flex;gap:13px;padding:16px 18px;border:1px solid rgba(245,199,119,.24);background:rgba(245,199,119,.055);border-radius:10px;margin:20px 0;color:#c7b99d}
-.callout .symbol{color:var(--amber);font:16px var(--mono)}
-.callout strong{color:#f1d6a3}
-.callout p{margin:2px 0 0;font-size:13px;color:#bdb29e}
-.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
-.info-card{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:16px}
-.info-card .kicker{color:var(--dim);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.info-card strong{display:block;margin:7px 0 4px;font:600 14px var(--display)}
-.info-card p{margin:0;color:var(--muted);font-size:12px}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:17px 0 24px}
-table{width:100%;border-collapse:collapse;min-width:600px;font-size:12px;line-height:1.6}
-th{background:#152237;color:#b9c9dd;text-align:left;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-td{color:#b8c5d6}
-tr:last-child td{border-bottom:0}
-tbody tr:hover{background:rgba(98,228,223,.035)}
-td strong{color:var(--text)}
-.good{color:var(--green)!important}.warn{color:var(--amber)!important}.bad{color:var(--red)!important}
-.tag{display:inline-block;padding:3px 7px;border-radius:5px;background:rgba(121,224,174,.09);color:var(--green);font:10px var(--mono)}
-.tag-blue{background:rgba(125,169,255,.1);color:var(--blue)}
-.tag-amber{background:rgba(245,199,119,.1);color:var(--amber)}
-.flow{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr;align-items:center;gap:8px;margin:22px 0}
-.flow-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px;text-align:center}
-.flow-card b{display:block;font:700 14px var(--display);margin-bottom:4px}
-.flow-card span{color:var(--muted);font-size:11px}
-.flow-arrow{color:var(--cyan);text-align:center;font-size:20px}
-.timeline{position:relative;margin:20px 0 12px;padding-left:25px}
-.timeline:before{content:"";position:absolute;left:7px;top:8px;bottom:10px;width:1px;background:var(--line2)}
-.timeline-item{position:relative;padding:0 0 23px 14px}
-.timeline-item:before{content:"";position:absolute;left:-22px;top:7px;width:9px;height:9px;border:2px solid var(--cyan);background:var(--bg);border-radius:50%}
-.timeline-item .version{color:var(--cyan);font:11px var(--mono)}
-.timeline-item strong{display:block;font:600 14px var(--display);margin:4px 0}
-.timeline-item p{font-size:12px;color:var(--muted);margin:0}
-.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.metric{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:15px}
-.metric b{display:block;font:700 23px var(--display);letter-spacing:-.04em}
-.metric span{font-size:11px;color:var(--muted)}
-.split-bars{display:grid;gap:12px;margin:20px 0}
-.bar-row{display:grid;grid-template-columns:125px 1fr 90px;align-items:center;gap:12px;font-size:11px;color:var(--muted)}
-.bar{height:10px;border-radius:20px;overflow:hidden;background:#253248;display:flex}
-.bar .wifi{background:linear-gradient(90deg,#54d9d3,#77b9ff)}
-.bar .bt{background:linear-gradient(90deg,#987ce9,#c39cff)}
-.bar-value{text-align:right;font:10px var(--mono);color:#bdc9d8}
-figure{margin:20px 0;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:11px}
-figure img{display:block;width:100%;height:auto;border-radius:7px}
-figcaption{color:var(--muted);font-size:11px;margin-top:10px}
-.screenshot-placeholder{padding:35px 15px;text-align:center;border:1px dashed var(--line2);border-radius:8px;color:var(--dim);font:11px var(--mono);background:var(--panel3)}
-details{border:1px solid var(--line);border-radius:9px;background:var(--panel);margin:12px 0}
-summary{padding:13px 16px;cursor:pointer;color:#d4deeb;font-weight:600;font-size:13px}
-details>div{padding:0 16px 15px;color:var(--muted);font-size:12px}
-footer{border-top:1px solid var(--line);padding:25px 0 42px;color:var(--dim);font-size:11px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:1050px){.hero-visual{opacity:.25;right:0}.content-grid{grid-template-columns:205px minmax(0,1fr);gap:22px}.shell{padding:0 22px}}
-@media(max-width:760px){.shell{padding:0 16px}.hero{padding:55px 0 38px}.hero-visual{display:none}.stats{grid-template-columns:repeat(2,1fr);margin-bottom:35px}.content-grid{display:block}.sidebar{position:relative;top:auto;max-height:none;margin-bottom:30px}.sidebar nav{display:grid;grid-template-columns:repeat(2,1fr)}.side-note{display:none}.section-head h2{font-size:22px}.flow{grid-template-columns:1fr}.flow-arrow{transform:rotate(90deg)}.metric-row{grid-template-columns:1fr 1fr}.info-grid{grid-template-columns:1fr}}
-@media(max-width:460px){.top-link{display:none}.hero h1{font-size:39px}.hero-copy{font-size:15px}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:23px}.sidebar nav{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:90px 1fr 72px;gap:7px}.metric-row{grid-template-columns:1fr}}
-/* Optional light theme */
-body.light{--bg:#f3f6fa;--panel:#fff;--panel2:#fff;--panel3:#f7f9fc;--line:rgba(40,60,90,.13);--line2:rgba(40,60,90,.23);--text:#172236;--muted:#52627a;--dim:#73829a;--shadow:0 20px 60px rgba(28,45,70,.08);color:var(--text);background:radial-gradient(900px 600px at 80% -10%,rgba(85,116,221,.12),transparent 60%),#f3f6fa}
-body.light .hero-copy,body.light p{color:#53647a}body.light .sidebar{background:rgba(255,255,255,.9)}body.light .sidebar a{color:#64748b}body.light pre{background:#111a2a;color:#d9e4f2}body.light th{background:#eaf0f7;color:#34445d}body.light td{color:#52627a}body.light .stat{background:#fff}body.light .flow-card,body.light .metric,body.light .info-card,body.light figure,body.light details{background:#fff}body.light .callout p{color:#75684f}
+  /* Actual, straightforward buttons */
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 28px;
+  }
+  .links a, .related-links a {
+    display: inline-block;
+    padding: 9px 16px;
+    background: #232832;
+    color: #f0f4f8;
+    border: 1px solid #384152;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .links a:hover, .related-links a:hover {
+    background: #2e3543;
+    border-color: #58a6ff;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .links a:first-child {
+    background: #2563eb;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+  .links a:first-child:hover {
+    background: #1d4ed8;
+  }
+
+  /* Simple callout box for the companion warm-reboot fix */
+  .related-box {
+    background: #1e222b;
+    border: 1px solid #323946;
+    border-left: 4px solid #58a6ff;
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin: 24px 0;
+  }
+  .related-box strong {
+    display: block;
+    color: #ffffff;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  .related-box p {
+    margin: 0 0 12px;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+  }
+  .related-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .related-links a:first-child {
+    background: #238636;
+    border-color: #2ea043;
+    color: #ffffff;
+  }
+  .related-links a:first-child:hover {
+    background: #2ea043;
+    border-color: #3fb950;
+  }
+  .related-links a:last-child {
+    background: #21262d;
+    border: 1px solid #484f58;
+    color: #c9d1d9;
+  }
+  .related-links a:last-child:hover {
+    background: #30363d;
+    border-color: #8b949e;
+    color: #ffffff;
+  }
+
+  /* Clean inline code and terminal blocks */
+  code {
+    background: #222731;
+    color: #e6edf3;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+  }
+  pre {
+    background: #111317;
+    border: 1px solid #2d333f;
+    padding: 14px 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+
+  /* Clean, responsive tables */
+  table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid #2d333f;
+    padding: 9px 12px;
+    text-align: left;
+  }
+  th {
+    background: #1e222b;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  tbody tr:nth-child(even) {
+    background: #1a1d24;
+  }
+
+  img {
+    max-width: 100%;
+    border: 1px solid #2d333f;
+    border-radius: 6px;
+    margin: 12px 0;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid #2d333f;
+    margin: 36px 0;
+  }
 </style>
 </head>
 <body>
-<div class="shell">
-<header class="topbar">
-  <div class="brand"><div class="brand-mark">R8</div> RTL8723DE <span style="color:var(--dim);font-weight:400">/ COEX LAB</span></div>
-  <div class="top-actions">
-    <a class="top-link" href="https://github.com/sudo-WearTherinG/rtw88-8723de-coex-fix">View repository ↗</a>
-    <button class="theme-btn" id="themeToggle" type="button">◐ Theme</button>
-  </div>
-</header>
-
-<section class="hero" id="overview">
-  <div class="eyebrow">Driver investigation · Technical documentation</div>
-  <h1>One antenna.<br><span>Two radios.</span><br>One coexistence problem.</h1>
-  <p class="hero-copy">A driver-level investigation of severe 2.4 GHz Wi-Fi degradation during Bluetooth A2DP activity on the Realtek RTL8723DE. This document follows the work from register-level diagnosis to the v6 traffic-aware coexistence design.</p>
-  <div class="hero-meta">
-    <span class="pill"><span class="dot"></span> v6 implementation</span>
-    <span class="pill">PCIe Wi-Fi · USB Bluetooth</span>
-    <span class="pill">rtw88 / RTL8723D</span>
-    <span class="pill">Author-tested on HP 15-da series</span>
-  </div>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="#quickstart">Get started <span>↓</span></a>
-    <a class="btn btn-ghost" href="https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/apply_yourself_guide.html">Manual patch guide ↗</a>
-  </div>
-  <div class="hero-visual" aria-hidden="true">
-    <svg viewBox="0 0 300 220" fill="none">
-      <circle cx="150" cy="110" r="86" stroke="#62e4df" stroke-opacity=".15"/>
-      <circle cx="150" cy="110" r="62" stroke="#7da9ff" stroke-opacity=".2" stroke-dasharray="4 7"/>
-      <circle cx="150" cy="110" r="34" stroke="#62e4df" stroke-opacity=".5"/>
-      <path d="M150 76V110L181 128" stroke="#62e4df" stroke-width="2"/>
-      <circle cx="150" cy="110" r="5" fill="#62e4df"/>
-      <path d="M150 24V48M150 172V196M64 110H88M212 110H236" stroke="#7da9ff" stroke-opacity=".7"/>
-      <path d="M90 51L107 68M193 152L210 169M210 51L193 68M107 152L90 169" stroke="#b49aff" stroke-opacity=".7"/>
-      <circle cx="150" cy="24" r="3" fill="#62e4df"/><circle cx="236" cy="110" r="3" fill="#b49aff"/>
-      <text x="150" y="215" fill="#8296b3" font-size="8" text-anchor="middle" font-family="monospace" letter-spacing="2">SHARED 2.4 GHz ANTENNA</text>
-    </svg>
-  </div>
-</section>
-
-<div class="stats">
-  <div class="stat"><div class="stat-label">Stock A2DP Wi-Fi airtime</div><div class="stat-value bad">8%</div><div class="stat-note">Observed live TDMA profile</div></div>
-  <div class="stat"><div class="stat-label">v6 active-transfer Wi-Fi</div><div class="stat-value good">48%</div><div class="stat-note">Case 3 · PS-Null TDMA</div></div>
-  <div class="stat"><div class="stat-label">BT idle Wi-Fi authority</div><div class="stat-value">100%</div><div class="stat-note">Case 0 · Table 2</div></div>
-  <div class="stat"><div class="stat-label">Reported A2DP throughput</div><div class="stat-value">2.4–4.7</div><div class="stat-note">MB/s in separate v6 tests</div></div>
+<h1>Fixing RTL8723DE 2.4 GHz Wi-Fi &amp; Bluetooth A2DP Coexistence in rtw88</h1>
+<div class="byline">Swapnil Shinde &middot; Tested on HP 15-da0325TU (10ec:d723 / 0bda:b009) &middot; Linux 7.2.15+</div>
+<div class="links">
+  <a href="index.html">&larr; Main Overview</a>
+  <a href="apply_yourself_guide.html">Manual Patch Guide</a>
+  <a href="https://github.com/sudo-WearTherinG/rtw88-8723de-coex-fix">GitHub Source</a>
 </div>
+<div class="related-box">
+  <strong>Also Experiencing Wi-Fi &amp; Bluetooth Disappearing After a Warm Reboot?</strong>
+  <p>On RTL8723DE cards, rebooting while Bluetooth is active can cause both Wi-Fi and Bluetooth to vanish until a full cold shutdown or a second warm reboot (<code>failed to poll offset=0x5</code> / USB <code>error -71</code>). Use the companion <code>btusb.c</code> driver patch to fix warm-reboot hangs: </p>
+  <div class="related-links"><a href="https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch/"><strong>linux-rtl8723de-driver-patch (GitHub)</strong></a><a href="https://sudo-wearthering.github.io/linux-rtl8723de-driver-patch/"><strong>Web Guide</strong></a></div>
+</div>
+<p>On single-antenna Realtek RTL8723DE combo cards, playing Bluetooth A2DP audio while browsing or downloading over 2.4 GHz Wi-Fi drops Wi-Fi throughput to ~40&ndash;500 KB/s and triggers firmware TX timeouts. Below are the hardware register dumps, root causes in <code>drivers/net/wireless/realtek/rtw88/coex.c</code>, and benchmarks from fixing it.</p>
 
-<div class="content-grid">
-<aside class="sidebar">
-  <div class="side-title">On this page</div>
-  <nav id="toc">
-    <a href="#quickstart"><span class="num">00</span> Quickstart</a>
-    <a href="#hardware"><span class="num">01</span> Hardware & platform</a>
-    <a href="#findings"><span class="num">02</span> Root-cause findings</a>
-    <a href="#history"><span class="num">03</span> Test history</a>
-    <a href="#phy"><span class="num">04</span> PHY verification</a>
-    <a href="#v2"><span class="num">05</span> v2 throughput tests</a>
-    <a href="#v3"><span class="num">06</span> v3 investigation</a>
-    <a href="#v6"><span class="num">07</span> v6 design</a>
-    <a href="#stability"><span class="num">08</span> 10-minute stability</a>
-    <a href="#registers"><span class="num">09</span> Live register proof</a>
-    <a href="#evidence"><span class="num">10</span> Visual evidence</a>
-    <a href="#scope"><span class="num">11</span> Scope & conclusion</a>
-  </nav>
-  <div class="side-divider"></div>
-  <div class="side-note"><strong style="color:var(--cyan)">Reading note</strong><br>Reported results are from one adapter, laptop and network environment. Treat them as test evidence, not universal hardware guarantees.</div>
-</aside>
-
-<article>
-<section class="section" id="quickstart">
-  <div class="section-head"><div class="section-no">00</div><div><h2>Quickstart</h2><p>Build, install, verify, or return to the distribution module.</p></div></div>
-  <p class="lead">The v6 installer fetches the matching kernel source, builds the patched <code>rtw88_core</code> module, and provides a live verification mode.</p>
-  <h3>Prerequisites</h3>
-  <div class="info-grid">
-    <div class="info-card"><div class="kicker">Arch / Omarchy</div><strong>Kernel headers + build tools</strong><p>Install the headers matching the running kernel.</p><pre><code>sudo pacman -S linux-headers base-devel git python</code></pre></div>
-    <div class="info-card"><div class="kicker">Debian / Ubuntu</div><strong>Build essentials</strong><p>Use the headers for the currently running kernel.</p><pre><code>sudo apt install linux-headers-$(uname -r) build-essential git python3</code></pre></div>
-  </div>
-  <h3>Installer commands</h3>
-  <pre><button class="copy" type="button">Copy</button><code>chmod +x install_v6.sh
-
-./install_v6.sh --install    # Fetch source, build and load patched rtw88_core
-./install_v6.sh --verify     # Show live TDMA split, priority table and summary
-./install_v6.sh --uninstall  # Restore the stock distribution module</code></pre>
-  <div class="callout"><div class="symbol">!</div><div><strong>Kernel module warning</strong><p>Review the installer before execution, ensure the source matches the running kernel, and keep a recovery kernel available. A faulty wireless module can leave the system without network access.</p></div></div>
-</section>
-
-<section class="section" id="hardware">
-  <div class="section-head"><div class="section-no">01</div><div><h2>Hardware & test platform</h2><p>The specific radio design and machine used during development.</p></div></div>
-  <div class="table-wrap"><table><tbody>
-    <tr><th>Adapter</th><td>Realtek RTL8723DE M.2 combo</td></tr>
-    <tr><th>Wi-Fi function</th><td>PCIe <code>10ec:d723</code></td></tr>
-    <tr><th>Bluetooth function</th><td>USB <code>0bda:b009</code>, Bluetooth 4.2</td></tr>
-    <tr><th>RF configuration</th><td>1x1 SISO, 2.4 GHz, one shared antenna</td></tr>
-    <tr><th>Antenna path</th><td><code>Mech/RFE = Shared/0</code>; <code>REG_BB_SEL_BTG</code> at <code>0x948 = 0x99000080</code> (AUX path)</td></tr>
-    <tr><th>Test laptop</th><td>HP 15-da0xxx / 15-da0325TU; board <code>84A6</code>; PCI subsystem <code>103c:8319</code></td></tr>
-    <tr><th>Operating system</th><td>Arch-based Omarchy Linux, kernel <code>7.2.15-4-omarchy</code></td></tr>
-    <tr><th>Firmware</th><td>Wi-Fi <code>48.0.0</code>; Bluetooth <code>0x828a96f1</code></td></tr>
-  </tbody></table></div>
-  <p>The coexistence work was tested on top of the companion <code>btusb.c</code> warm-reboot shutdown/autosuspend patch in <a href="https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch">linux-rtl8723de-driver-patch</a>. The two patches target different failure modes.</p>
-</section>
-
-<section class="section" id="findings">
-  <div class="section-head"><div class="section-no">02</div><div><h2>Root-cause findings</h2><p>Two interacting limits were identified in <code>drivers/net/wireless/realtek/rtw88/coex.c</code>.</p></div></div>
-  <h3>A. A2DP airtime starvation and PS-Null handling</h3>
-  <p>In the stock <code>rtw_coex_action_bt_a2dp()</code> path, the shared-antenna RTL8723D configuration selected TDMA cases 13/14 (<code>51 08 03 10 54/55</code>) with Table 9/12 during A2DP activity.</p>
-  <div class="info-grid">
-    <div class="info-card"><div class="kicker">Stock TDMA byte 1</div><strong class="bad">0x08 · 8% Wi-Fi</strong><p>The live register interpretation indicated an 8% Wi-Fi / 92% Bluetooth airtime split.</p></div>
-    <div class="info-card"><div class="kicker">Stock TDMA byte 0</div><strong class="warn">0x51 · PS-Null bit absent</strong><p>Bit <code>0x20</code> was not set for the 802.11 power-save Null-frame notification before antenna switching.</p></div>
-  </div>
-  <p>The observed behavior was severe Wi-Fi degradation during simultaneous A2DP and network traffic: RX rate fell to <code>CCK_1M</code>, throughput dropped to roughly 40–500 KB/s, and firmware TX-report timeouts appeared.</p>
-  <h3>First working TDMA profiles</h3>
-  <div class="split-bars">
-    <div class="bar-row"><span>Case 3 · Busy</span><div class="bar"><div class="wifi" style="width:48%"></div><div class="bt" style="width:52%"></div></div><span class="bar-value">48 / 52</span></div>
-    <div class="bar-row"><span>Case 4 · Idle</span><div class="bar"><div class="wifi" style="width:32%"></div><div class="bt" style="width:68%"></div></div><span class="bar-value">32 / 68</span></div>
-  </div>
-  <div class="table-wrap"><table><thead><tr><th>Profile</th><th>TDMA bytes</th><th>Wi-Fi</th><th>Bluetooth</th><th>Use</th></tr></thead><tbody>
-    <tr><td>Case 3</td><td><code>61 30 03 11 11</code></td><td class="good">48%</td><td>52%</td><td>Active Wi-Fi traffic</td></tr>
-    <tr><td>Case 4</td><td><code>61 20 03 11 11</code></td><td>32%</td><td>68%</td><td>Wi-Fi idle / audio continuity</td></tr>
-  </tbody></table></div>
-  <p>The v1 experiment reported recovery to MCS5–MCS7 RX rates, no observed firmware TX timeouts, and 1.8–3.4 MB/s during simultaneous A2DP and downloads.</p>
-  <h3>B. AMPDU and retry limiting</h3>
-  <p>A comparison of <code>/sys/kernel/debug/ieee80211/phy0/rtw88/coex_info</code> with Bluetooth off and on identified additional register changes attributed to <code>rtw_coex_limited_wl()</code>.</p>
-  <div class="table-wrap"><table><thead><tr><th>Register / field</th><th>BT off</th><th>BT on · stock</th><th>Observed implication</th></tr></thead><tbody>
-    <tr><td><code>0x434</code> · <code>REG_DARFRCH</code></td><td><code>0x7050302</code></td><td><code>0x4030201</code></td><td>More aggressive rate fallback</td></tr>
-    <tr><td><code>0x42a</code> · <code>REG_RETRY_LIMIT</code></td><td><code>0x3030</code></td><td><code>0x0808</code></td><td>Lower retry limit</td></tr>
-    <tr><td><code>0x456</code> · <code>REG_AMPDU_MAX_TIME_V1</code></td><td>Unclamped</td><td><code>0x20</code></td><td>Shorter AMPDU transmission window</td></tr>
-    <tr><td><code>0x45e[3]</code> · <code>BIT_EN_GNT_BT_AWAKE</code></td><td><code>0x0</code></td><td><code>0x1</code></td><td>BT-awake grant/lifetime behavior enabled</td></tr>
-  </tbody></table></div>
-  <p>The investigation found that AMPDU and retry limits remained active even with TDMA case 0. Later experiments tested disabling the AMPDU clamp for RTL8723D. The final v6 design retains <code>tx_agg_ctrl = false</code> (<code>ampdu_limit_en = false</code>) for this chip.</p>
-</section>
-
-<section class="section" id="history">
-  <div class="section-head"><div class="section-no">03</div><div><h2>Experiment history</h2><p>How the implementation evolved from a targeted timing change to dynamic coexistence.</p></div></div>
-  <div class="timeline">
-    <div class="timeline-item"><div class="version">STOCK</div><strong>Baseline: severe A2DP contention</strong><p>Cases 13/14, Table 9; observed 8% Wi-Fi airtime, CCK_1M RX and 40–500 KB/s.</p></div>
-    <div class="timeline-item"><div class="version">TEST 0</div><strong>Antenna pin swap rejected</strong><p>Changing <code>0x948</code> from <code>0x80</code> to <code>0x200</code> resulted in no link; reverted. The tested HP board uses the AUX path.</p></div>
-    <div class="timeline-item"><div class="version">V1</div><strong>PS-Null TDMA profile</strong><p>Case 3/4 with Table 14/12 restored MCS5–MCS7 in the reported tests and improved A2DP coexistence.</p></div>
-    <div class="timeline-item"><div class="version">V2</div><strong>AMPDU clamp experiment</strong><p>Disabled the RTL8723D AMPDU limit and tested high-speed CDN downloads with Bluetooth both disconnected and streaming.</p></div>
-    <div class="timeline-item"><div class="version">V3</div><strong>Dynamic traffic-state investigation</strong><p>Focused on unnecessary TDMA while Bluetooth was disconnected and delayed Wi-Fi busy-state detection.</p></div>
-    <div class="timeline-item"><div class="version">V6</div><strong>Smart coexistence policy</strong><p>Wi-Fi receives full authority while Bluetooth is idle; A2DP uses traffic-aware 48/52 or 32/68 profiles.</p></div>
-  </div>
-  <h3>Early empirical results</h3>
-  <div class="table-wrap"><table><thead><tr><th>Build / configuration</th><th>Profile</th><th>RX rate</th><th>Download with TWS A2DP</th><th>Observation</th></tr></thead><tbody>
-    <tr><td>Stock kernel <code>7.2.15</code></td><td>Cases 13/14, Table 9</td><td class="bad">CCK_1M</td><td class="bad">40–500 KB/s</td><td>Choppy audio; TX-report timeouts</td></tr>
-    <tr><td>v1 · Case 3</td><td><code>61 30 03 11 11</code> + Table 14</td><td class="good">MCS5–MCS7</td><td>1.8–3.4 MB/s</td><td>Smooth audio reported</td></tr>
-    <tr><td>v1 · Case 2</td><td><code>61 3a 03 11 11</code> + Table 14</td><td>MCS6</td><td>2.0–3.4 MB/s</td><td>Slightly higher BT retry count</td></tr>
-    <tr><td>v1 · Case 0</td><td><code>00 00 00 00 00</code> + Table 14</td><td>MCS5–MCS6</td><td>1.5–2.4 MB/s</td><td>AMPDU/retry limiting remained</td></tr>
-  </tbody></table></div>
-</section>
-
-<section class="section" id="phy">
-  <div class="section-head"><div class="section-no">04</div><div><h2>PHY and link verification</h2><p>A recorded <code>iw dev wlo1 link</code> snapshot.</p></div></div>
-  <div class="metric-row">
-    <div class="metric"><b>65.0</b><span>Mbit/s RX · MCS 7</span></div>
-    <div class="metric"><b>72.2</b><span>Mbit/s TX · MCS 7 short GI</span></div>
-    <div class="metric"><b class="good">0 / 0</b><span>TX retries / failed</span></div>
-  </div>
-  <div class="table-wrap"><table><tbody>
-    <tr><th>Frequency</th><td>2412 MHz</td><th>Signal</th><td>-45 dBm</td></tr>
-    <tr><th>Beacon loss</th><td>0</td><th>Channel width</th><td>20 MHz</td></tr>
-  </tbody></table></div>
-  <p>This snapshot confirms the link reached the reported 1x1 802.11n MCS7 PHY rates at that moment. It does not, by itself, prove sustained application throughput.</p>
-</section>
-
-<section class="section" id="v2">
-  <div class="section-head"><div class="section-no">05</div><div><h2>v2 throughput tests</h2><p>CDN downloads, simultaneous audio, and stock-driver A/B comparisons.</p></div></div>
-  <h3>High-speed CDN · Bluetooth disconnected</h3>
-  <div class="metric-row">
-    <div class="metric"><b>4.5–6.0</b><span>MB/s reported download range</span></div>
-    <div class="metric"><b>50 Mbps</b><span>Nominal ISP plan</span></div>
-    <div class="metric"><b>v2</b><span>Case 3 + Table 14 + unclamped AMPDU</span></div>
-  </div>
-  <p>Test file: <a href="https://iso.omarchy.org/omarchy-4.6.0-x86.iso">omarchy-4.6.0-x86.iso</a>.</p>
-  <h3>Simultaneous A2DP and download</h3>
-  <p>With TWS A2DP streaming active, the author reported 2.4–3.0 MB/s sustained during the cited <code>omarchy.org</code> test. One estimate placed this at roughly 48% of a 5.8 MB/s Bluetooth-off baseline.</p>
-  <h3>Stock-driver A/B comparison</h3>
-  <div class="table-wrap"><table><thead><tr><th>Condition</th><th>Stock module</th><th>v2 patched module</th><th>Reported change</th></tr></thead><tbody>
-    <tr><td>BT connected + TWS A2DP</td><td>1.6–2.2 MB/s</td><td class="good">2.4–3.0 MB/s</td><td class="good">+36% to +50%</td></tr>
-    <tr><td>BT disconnected</td><td>5.1 MB/s</td><td>5.0–5.8 MB/s</td><td>No clear standalone regression</td></tr>
-  </tbody></table></div>
-  <h3>Large download and 30-second curl test</h3>
-  <div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Measured result</th></tr></thead><tbody>
-    <tr><td>10 GB download stress check</td><td>Started near 5.0 MB/s; sustained approximately 3.0–3.5 MB/s, with MCS7 TX/RX reported</td></tr>
-    <tr><td>BT disconnected · 30 s curl</td><td>5.07 MB/s average; 4.89 MB/s steady</td></tr>
-    <tr><td>BT + TWS A2DP · 30 s curl</td><td>57,253,892 bytes in 30 s = 1.91 MB/s average; 1.95 MB/s steady</td></tr>
-  </tbody></table></div>
-  <p>The A2DP curl test reported zero audio dropouts and zero firmware TX timeouts. The byte-count calculation is shown explicitly because the original notes also contained a slightly different average figure.</p>
-</section>
-
-<section class="section" id="v3">
-  <div class="section-head"><div class="section-no">06</div><div><h2>v3 dynamic coexistence investigation</h2><p>Moving beyond fixed A2DP timing to react to actual Bluetooth and Wi-Fi activity.</p></div></div>
-  <div class="info-grid">
-    <div class="info-card"><div class="kicker">Finding 01</div><strong>Bluetooth on, but disconnected</strong><p><code>COEX_BTSTATUS_NCON_IDLE</code> could still select TDMA time-slicing profiles, reducing Wi-Fi airtime when no Bluetooth device was connected.</p></div>
-    <div class="info-card"><div class="kicker">Finding 02</div><strong>Delayed busy-traffic detection</strong><p><code>rtw_watch_dog_work()</code> updated <code>wl_gl_busy</code> on an approximately two-second cycle and used a packet threshold above 100.</p></div>
-  </div>
-  <p>The author observed that short webpage and media bursts could fail to mark Wi-Fi busy quickly enough, leaving the coexistence policy in an idle timing profile while interactive traffic was occurring.</p>
-  <h3>v3 airtime matrix</h3>
-  <div class="table-wrap"><table><thead><tr><th>Bluetooth / Wi-Fi state</th><th>Wi-Fi share</th><th>BT share</th><th>TDMA / PTA profile</th></tr></thead><tbody>
-    <tr><td>BT off</td><td>100%</td><td>0%</td><td>Case 0 · Table 2</td></tr>
-    <tr><td>BT on, disconnected</td><td>100%</td><td>0%</td><td>Case 0 · Table 2</td></tr>
-    <tr><td>A2DP + Wi-Fi active</td><td>48%</td><td>52%</td><td>Case 3 · Table 14</td></tr>
-    <tr><td>A2DP + Wi-Fi idle</td><td>32%</td><td>68%</td><td>Case 4 · Table 12</td></tr>
-    <tr><td>Connected, audio paused + Wi-Fi active</td><td>58%</td><td>42%</td><td>Case 2 · Table 14</td></tr>
-    <tr><td>Connected, audio paused + Wi-Fi idle</td><td>32%</td><td>68%</td><td>Case 4 · Table 12</td></tr>
-  </tbody></table></div>
-</section>
-
-<section class="section" id="v6">
-  <div class="section-head"><div class="section-no">07</div><div><h2>v6 final smart coexistence design</h2><p>The final policy separates idle Bluetooth behavior from active A2DP scheduling.</p></div></div>
-  <div class="hero-meta" style="margin:0 0 20px">
-    <span class="pill">Patch: rtw88-8723d-a2dp-coex-v6.patch</span>
-    <span class="pill">Installer: install_v6.sh</span>
-    <span class="pill">srcversion: B0345CE999596A2B2BF6E19</span>
-  </div>
-  <div class="flow">
-    <div class="flow-card"><b>Bluetooth idle</b><span>Disconnected or audio paused</span></div><div class="flow-arrow">→</div>
-    <div class="flow-card"><b>Wi-Fi authority</b><span>Case 0 · Table 2 · 100% Wi-Fi</span></div><div class="flow-arrow">→</div>
-    <div class="flow-card"><b>Full airtime</b><span>No unnecessary BT TDMA slice</span></div>
-  </div>
-  <h3>1. Wi-Fi authority while Bluetooth is idle</h3>
-  <p>In <code>rtw_coex_action_bt_idle()</code>, the RTL8723D path sets Table 2 (<code>0x66555555</code>) and TDMA case 0 whenever Bluetooth is disconnected (<code>NCON_IDLE</code>) or connected with audio paused (<code>CON_IDLE</code>). The intent is to avoid scheduling Bluetooth airtime unnecessarily when no audio stream is active.</p>
-  <h3>2. Burst-aware A2DP scheduling</h3>
-  <p>In <code>rtw_coex_action_bt_a2dp()</code>, the RTL8723D path selects the profile according to Wi-Fi activity:</p>
-  <div class="table-wrap"><table><thead><tr><th>Traffic state</th><th>Table</th><th>TDMA</th><th>Wi-Fi / BT</th><th>Purpose</th></tr></thead><tbody>
-    <tr><td class="good">Busy</td><td>14</td><td><code>61 30 03 11 11</code> · Case 3</td><td>48% / 52%</td><td>Give Wi-Fi a larger slice for bursts while keeping A2DP active</td></tr>
-    <tr><td>Idle</td><td>12</td><td><code>61 20 03 11 11</code> · Case 4</td><td>32% / 68%</td><td>Favor Bluetooth audio continuity while Wi-Fi is quiet</td></tr>
-  </tbody></table></div>
-  <p>The activity decision uses <code>coex_stat-&gt;wl_gl_busy</code> or a packet-count condition based on <code>rtwdev-&gt;stats.tx_cnt + rtwdev-&gt;stats.rx_cnt &gt; 60</code>.</p>
-  <h3>3. AMPDU aggregation</h3>
-  <p>The RTL8723D path keeps <code>tx_agg_ctrl = false</code> (<code>ampdu_limit_en = false</code>) to avoid the coexistence-time <code>0x20</code> AMPDU maximum-time clamp observed during the investigation.</p>
-  <h3>v6 state and reported throughput</h3>
-  <div class="table-wrap"><table><thead><tr><th>Real-world state</th><th>Driver state</th><th>Wi-Fi / BT allocation</th><th>Profile</th><th>Reported result</th></tr></thead><tbody>
-    <tr><td>Bluetooth off</td><td><code>bt_disabled</code></td><td>100% / 0%</td><td>Case 0 · Table 2</td><td>5.07–5.8 MB/s</td></tr>
-    <tr><td>BT on, disconnected</td><td><code>NCON_IDLE</code></td><td>100% / 0%</td><td>Case 0 · Table 2</td><td>3.7–5.2 MB/s</td></tr>
-    <tr><td>TWS connected, audio paused</td><td><code>CON_IDLE</code></td><td>100% Wi-Fi PTA / keep-alive</td><td>Case 0 · Table 2</td><td>3.6–5.2 MB/s</td></tr>
-    <tr><td>TWS playing + browsing/download</td><td>A2DP + busy traffic</td><td>48% / 52%</td><td>Case 3 · Table 14</td><td>2.4–4.7 MB/s</td></tr>
-    <tr><td>TWS playing + Wi-Fi idle</td><td>A2DP + idle traffic</td><td>32% / 68%</td><td>Case 4 · Table 12</td><td>Glitch-free playback reported</td></tr>
-  </tbody></table></div>
-  <div class="callout"><div class="symbol">i</div><div><strong>How to read these numbers</strong><p>These values summarize separate tests and traffic conditions. They are not all measurements from one controlled benchmark run.</p></div></div>
-</section>
-
-<section class="section" id="stability">
-  <div class="section-head"><div class="section-no">08</div><div><h2>Ten-minute idle coexistence test</h2><p>Stock cold boot compared with v6 while Bluetooth was connected but audio was paused.</p></div></div>
-  <p>The <code>test_10min_idle.sh</code> test sent 600 one-second ICMP probes to each of three endpoints: the router (<code>192.168.0.1</code>), Cloudflare (<code>1.1.1.1</code>) and Google DNS (<code>8.8.8.8</code>). That is 1,800 probes per test run.</p>
-  <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Stock module</th><th>v6 patched module</th></tr></thead><tbody>
-    <tr><td>Coexistence state</td><td>Case 3 · 48% Wi-Fi / 52% BT</td><td class="good">Case 0 · 100% Wi-Fi / 0% BT</td></tr>
-    <tr><td>Wi-Fi link rate</td><td>65 Mbit/s · MCS7</td><td>65 Mbit/s · MCS7</td></tr>
-    <tr><td>Router average latency</td><td>79.77 ms</td><td>46.08–76.95 ms</td></tr>
-    <tr><td>Router maximum latency</td><td class="bad">5845.4 ms</td><td class="good">1979.8–3361.5 ms</td></tr>
-    <tr><td>Cloudflare average latency</td><td>87.98 ms</td><td>47.75–84.77 ms</td></tr>
-    <tr><td>Cloudflare maximum latency</td><td class="bad">5845.5 ms</td><td class="good">2047.6–3338.5 ms</td></tr>
-    <tr><td>Google DNS average latency</td><td>85.94 ms</td><td>52.86–66.06 ms</td></tr>
-    <tr><td>Google DNS maximum latency</td><td class="bad">5845.2 ms</td><td class="good">1983.5–3376.2 ms</td></tr>
-    <tr><td><code>rtw88</code> kernel errors</td><td class="good">None observed</td><td class="good">None observed</td></tr>
-  </tbody></table></div>
-  <p>The measurements suggest lower maximum latency in the v6 run, but the ranges and single-run nature of the test do not establish a universal latency improvement.</p>
-  <h3>Additional observations</h3>
-  <details><summary>Periodic latency spikes during idle</summary><div>The author observed brief 2–3 second spikes every few minutes and suspected NetworkManager background channel scans. This is an observation and suspected explanation, not a proven attribution.</div></details>
-  <details><summary>PipeWire A2DP suspend delay</summary><div>After pausing browser media, the A2DP sink reportedly remained active for about 3–5 seconds before entering the connected-idle state.</div></details>
-  <details><summary>Archived test tooling</summary><div><code>install_v6.sh</code> provides install, uninstall and verify modes. <code>test_10min_idle.sh</code> and archived reports are stored in <code>test_logs/</code>.</div></details>
-</section>
-
-<section class="section" id="registers">
-  <div class="section-head"><div class="section-no">09</div><div><h2>Live register proof</h2><p>Direct verification of the stock starvation profile during active A2DP.</p></div></div>
-  <p>While streaming A2DP on the stock module, <code>./install_v6.sh --verify</code> reportedly showed the following live state:</p>
-  <pre><button class="copy" type="button">Copy</button><code>BT status/ rssi/ retry/ pop  = busy/ -46dBm/ 0/ 0
+<h2>Quickstart (Any Linux Distro &amp; Kernel)</h2>
+<h3>Prerequisites</h3>
+<p>Install your distro&#x27;s kernel headers, <code>git</code>, <code>make</code>, <code>gcc</code>, and <code>python3</code> (e.g. <code>sudo pacman -S linux-headers base-devel git python</code> on Arch/Omarchy, or <code>sudo apt install linux-headers-$(uname -r) build-essential git python3</code> on Debian/Ubuntu).</p>
+<h3>Install, Verify, or Uninstall</h3>
+<pre><code>
+chmod +x install_v6.sh
+./install_v6.sh --install    # Fetches matching kernel source, builds &amp; loads patched rtw88_core
+./install_v6.sh --verify     # Shows live hardware TDMA split, priority table, and human summary
+./install_v6.sh --uninstall  # Reverts cleanly to the stock distro kernel module
+</code></pre>
+<h2>1. Hardware &amp; Test Platform</h2>
+<ul>
+<li><strong>Adapter:</strong> Realtek RTL8723DE M.2 Combo (<code>10ec:d723</code> PCIe Wi-Fi + <code>0bda:b009</code> USB Bluetooth 4.2), 1x1 SISO 2.4 GHz single shared antenna (<code>Mech/ RFE = Shared/ 0</code>, <code>REG_BB_SEL_BTG</code> <code>0x948 = 0x99000080</code> / AUX path).</li>
+<li><strong>Platform:</strong> HP Laptop <code>15-da0xxx</code> (<code>15-da0325TU</code>, Board <code>84A6</code>, PCI Subsystem <code>103c:8319</code>), Arch-based Omarchy Linux (<code>7.2.15-4-omarchy</code>), Wi-Fi FW <code>48.0.0</code>, BT FW <code>0x828a96f1</code>.</li>
+<li><strong>Companion Fix:</strong> Stacked cleanly on top of the <code>btusb.c</code> warm-reboot shutdown/autosuspend patch (<code>linux-rtl8723de-driver-patch</code>).</li>
+</ul>
+<h2>2. Root-Cause Findings in <code>drivers/net/wireless/realtek/rtw88/coex.c</code></h2>
+<h3>Finding A: Starved TDMA Slice &amp; Missing PS-Null Buffering (<code>rtw_coex_action_bt_a2dp</code>)</h3>
+<ul>
+<li>In stock <code>coex.c</code>, when <code>efuse-&gt;share_ant</code> is true and A2DP audio streams, <code>rtw_coex_action_bt_a2dp()</code> selects <code>TDMA case-13/14</code> (<code>51 08 03 10 54/55</code>) with <code>Table 9/12</code>.</li>
+<li>Byte 1 (<code>0x08</code>) restricts Wi-Fi to the minimum possible airtime slice (<strong>8% Wi-Fi / 92% Bluetooth</strong>, live HW Reg <code>0x08</code>), while Byte 0 (<code>0x51</code>, bit <code>0x20</code> = 0) omits 802.11 Power-Save <code>Null</code> frame notification before switching the shared antenna to Bluetooth.</li>
+<li>As a result, the AP continues transmitting 802.11n HT frames during Bluetooth&#x27;s slot, causing massive HT CRC errors, collapsing RX rate control to <code>CCK_1M</code> (1 Mbps / ~40–500 KB/s), and triggering <code>failed to get tx report from firmware</code>.</li>
+<li><strong>Verified in <code>v1</code>:</strong> Switching <code>RTW_CHIP_TYPE_8723D</code> to 2-slot PS-Null TDMA (<code>case-4</code> <code>61 20 03 11 11</code> idle / <code>case-3</code> <code>61 30 03 11 11</code> busy) + <code>Table 14/12</code> restored <code>MCS5–MCS7</code> RX rates, eliminated firmware TX timeouts, and raised simultaneous A2DP + download throughput to <strong>1.8–3.4 MB/s</strong> with zero audio dropouts.</li>
+</ul>
+<h3>Finding B: AMPDU Aggregation &amp; Rate-Fallback Clamping (<code>rtw_coex_limited_tx</code>)</h3>
+<p>Comparing <code>/sys/kernel/debug/ieee80211/phy0/rtw88/coex_info</code> between <strong>Bluetooth OFF</strong> and <strong>Bluetooth ON</strong> revealed a second throughput limiter in <code>rtw_coex_limited_wl()</code> (<code>coex.c:96-110</code>):</p>
+<table><thead><tr><th>Register / Field</th><th>Bluetooth OFF</th><th>Bluetooth ON (Stock <code>coex.c</code>)</th><th>Effect on Throughput</th></tr></thead><tbody>
+<tr><td><code>0x434</code> (<code>REG_DARFRCH</code>)</td><td><code>0x7050302</code></td><td><code>0x4030201</code></td><td>Forces aggressive rate fallback on first retry</td></tr>
+<tr><td><code>0x42a</code> (<code>REG_RETRY_LIMIT</code>)</td><td><code>0x3030</code></td><td><code>0x0808</code></td><td>Cuts max TX retries from 48 down to 8</td></tr>
+<tr><td><code>0x456</code> (<code>REG_AMPDU_MAX_TIME_V1</code>)</td><td>Unclamped</td><td><code>0x20</code></td><td>Truncates 802.11n AMPDU aggregation bursts (<code>ampdu_limit_en = true</code>)</td></tr>
+<tr><td><code>0x45e[3]</code> (<code>BIT_EN_GNT_BT_AWAKE</code>)</td><td><code>0x0</code></td><td><code>0x1</code></td><td>Enables queue lifetime packet drops (<code>REG_LIFETIME_EN</code>)</td></tr>
+</tbody></table>
+<p>Even when TDMA time-slicing was disabled (<code>case-0</code>), <code>rtw_coex_limited_wl()</code> continued clamping <code>REG_AMPDU_MAX_TIME_V1</code> to <code>0x20</code> and <code>REG_RETRY_LIMIT</code> to <code>0x0808</code> whenever <code>bt_status != COEX_BTSTATUS_NCON_IDLE</code>, capping throughput at ~2.0–2.4 MB/s instead of the card&#x27;s 6.2 MB/s (50 Mbps) potential.</p>
+<h2>3. Empirical Test Log</h2>
+<table><thead><tr><th>Build / Configuration</th><th>TDMA / PTA</th><th>Wi-Fi RX Rate</th><th>Download Speed (w/ TWS A2DP)</th><th>TWS Audio Quality</th><th>Notes</th></tr></thead><tbody>
+<tr><td><strong>Stock Kernel (<code>7.2.15</code>)</strong></td><td><code>case-13/14</code> (<code>51 08...</code>), <code>Table 9</code></td><td><code>CCK_1M</code> (1 Mbps)</td><td><strong>40–500 KB/s</strong></td><td>Choppy / FW timeouts</td><td><code>failed to get tx report from firmware</code></td></tr>
+<tr><td><strong>Test 0: Antenna Pin Swap (<code>0x948</code> <code>0x80</code>-&gt;<code>0x200</code>)</strong></td><td>Reverted</td><td>Dead</td><td><strong>0 KB/s</strong></td><td>Dead</td><td>Proved HP <code>103c:8319</code> is physically wired to AUX (<code>0x80</code>)</td></tr>
+<tr><td><strong>v1: <code>case-3</code> (48% Wi-Fi PS-Null) + <code>Table 14</code></strong></td><td><code>61 30 03 11 11</code>, <code>Table 14</code></td><td><code>MCS5–MCS7</code></td><td><strong>1.8–3.4 MB/s</strong></td><td>Smooth, zero drops</td><td>Zero <code>dmesg</code> errors; saved in <code>v1_patches/</code></td></tr>
+<tr><td><strong>v1: <code>case-2</code> (58% Wi-Fi PS-Null) + <code>Table 14</code></strong></td><td><code>61 3a 03 11 11</code>, <code>Table 14</code></td><td><code>MCS6</code></td><td><strong>2.0–3.4 MB/s</strong></td><td>Smooth (<code>retry/pop = 1/3</code>)</td><td>Slightly higher BT retry count</td></tr>
+<tr><td><strong>v1: <code>case-0</code> (100% Wi-Fi / No TDMA) + <code>Table 14</code></strong></td><td><code>00 00 00 00 00</code>, <code>Table 14</code></td><td><code>MCS5–MCS6</code></td><td><strong>1.5–2.4 MB/s</strong></td><td>Working</td><td>Still capped by <code>rtw_coex_limited_tx</code> AMPDU/retry clamp</td></tr>
+<tr><td><strong>v2 (Next): <code>v1</code> + Unclamped AMPDU / Retry Tuning</strong></td><td><code>case-3</code> + <code>ampdu_limit_en = false</code></td><td><em>Testing next</em></td><td><em>Testing next</em></td><td><em>Testing next</em></td><td>Testing whether lifting <code>0x20</code> AMPDU clamp unlocks full 50 Mbps</td></tr>
+</tbody></table>
+<h3>4. Baseline Ceiling &amp; Airtime Math (<code>BT OFF</code> vs. <code>v1</code> vs. <code>v2</code>)</h3>
+<ul>
+<li><strong>BT OFF Baseline (<code>Fedora-KDE-Desktop-Live-45-1.4.x86_64.iso</code>):</strong> <strong>5.0–5.3 MB/s</strong> (~42 Mbps on 50 Mbps ISP plan, 100% antenna airtime).</li>
+<li><strong>Physics of Single-Antenna Time-Division (<code>2G1PORT</code>):</strong> Under <code>v1</code> (<code>TDMA case-3</code>, <code>61 30 03 11 11</code>), Wi-Fi receives <strong>48% (<code>0x30</code>)</strong> of the shared antenna&#x27;s airtime while Bluetooth receives <strong>52%</strong> for glitch-free A2DP streaming:</li>
+<li><code>5.2 MB/s × 48% = ~2.5 MB/s</code> physical ceiling.</li>
+<li><strong><code>v2</code> (<code>tx_agg_ctrl = false</code>) Result:</strong> Measured <strong>~2.0 MB/s</strong> (<code>MCS3–MCS4</code>, <code>pop = 9–11</code>), confirming that <code>v1</code> already saturates the 48% Wi-Fi time slice and <code>rtw_coex_limited_wl()</code> does not need to be altered upstream.</li>
+<li><strong>Conclusion:</strong> <strong><code>v1</code> (<code>v1_patches/install_advanced.sh</code> / <code>rtw88-8723d-a2dp-coex.patch</code>)</strong> is the minimal, surgical upstream fix (touching only <code>rtw_coex_action_bt_a2dp()</code> for <code>RTW_CHIP_TYPE_8723D</code>).</li>
+</ul>
+<h3>5. <code>mac80211</code> Link &amp; PHY Rate Verification (<code>iw dev wlo1 link</code>)</h3>
+<ul>
+<li><strong>Link Rate:</strong> <code>rx bitrate: 65.0 MBit/s MCS 7</code>, <code>tx bitrate: 72.2 MBit/s MCS 7 short GI</code> (<code>freq: 2412.0</code>, <code>signal: -45 dBm</code>, <code>tx retries: 0</code>, <code>tx failed: 0</code>, <code>beacon loss: 0</code>).</li>
+<li><strong>Conclusion:</strong> Hardware is operating at full 20 MHz 1x1 <code>MCS 7</code> PHY ceiling with zero MAC-layer retries; <code>v1</code> (<code>rtw88-8723d-a2dp-coex.patch</code>) is complete and ready for multi-day daily-driver validation prior to <code>linux-wireless</code> submission.</li>
+</ul>
+<h3>6. <code>v2</code> High-Speed CDN Verification (<code>iso.omarchy.org</code>)</h3>
+<ul>
+<li><strong>Test URL:</strong> <code>https://iso.omarchy.org/omarchy-4.6.0-x86.iso</code></li>
+<li><strong>Active Build:</strong> <code>v2</code> (<code>install_v2.sh</code> — <code>TDMA case-3</code> <code>61 30 03 11 11</code> + <code>Table 14</code> + <code>tx_agg_ctrl = false</code> unclamped AMPDU)</li>
+<li><strong>Measured Speed:</strong> <strong>4.5–6.0 MB/s</strong> (~36–48 Mbps, saturating the 50 Mbps / 6.25 MB/s ISP line).</li>
+<li><strong>Updated Conclusion:</strong> Lifting <code>tx_agg_ctrl</code> (<code>ampdu_limit_en = false</code>) alongside PS-Null TDMA <code>case-3</code> on <code>RTW_CHIP_TYPE_8723D</code> unlocks full ~50 Mbps line-rate throughput on fast edge CDNs.</li>
+</ul>
+<h3>7. <code>v2</code> Simultaneous A2DP + High-Speed CDN Verification (<code>iso.omarchy.org</code>)</h3>
+<ul>
+<li><strong>Test URL:</strong> <code>https://omarchy.org</code></li>
+<li><strong>Active Build:</strong> <code>v2</code> (<code>install_v2.sh</code> — <code>TDMA case-3</code> <code>61 30 03 11 11</code> + <code>Table 14</code> + <code>tx_agg_ctrl = false</code>)</li>
+<li><strong>Measured Speed (BT ON + TWS A2DP Streaming):</strong> <strong>2.4–3.0 MB/s sustained</strong> (starting at 1.4 MB/s, dipping briefly to 1.9 MB/s, peaking at 2.9–3.0 MB/s).</li>
+<li><strong>Airtime Efficiency:</strong> <code>2.8 MB/s ÷ 5.8 MB/s (BT-OFF baseline) = 48.3%</code>, matching the 48% (<code>0x30</code>) Wi-Fi TDMA time allocation with near-zero scheduling overhead.</li>
+</ul>
+<h3>8. Stock Driver A/B Comparison (<code>iso.omarchy.org</code> + TWS A2DP Streaming)</h3>
+<ul>
+<li><strong>Active Build:</strong> Stock <code>rtw88_core.ko.zst</code> (<code>DE232D7C09CB58A219551C8</code>) after <code>./install_v2.sh --uninstall</code></li>
+<li><strong>Measured Speed (BT ON + TWS A2DP Streaming, HTTP/2 TCP):</strong> <strong>1.6–2.2 MB/s sustained</strong> (started at 1.7 MB/s, peaked at 2.3 MB/s).</li>
+<li><strong>Net Improvement of <code>v2</code> over Stock (Same CDN, Same Signal, Same HTTP/2 Stack):</strong> <strong>+36% to +50% sustained throughput gain</strong> (<code>2.4–3.0 MB/s</code> vs <code>1.6–2.2 MB/s</code>), eliminating the <code>0x08</code> Wi-Fi window starvation, missing PS-Null buffering, and <code>0x20</code> AMPDU burst clamping.</li>
+<li><strong>Stock Driver (BT OFF Baseline on <code>iso.omarchy.org</code>):</strong> <strong>5.1 MB/s sustained</strong>, matching <code>v2</code> BT-OFF (<code>5.0–5.8 MB/s</code>) and confirming zero standalone Wi-Fi regression.</li>
+</ul>
+<h3>9. Cold-Boot Persistence &amp; Multi-Gigabyte Stress Check (<code>mmatechnical.com</code> 10 GB ISO)</h3>
+<ul>
+<li><strong>Boot Verification:</strong> Both <code>rtw88_core.ko</code> (<code>v2</code>, <code>28BC09A24F26496B2DC6A05</code>) and <code>btusb.ko</code> loaded automatically from <code>/lib/modules/7.2.15-4-omarchy/updates/</code> at <code>12.2s</code> with <code>fw version 0x828a96f1</code> and zero firmware errors in <code>dmesg</code>.</li>
+<li><strong>10 GB Download Stress Test (<code>mmatechnical.com</code>):</strong> Started at <strong>5.0 MB/s</strong> and sustained <strong>3.0–3.5 MB/s</strong> (<code>MCS7</code> TX/RX) with clean coexistence state.</li>
+</ul>
+<h3>10. Reproducible 30-Second <code>curl</code> Benchmark (<code>v2</code>)</h3>
+<ul>
+<li><strong>BT Disconnected (<code>100%</code> Wi-Fi):</strong> <code>5.07 MB/s</code> average (<code>4.89 MB/s</code> steady).</li>
+<li><strong>BT Connected + TWS A2DP Audio Streaming (<code>case-3</code> <code>48%</code> Wi-Fi):</strong> <code>57,253,892 bytes</code> in <code>30.00s</code> = <strong><code>1.82 MB/s</code> (<code>1,908,451 B/s</code>) average, <code>1.95 MB/s</code> steady</strong> — zero audio dropouts and zero firmware TX timeouts.</li>
+</ul>
+<h2>11. <code>v3</code> Smart Dynamic Coexistence (<code>install_v3.sh</code> / <code>rtw88-8723d-a2dp-coex-v3.patch</code>)</h2>
+<h3>Root-Cause Discovery in <code>main.c</code> (<code>rtw_watch_dog_work</code>) &amp; <code>coex.c</code> (<code>rtw_coex_action_bt_idle</code>)</h3>
+<ol>
+<li>1. <strong>Unconnected Bluetooth Throttling (<code>COEX_BTSTATUS_NCON_IDLE</code>):</strong> In stock <code>rtw_coex_action_bt_idle()</code>, when Bluetooth is powered ON with <strong>no device connected</strong>, the driver still applies TDMA time-slicing (<code>tdma_case = 3/7/17</code>) and <code>Table 10/11</code>, unnecessarily slicing Wi-Fi airtime.</li>
+<li>2. <strong>2-Second / 100-Packet Watchdog Lag (<code>main.c:243</code>):</strong> <code>rtw_watch_dog_work()</code> only updates <code>RTW_FLAG_BUSY_TRAFFIC</code> (<code>wl_gl_busy</code>) every 2 seconds and requires <code>tx_cnt &gt; 100 || rx_cnt &gt; 100</code>. Short webpage navigation bursts and YouTube audio chunks (15–80 packets) never triggered <code>wl_gl_busy</code>, leaving A2DP in idle timing during web browsing.</li>
+</ol>
+<h3><code>v3</code> Airtime Split Matrix (<code>RTW_CHIP_TYPE_8723D</code>)</h3>
+<table><thead><tr><th>State</th><th>Wi-Fi Share</th><th>BT Share</th><th>TDMA / PTA Profile</th></tr></thead><tbody>
+<tr><td><strong>BT OFF (<code>bt_disabled</code>)</strong></td><td><strong>100%</strong></td><td><strong>0%</strong></td><td><code>case-0</code> (<code>00 00...</code>), <code>Table 2</code></td></tr>
+<tr><td><strong>BT ON, Disconnected (<code>NCON_IDLE</code>)</strong></td><td><strong>100%</strong></td><td><strong>0%</strong></td><td><code>case-0</code> (<code>00 00...</code>), <code>Table 2</code></td></tr>
+<tr><td><strong>A2DP Streaming + Wi-Fi Active (<code>&gt;10</code> pkts or <code>wl_gl_busy</code>)</strong></td><td><strong>48%</strong></td><td><strong>52%</strong></td><td><code>case-3</code> (<code>61 30 03 11 11</code>), <code>Table 14</code>, unclamped AMPDU</td></tr>
+<tr><td><strong>A2DP Streaming + Wi-Fi Idle (<code>&lt;=10</code> pkts)</strong></td><td><strong>32%</strong></td><td><strong>68%</strong></td><td><code>case-4</code> (<code>61 20 03 11 11</code>), <code>Table 12</code></td></tr>
+<tr><td><strong>TWS Connected, Audio Paused (<code>CON_IDLE</code>) + Wi-Fi Active (<code>&gt;10</code> pkts)</strong></td><td><strong>58%</strong></td><td><strong>42%</strong></td><td><code>case-2</code> (<code>61 3a 03 11 11</code>), <code>Table 14</code></td></tr>
+<tr><td><strong>TWS Connected, Audio Paused (<code>CON_IDLE</code>) + Wi-Fi Idle (<code>&lt;=10</code> pkts)</strong></td><td><strong>32%</strong></td><td><strong>68%</strong></td><td><code>case-4</code> (<code>61 20 03 11 11</code>), <code>Table 12</code></td></tr>
+</tbody></table>
+<h2>12. <code>v6</code> Final Smart Coexistence (<code>install_v6.sh</code> / <code>rtw88-8723d-a2dp-coex-v6.patch</code>)</h2>
+<h3>Key Improvements in <code>v6</code> (<code>srcversion: B0345CE999596A2B2BF6E19</code>)</h3>
+<ol>
+<li>1. <strong>Unconnected &amp; Paused-Audio Wi-Fi Authority (<code>rtw_coex_action_bt_idle</code>):</strong></li>
+</ol>
+<ul>
+<li>Sets <strong><code>table_case = 2</code> (<code>0x66555555</code>)</strong> and <strong><code>tdma_case = 0</code></strong> for <code>RTW_CHIP_TYPE_8723D</code> whenever Bluetooth is disconnected (<code>COEX_BTSTATUS_NCON_IDLE</code>) or connected with audio paused (<code>COEX_BTSTATUS_CON_IDLE</code>).</li>
+<li>Prevents Bluetooth sniff/keep-alive polls from preempting Wi-Fi TCP packet trains (which occurred under <code>Table 14</code> <code>0xaaaa5aaa</code>), restoring <strong>3.6–5.2 MB/s</strong> download throughput even while TWS earbuds remain paired and connected.</li>
+</ul>
+<ol>
+<li>2. <strong>Instant Burst-Aware A2DP Coexistence (<code>rtw_coex_action_bt_a2dp</code>):</strong></li>
+</ol>
+<ul>
+<li>Triggers <strong><code>table_case = 14</code> + 2-slot PS-Null <code>tdma_case = 3</code> (<code>61 30 03 11 11</code>, 48% Wi-Fi / 52% BT)</strong> immediately when <code>coex_stat-&gt;wl_gl_busy</code> or <code>rtwdev-&gt;stats.tx_cnt + rtwdev-&gt;stats.rx_cnt &gt; 60</code> (page loads, media chunks, downloads).</li>
+<li>Drops smoothly to <strong><code>table_case = 12</code> + PS-Null <code>tdma_case = 4</code> (<code>61 20 03 11 11</code>, 32% Wi-Fi / 68% BT)</strong> during idle/background keepalives (<code>&lt;= 60</code> packets), preventing lap-distance RF attenuation from causing A2DP audio dropouts.</li>
+</ul>
+<ol>
+<li>3. <strong>Unclamped 802.11n AMPDU Aggregation (<code>rtw_coex_limited_wl</code>):</strong></li>
+</ol>
+<ul>
+<li>Keeps <code>tx_agg_ctrl = false</code> (<code>ampdu_limit_en = false</code>) on <code>RTW_CHIP_TYPE_8723D</code>, removing the <code>0x20</code> <code>REG_AMPDU_MAX_TIME_V1</code> burst truncation during coexistence.</li>
+</ul>
+<h3>Final <code>v6</code> Airtime &amp; Benchmark Summary</h3>
+<table><thead><tr><th>Real-World State</th><th>Driver State</th><th>Wi-Fi / BT Share</th><th>TDMA &amp; PTA Table</th><th>Measured Throughput &amp; Audio</th></tr></thead><tbody>
+<tr><td><strong>Bluetooth OFF</strong></td><td><code>bt_disabled</code></td><td><strong>100% / 0%</strong></td><td><code>case-0</code>, <code>Table 2</code></td><td><strong>5.07–5.8 MB/s</strong>, zero regression</td></tr>
+<tr><td><strong>Bluetooth ON, Disconnected</strong></td><td><code>NCON_IDLE</code></td><td><strong>100% / 0%</strong></td><td><code>case-0</code>, <code>Table 2</code></td><td><strong>3.7–5.2 MB/s</strong>, full Wi-Fi authority</td></tr>
+<tr><td><strong>TWS Connected, Audio Paused</strong></td><td><code>CON_IDLE</code></td><td><strong>100% PTA / Keep-alive</strong></td><td><code>case-0</code>, <code>Table 2</code></td><td><strong>3.6–5.2 MB/s</strong>, earbuds stay connected</td></tr>
+<tr><td><strong>TWS Playing Audio + Browsing/Download</strong></td><td><code>A2DP</code> + <code>&gt;60</code> pkts / <code>wl_gl_busy</code></td><td><strong>48% / 52%</strong></td><td><code>case-3</code> (<code>61 30...</code>), <code>Table 14</code></td><td><strong>2.4–4.7 MB/s</strong>, smooth audio, zero FW timeouts</td></tr>
+<tr><td><strong>TWS Playing Audio + Wi-Fi Idle</strong></td><td><code>A2DP</code> + <code>&lt;=60</code> pkts</td><td><strong>32% / 68%</strong></td><td><code>case-4</code> (<code>61 20...</code>), <code>Table 12</code></td><td>Glitch-free lap-use playback (<code>0</code> retries)</td></tr>
+</tbody></table>
+<h2>13. 10-Minute Idle Coexistence Stability Benchmark (Stock Cold Boot vs. <code>v6</code>)</h2>
+<p>To verify long-duration link stability when Bluetooth is connected (<code>conn-idle</code> / audio paused) with no active downloads or browser traffic, 600 consecutive 1-second ICMP pings (<code>1,800</code> total packets across <code>192.168.0.1</code>, <code>1.1.1.1</code>, and <code>8.8.8.8</code>) were executed via <code>test_10min_idle.sh</code> on both a cold-booted stock kernel (<code>DE232D7C09CB58A219551C8</code>) and the active <code>v6</code> kernel (<code>B0345CE999596A2B2BF6E19</code>).</p>
+<h3>Side-by-Side 10-Minute Benchmark Comparison</h3>
+<table><thead><tr><th>Metric (600s / 600 Packets per Endpoint)</th><th>Stock Kernel (<code>DE232D7C09CB58A219551C8</code>)</th><th><code>v6</code> Patched Kernel (<code>B0345CE999596A2B2BF6E19</code>)</th><th>Observation</th></tr></thead><tbody>
+<tr><td><strong>Hardware State (<code>conn-idle</code>)</strong></td><td><code>TDMA case-3</code> (<code>48%</code> Wi-Fi / <code>52%</code> BT), <code>Table 10(10)</code></td><td><strong><code>TDMA case-0</code> (<code>100%</code> Wi-Fi / <code>0%</code> BT), <code>Table 2(2)</code></strong></td><td>Stock unnecessarily halves Wi-Fi airtime when audio is paused</td></tr>
+<tr><td><strong>Wi-Fi Link Rate</strong></td><td><code>65.0 MBit/s MCS 7</code></td><td><strong><code>65.0 MBit/s MCS 7</code></strong></td><td>Full 802.11n link rate sustained</td></tr>
+<tr><td><strong>Router (<code>192.168.0.1</code>) Latency</strong></td><td><code>79.77 ms</code> avg (<code>5845.4 ms</code> max, <code>431.3 ms</code> mdev)</td><td><strong><code>46.08–76.95 ms</code> avg (<code>1979.8–3361.5 ms</code> max, <code>179.6–233.2 ms</code> mdev)</strong></td><td><strong>42–66% lower max tail latency</strong></td></tr>
+<tr><td><strong>Cloudflare (<code>1.1.1.1</code>) Latency</strong></td><td><code>87.98 ms</code> avg (<code>5845.5 ms</code> max, <code>433.4 ms</code> mdev)</td><td><strong><code>47.75–84.77 ms</code> avg (<code>2047.6–3338.5 ms</code> max, <code>180.9–237.9 ms</code> mdev)</strong></td><td><strong>43–65% lower max tail latency</strong></td></tr>
+<tr><td><strong>Google DNS (<code>8.8.8.8</code>) Latency</strong></td><td><code>85.94 ms</code> avg (<code>5845.2 ms</code> max, <code>430.8 ms</code> mdev)</td><td><strong><code>52.86–66.06 ms</code> avg (<code>1983.5–3376.2 ms</code> max, <code>187.7–223.6 ms</code> mdev)</strong></td><td><strong>42–66% lower max tail latency</strong></td></tr>
+<tr><td><strong>Kernel Log (<code>dmesg</code>) Errors</strong></td><td>Zero <code>rtw88</code> errors (UFW IGMP blocks only)</td><td><strong>Zero <code>rtw88</code> errors (UFW IGMP blocks only)</strong></td><td>Complete stability across 10+ minutes</td></tr>
+</tbody></table>
+<h3>Additional Real-World Observations</h3>
+<ol>
+<li>1. <strong>Periodic Multi-Second Latency Spikes During Idle:</strong> Even with <code>iw dev wlo1 get power_save</code> confirmed <code>off</code>, brief ~2–3 second latency spikes occur roughly every 2–3 minutes when the system is completely idle due to NetworkManager&#x27;s periodic background multi-channel Wi-Fi scan (<code>rtw_coex_action_wl_linkscan</code>), which temporarily leaves channel 1 to scan channels 2–13.</li>
+<li>2. <strong>PipeWire A2DP Suspend Delay on Pause:</strong> When pausing media playback in a browser, PipeWire keeps the Bluetooth A2DP sink active for ~3–5 seconds before suspending to <code>conn-idle</code>; once suspended, <code>v6</code> immediately restores <code>TDMA case-0</code> (<code>100%</code> Wi-Fi) and download throughput climbs back to full line speed (<code>3.6–5.2 MB/s</code>).</li>
+<li>3. <strong>Archived Test Logs &amp; Tooling (<code>~/rtw88_coex_patch/</code>):</strong></li>
+</ol>
+<ul>
+<li><code>install_v6.sh</code> (<code>--install</code>, <code>--uninstall</code>, <code>--verify</code> with live hardware register percentage calculation and <code>Human Summary</code>)</li>
+<li><code>test_10min_idle.sh</code> &amp; <code>test_logs/</code> (archived raw reports for stock cold boot and <code>v6</code>)</li>
+<li><code>~/rtw88_upstream/0001-wifi-rtw88-coex-improve-Wi-Fi-throughput-and-A2DP-coex.patch</code> (<code>scripts/checkpatch.pl --strict</code>: <strong>0 errors, 0 warnings, 0 checks</strong>)</li>
+</ul>
+<h3>14. Live Stock Register Proof During Active A2DP (<code>8% Wi-Fi / 92% Bluetooth</code>)</h3>
+<p>Running <code>./install_v6.sh --verify</code> on the stock kernel (<code>DE232D7C09CB58A219551C8</code>) while streaming A2DP audio directly confirmed the hardware register starvation:</p>
+<pre><code>
+BT status/ rssi/ retry/ pop  = busy/ -46dBm/ 0/ 0
 Profiles                    = A2DP, (multi-link 0)
 TDMA                        = 51 08 03 10 54 (case-13)
 Table/ 0x6c0/ 0x6c4/ 0x6c8   = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
-Antenna Split               : 8% Wi-Fi / 92% Bluetooth (Live HW Reg 0x08)</code></pre>
-  <div class="info-grid">
-    <div class="info-card"><div class="kicker">Stock active A2DP</div><strong class="bad">8% Wi-Fi / 92% BT</strong><p>Case 13 · <code>51 08 03 10 54</code></p></div>
-    <div class="info-card"><div class="kicker">v6 active transfer</div><strong class="good">48% Wi-Fi / 52% BT</strong><p>Case 3 · <code>61 30 03 11 11</code></p></div>
-  </div>
-  <p>With v6, the author reports case 3 during active transfers and case 4 (32% Wi-Fi / 68% BT) during Wi-Fi-idle periods.</p>
-</section>
-
-<section class="section" id="evidence">
-  <div class="section-head"><div class="section-no">10</div><div><h2>Visual evidence</h2><p>Before-and-after captures from the test environment.</p></div></div>
-  <div class="info-grid">
-    <div class="info-card"><div class="kicker">Before · Stock driver</div><strong class="bad">8% Wi-Fi airtime</strong><p>Starvation during active A2DP audio.</p><figure><img src="screenshots/stock-a2dp-8pct-wifi-starvation.png" alt="Stock kernel showing 8 percent Wi-Fi airtime during A2DP" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="screenshot-placeholder" style="display:none">Screenshot not found<br>screenshots/stock-a2dp-8pct-wifi-starvation.png</div><figcaption>Stock kernel · Wi-Fi airtime starvation</figcaption></figure></div>
-    <div class="info-card"><div class="kicker">After · v6 patched driver</div><strong class="good">Line-rate throughput restored</strong><p>Reported download speed around 5.0–6.5 MB/s in the capture.</p><figure><img src="screenshots/v6-patched-full-speed-download.png" alt="v6 patched driver showing restored download throughput" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="screenshot-placeholder" style="display:none">Screenshot not found<br>screenshots/v6-patched-full-speed-download.png</div><figcaption>v6 patched driver · download throughput</figcaption></figure></div>
-  </div>
-</section>
-
-<section class="section" id="scope">
-  <div class="section-head"><div class="section-no">11</div><div><h2>Conclusion & validation scope</h2><p>What the v6 implementation changes, and what the current evidence does not establish.</p></div></div>
-  <p class="lead">The v6 design combines three RTL8723D-specific changes: full Wi-Fi scheduling authority while Bluetooth is idle, traffic-aware PS-Null TDMA profiles while A2DP is active, and removal of the observed AMPDU time clamp.</p>
-  <div class="info-grid">
-    <div class="info-card"><div class="kicker">Change 01</div><strong>Idle-state scheduling</strong><p>Case 0 / Table 2 when Bluetooth is disconnected or audio is paused.</p></div>
-    <div class="info-card"><div class="kicker">Change 02</div><strong>Traffic-aware A2DP timing</strong><p>Case 3 for active Wi-Fi bursts; case 4 when Wi-Fi is idle.</p></div>
-    <div class="info-card"><div class="kicker">Change 03</div><strong>AMPDU limit handling</strong><p>Disable the RTL8723D coexistence AMPDU clamp tested during development.</p></div>
-    <div class="info-card"><div class="kicker">Current validation</div><strong>One laptop / one adapter</strong><p>Author-tested on an HP 15-da series system with RTL8723DE.</p></div>
-  </div>
-  <p>In the author's tests, this improved simultaneous Wi-Fi/A2DP throughput and avoided the severe stock-driver airtime starvation observed on the tested HP laptop. The current evidence is limited to one RTL8723DE adapter and one laptop/platform.</p>
-  <div class="callout"><div class="symbol">!</div><div><strong>Upstream validation still matters</strong><p>Before broad deployment or upstream acceptance, test additional RTL8723DE board designs, Bluetooth devices, access points, traffic patterns and power-management states. The measurements are useful evidence, not proof that every RTL8723DE implementation behaves identically.</p></div></div>
-  <h3>Project files</h3>
-  <div class="table-wrap"><table><thead><tr><th>File / directory</th><th>Purpose</th></tr></thead><tbody>
-    <tr><td><code>install_v6.sh</code></td><td>Install, uninstall and verify helper</td></tr>
-    <tr><td><code>rtw88-8723d-a2dp-coex-v6.patch</code></td><td>v6 source patch</td></tr>
-    <tr><td><code>test_10min_idle.sh</code></td><td>Idle coexistence stability test</td></tr>
-    <tr><td><code>test_logs/</code></td><td>Archived test reports</td></tr>
-    <tr><td><code>screenshots/</code></td><td>Before-and-after evidence images</td></tr>
-  </tbody></table></div>
-  <p>Related project: <a href="https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch">RTL8723DE warm-reboot driver patch</a>.</p>
-</section>
-</article>
-</div>
-<footer><span>RTL8723DE COEX LAB · Technical documentation</span><span>Measurements are author-reported and hardware-specific.</span></footer>
-</div>
-<script>
-document.querySelectorAll('.copy').forEach(btn=>{
-  btn.addEventListener('click',async()=>{
-    const code=btn.parentElement.querySelector('code').innerText;
-    try{await navigator.clipboard.writeText(code);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1400)}
-    catch(e){btn.textContent='Select code'}
-  });
-});
-document.getElementById('themeToggle').addEventListener('click',()=>{
-  document.body.classList.toggle('light');
-});
-const links=[...document.querySelectorAll('#toc a')];
-const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
-    }
-  });
-},{rootMargin:'-18% 0px -72% 0px'});
-sections.forEach(section=>observer.observe(section));
-</script>
-</body>
-</html>
+Antenna Split               : 8% Wi-Fi / 92% Bluetooth (Live HW Reg 0x08)
+</code></pre>
+<p>With <code>v6</code> active (<code>B0345CE999596A2B2BF6E19</code>), <code>RTW_CHIP_TYPE_8723D</code> switches to <strong>48% Wi-Fi / 52% Bluetooth (<code>61 30 03 11 11</code>, <code>case-3</code> + PS-Null)</strong> during active transfers (<code>6x</code> more Wi-Fi airtime) and <strong>32% Wi-Fi / 68% Bluetooth (<code>61 20 03 11 11</code>, <code>case-4</code> + PS-Null)</strong> when Wi-Fi is idle (<code>4x</code> more Wi-Fi airtime).</p>
+<h2>15. Visual Proof (Stock Starvation vs. <code>v6</code> Full Line Speed)</h2>
+<h3>Before (<code>Stock Kernel</code>): Wi-Fi Starved to <code>8%</code> During Active A2DP Audio</h3>
+<p><img src="screenshots/stock-a2dp-8pct-wifi-starvation.png" alt="Stock Kernel 8% Wi-Fi Starvation"></p>
+<h3>After (<code>v6</code> Patch): Full <code>5.0–6.5 MB/s</code> Line-Rate Throughput Restored</h3>
+<p><img src="screenshots/v6-patched-full-speed-download.png" alt="v6 Patched Full Speed Download"></p>
+<hr><p style='color:#81a1c1;font-size:0.88rem;'>Patch file: <code>0001-wifi-rtw88-coex-improve-Wi-Fi-throughput-and-A2DP-co.patch</code> &middot; <a href='apply_yourself_guide.html'>Manual Guide</a></p></body></html>
