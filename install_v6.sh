@@ -5,7 +5,7 @@ KVER="$(uname -r)"
 KFULL="$(echo "$KVER" | cut -d- -f1)"
 KMAJOR="$(echo "$KVER" | cut -d. -f1,2)"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_DIR="${SCRIPT_DIR}/linux-rtw88-coex"
+REPO_DIR="/tmp/rtw88-coex-build"
 RTW_DIR="${REPO_DIR}/drivers/net/wireless/realtek/rtw88"
 PATCH_OUT="${SCRIPT_DIR}/rtw88-8723d-a2dp-coex-v6.patch"
 UPDATES_DIR="/lib/modules/${KVER}/updates"
@@ -99,7 +99,7 @@ old_idle = """\tif (efuse->share_ant) {
 
 new_idle = """\tif (efuse->share_ant) {
 \t\t/* Shared-Ant */
-\t\tif (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
+\t\tif (rtwdev->chip->id == RTW_CHIP_TYPE_8723D &&\n\t\t    !coex_stat->bt_hid_exist) {
 \t\t\ttable_case = 2;
 \t\t\ttdma_case = 0;
 \t\t} else if (!coex_stat->wl_gl_busy) {
@@ -183,10 +183,39 @@ PY
     echo "==> Patch exported to: $PATCH_OUT"
 }
 
+detect_rtw_driver() {
+    # 1. Check currently loaded rtw88 driver module first
+    local loaded
+    loaded="$(lsmod | awk '/^rtw88_(8723d[esu]|8821c[esu]|8822[bc][esu])/ {print $1; exit}')"
+    if [[ -n "$loaded" ]]; then
+        echo "$loaded"
+        return
+    fi
+    # 2. Check PCIe bus (RTL8723DE: 10ec:d723)
+    if command -v lspci >/dev/null 2>&1 && lspci -nn | grep -qiE '10ec:(d723|b723)'; then
+        echo "rtw88_8723de"
+        return
+    fi
+    # 3. Check USB bus (RTL8723DU: 0bda:d723 / 0bda:b723)
+    if command -v lsusb >/dev/null 2>&1 && lsusb | grep -qiE '0bda:(d723|b723)'; then
+        echo "rtw88_8723du"
+        return
+    fi
+    # 4. Check SDIO bus (RTL8723DS)
+    if grep -qiE '0x024c:0xd723|0x024c:0xb723' /sys/bus/sdio/devices/*/modalias 2>/dev/null; then
+        echo "rtw88_8723ds"
+        return
+    fi
+    echo "rtw88_8723de"
+}
+
 reload_modules() {
+    local target_drv
+    target_drv="$(detect_rtw_driver)"
+    echo "==> Detected Realtek Wi-Fi driver: ${target_drv}"
     echo "==> Reloading rtw88 modules..."
-    sudo modprobe -r rtw88_8723de rtw88_8723d rtw88_8723x rtw88_pci rtw88_core 2>/dev/null || true
-    sudo modprobe rtw88_8723de
+    sudo modprobe -r rtw88_8723de rtw88_8723du rtw88_8723ds rtw88_8723d rtw88_8723x rtw88_pci rtw88_usb rtw88_sdio rtw88_core 2>/dev/null || true
+    sudo modprobe "$target_drv"
 }
 
 do_verify() {

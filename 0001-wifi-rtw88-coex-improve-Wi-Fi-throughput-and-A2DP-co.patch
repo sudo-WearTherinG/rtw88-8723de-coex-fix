@@ -29,7 +29,7 @@ Bluetooth coexistence currently degrades Wi-Fi throughput in three ways:
 For RTW_CHIP_TYPE_8723D shared-antenna setups:
 - Use PTA table 2 (0x66555555) and TDMA case-0 in rtw_coex_action_bt_idle()
   so Wi-Fi retains full throughput when Bluetooth is unconnected or
-  connected-idle without active audio streaming.
+  connected-idle without active audio streaming or paired HID devices.
 - During A2DP streaming (outside initial Wi-Fi connection), react
   immediately to traffic bursts (>60 packets or wl_gl_busy) with 2-slot
   PS-Null TDMA case-3 (0x61, 0x30, 0x03, 0x11, 0x11) and PTA table
@@ -46,13 +46,13 @@ zero audio dropouts and zero firmware TX report timeouts.
 
 Signed-off-by: Swapnil Shinde <shindeswapnil028@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/coex.c | 46 ++++++++++++++++++-----
- 1 file changed, 36 insertions(+), 10 deletions(-)
+ drivers/net/wireless/realtek/rtw88/coex.c | 47 ++++++++++++++++++++++++-------
+ 1 file changed, 37 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/coex.c b/drivers/net/wireless/realtek/rtw88/coex.c
-index 37c336d..57c719a 100644
---- a/drivers/net/wireless/realtek/rtw88/coex.c
-+++ b/drivers/net/wireless/realtek/rtw88/coex.c
+diff --git i/drivers/net/wireless/realtek/rtw88/coex.c w/drivers/net/wireless/realtek/rtw88/coex.c
+index 37c336d..225f24f 100644
+--- i/drivers/net/wireless/realtek/rtw88/coex.c
++++ w/drivers/net/wireless/realtek/rtw88/coex.c
 @@ -103,7 +103,8 @@ static void rtw_coex_limited_wl(struct rtw_dev *rtwdev)
  
  	if (!coex->under_5g && coex_dm->bt_status != COEX_BTSTATUS_NCON_IDLE) {
@@ -63,19 +63,20 @@ index 37c336d..57c719a 100644
  	}
  
  	rtw_coex_limited_tx(rtwdev, tx_limit, tx_agg_ctrl);
-@@ -1747,7 +1748,10 @@ static void rtw_coex_action_bt_idle(struct rtw_dev *rtwdev)
+@@ -1747,7 +1748,11 @@ static void rtw_coex_action_bt_idle(struct rtw_dev *rtwdev)
  
  	if (efuse->share_ant) {
  		/* Shared-Ant */
 -		if (!coex_stat->wl_gl_busy) {
-+		if (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
++		if (rtwdev->chip->id == RTW_CHIP_TYPE_8723D &&
++		    !coex_stat->bt_hid_exist) {
 +			table_case = 2;
 +			tdma_case = 0;
 +		} else if (!coex_stat->wl_gl_busy) {
  			table_case = 10;
  			tdma_case = 3;
  		} else if (coex_dm->bt_status == COEX_BTSTATUS_NCON_IDLE) {
-@@ -2069,15 +2073,37 @@ static void rtw_coex_action_bt_a2dp(struct rtw_dev *rtwdev)
+@@ -2069,15 +2074,37 @@ static void rtw_coex_action_bt_a2dp(struct rtw_dev *rtwdev)
  
  	if (efuse->share_ant) {
  		/* Shared-Ant */
@@ -123,4 +124,3 @@ index 37c336d..57c719a 100644
  		table_case = 112;
 -- 
 2.56.0
-
