@@ -83,12 +83,7 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
 - **Measured Speed (BT ON + TWS A2DP Streaming):** **2.4–3.0 MB/s sustained** (starting at 1.4 MB/s, dipping briefly to 1.9 MB/s, peaking at 2.9–3.0 MB/s).
 - **Airtime Efficiency:** `2.8 MB/s ÷ 5.8 MB/s (BT-OFF baseline) = 48.3%`, matching the 48% (`0x30`) Wi-Fi TDMA time allocation with near-zero scheduling overhead.
 
-### 8. Stock Driver A/B Comparison (`iso.omarchy.org` + TWS A2DP Streaming)
-- **Active Build:** Stock `rtw88_core.ko.zst` (`DE232D7C09CB58A219551C8`) after `./install_v2.sh --uninstall`
-- **Measured Speed (BT ON + TWS A2DP Streaming, HTTP/2 TCP):** **1.6–2.2 MB/s sustained** (started at 1.7 MB/s, peaked at 2.3 MB/s).
-- **Net Improvement of `v2` over Stock (Same CDN, Same Signal, Same HTTP/2 Stack):** **+36% to +50% sustained throughput gain** (`2.4–3.0 MB/s` vs `1.6–2.2 MB/s`), eliminating the `0x08` Wi-Fi window starvation, missing PS-Null buffering, and `0x20` AMPDU burst clamping.
-
-### 8. Stock Driver A/B Comparison (`iso.omarchy.org` + TWS A2DP Streaming)
+# (`iso.omarchy.org` + TWS A2DP Streaming)
 - **Active Build:** Stock `rtw88_core.ko.zst` (`DE232D7C09CB58A219551C8`) after `./install_v2.sh --uninstall`
 - **Measured Speed (BT ON + TWS A2DP Streaming, HTTP/2 TCP):** **1.6–2.2 MB/s sustained** (started at 1.7 MB/s, peaked at 2.3 MB/s).
 - **Net Improvement of `v2` over Stock (Same CDN, Same Signal, Same HTTP/2 Stack):** **+36% to +50% sustained throughput gain** (`2.4–3.0 MB/s` vs `1.6–2.2 MB/s`), eliminating the `0x08` Wi-Fi window starvation, missing PS-Null buffering, and `0x20` AMPDU burst clamping.
@@ -129,7 +124,7 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
    - Prevents Bluetooth sniff/keep-alive polls from preempting Wi-Fi TCP packet trains (which occurred under `Table 14` `0xaaaa5aaa`), restoring **3.6–5.2 MB/s** download throughput even while TWS earbuds remain paired and connected.
 2. **Instant Burst-Aware A2DP Coexistence (`rtw_coex_action_bt_a2dp`):**
    - Triggers **`table_case = 14` + 2-slot PS-Null `tdma_case = 3` (`61 30 03 11 11`, 48% Wi-Fi / 52% BT)** immediately when `coex_stat->wl_gl_busy` or `rtwdev->stats.tx_cnt + rtwdev->stats.rx_cnt > 20` (page loads, media chunks, downloads).
-   - Drops smoothly to **`table_case = 12` + PS-Null `tdma_case = 4` (`61 20 03 11 11`, 32% Wi-Fi / 68% BT)** during idle/background keepalives (`<= 60` packets), preventing lap-distance RF attenuation from causing A2DP audio dropouts.
+   - Drops smoothly to **`table_case = 12` + PS-Null `tdma_case = 4` (`61 20 03 11 11`, 32% Wi-Fi / 68% BT)** during idle/background keepalives (`<= 20` packets), preventing lap-distance RF attenuation from causing A2DP audio dropouts.
 3. **Bluetooth UI Discovery Protection (`rtw_coex_action_bt_inquiry`):**
    - Uses **`table_case = 14` + 2-slot PS-Null `tdma_case = 1` (`61 45 03 11 11`, 69% Wi-Fi / 31% BT)** when Bluetooth discovery runs while Wi-Fi is busy, preventing packet drops while a Bluetooth settings window is open, while preserving stock `bt_relink` (`16% / 84%` for 2s) so TWS earbuds connect reliably.
 4. **Unclamped 802.11n AMPDU Aggregation (`rtw_coex_limited_wl`):**
@@ -143,8 +138,8 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
 | **Bluetooth ON, Disconnected** | `NCON_IDLE` | **100% / 0%** | `case-0`, `Table 2` | **3.7–5.2 MB/s**, full Wi-Fi authority |
 | **TWS Connected, Audio Paused** | `CON_IDLE` | **100% PTA / Keep-alive** | `case-0`, `Table 2` | **3.6–5.2 MB/s**, earbuds stay connected |
 | **Bluetooth UI Open / Scanning** | `bt_inquiry` + `wl_gl_busy` | **69% / 31%** | `case-1` (`61 45...`), `Table 14` | Fast downloads while scanning; `16% / 84%` 2s relink handshake preserved |
-| **TWS Playing Audio + Browsing/Download** | `A2DP` + `>60` pkts / `wl_gl_busy` | **48% / 52%** | `case-3` (`61 30...`), `Table 14` | **2.4–4.7 MB/s**, smooth audio, zero FW timeouts |
-| **TWS Playing Audio + Wi-Fi Idle** | `A2DP` + `<=60` pkts | **32% / 68%** | `case-4` (`61 20...`), `Table 12` | Glitch-free lap-use playback (`0` retries) |
+| **TWS Playing Audio + Browsing/Download** | `A2DP` + `> 20` pkts / `wl_gl_busy` | **48% / 52%** | `case-3` (`61 30...`), `Table 14` | **2.4–4.7 MB/s**, smooth audio, zero FW timeouts |
+| **TWS Playing Audio + Wi-Fi Idle** | `A2DP` + `<= 20` pkts | **32% / 68%** | `case-4` (`61 20...`), `Table 12` | Glitch-free lap-use playback (`0` retries) |
 
 ---
 
@@ -165,12 +160,14 @@ To verify long-duration link stability when Bluetooth is connected (`conn-idle` 
 ### Additional Real-World Observations
 1. **Periodic Multi-Second Latency Spikes During Idle:** Even with `iw dev wlo1 get power_save` confirmed `off`, brief ~2–3 second latency spikes occur roughly every 2–3 minutes when the system is completely idle due to NetworkManager's periodic background multi-channel Wi-Fi scan (`rtw_coex_action_wl_linkscan`), which temporarily leaves channel 1 to scan channels 2–13.
 2. **PipeWire A2DP Suspend Delay on Pause:** When pausing media playback in a browser, PipeWire keeps the Bluetooth A2DP sink active for ~3–5 seconds before suspending to `conn-idle`; once suspended, `v6` immediately restores `TDMA case-0` (`100%` Wi-Fi) and download throughput climbs back to full line speed (`3.6–5.2 MB/s`).
-3. **Archived Test Logs & Tooling (`~/rtw88_coex_patch/`):**
+3. **Archived Test Logs & Tooling (`~/Work/rtw88-8723de-coex-fix/`):**
    - `install_v6.sh` (`--install`, `--uninstall`, `--verify` with live hardware register percentage calculation and `Human Summary`)
    - `test_10min_idle.sh` & `test_logs/` (archived raw reports for stock cold boot and `v6`)
-   - `~/rtw88_upstream/0001-wifi-rtw88-coex-improve-Wi-Fi-throughput-and-A2DP-coex.patch` (`scripts/checkpatch.pl --strict`: **0 errors, 0 warnings, 0 checks**)
+   - `0001-wifi-rtw88-coex-improve-Wi-Fi-throughput-and-A2DP-co.patch` (`scripts/checkpatch.pl --strict`: **0 errors, 0 warnings, 0 checks**)
 
 ### 14. Live Stock Register Proof During Active A2DP (`8% Wi-Fi / 92% Bluetooth`)
+## 14. Live Stock Register Proof During Active A2DP (8% Wi-Fi / 92% Bluetooth)
+
 Running `./install_v6.sh --verify` on the stock kernel (`DE232D7C09CB58A219551C8`) while streaming A2DP audio directly confirmed the hardware register starvation:
 
 ```text
