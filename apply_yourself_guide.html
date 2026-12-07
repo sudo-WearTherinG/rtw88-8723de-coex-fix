@@ -305,7 +305,8 @@ footer {
 <header><h1>Realtek RTL8723DE Wi-Fi + Bluetooth A2DP Coexistence Fix</h1><p class="muted">Manual kernel source modification guide for <code>drivers/net/wireless/realtek/rtw88/coex.c</code>.</p></header>
 <section><h2>1. Overview</h2><p>This guide explains how to manually apply the RTL8723DE Wi-Fi + Bluetooth A2DP coexistence fix (<code>v6</code>) to <code>drivers/net/wireless/realtek/rtw88/coex.c</code>.</p><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>drivers/net/wireless/realtek/rtw88/coex.c</code></td><td>Wi-Fi + Bluetooth coexistence TDMA &amp; PTA priority tables</td></tr></tbody></table>
 <div class="instruction warning"><strong>Important:</strong> Replace only the specified code blocks. Preserve surrounding kernel source code.</div></section>
-<nav class="toc"><strong>Contents</strong><ol><li><a href="#download-source">Download kernel driver source</a></li><li><a href="#mod-ampdu">Lift 0x20 AMPDU aggregation clamp</a></li><li><a href="#mod-idle">Full Wi-Fi airtime when Bluetooth is idle/paused</a></li><li><a href="#mod-a2dp">Dynamic 2-slot PS-Null timing during A2DP audio</a></li><li><a href="#verify">Verify modifications</a></li><li><a href="#build">Build and install</a></li></ol></nav>
+<nav class="toc"><strong>Contents</strong><ol><li><a href="#download-source">Download kernel driver source</a></li><li><a href="#mod-ampdu">Lift 0x20 AMPDU aggregation clamp</a></li><li><a href="#mod-idle">Full Wi-Fi airtime when Bluetooth is idle/paused</a></li><li><a href="#mod-inq">Bluetooth UI discovery protection (69% Wi-Fi / 31% BT)</a></li>
+<li><a href="#mod-a2dp">Dynamic 2-slot PS-Null timing during A2DP audio</a></li><li><a href="#verify">Verify modifications</a></li><li><a href="#build">Build and install</a></li></ol></nav>
 <div class="page-navigation"><a href="index.html" class="nav-button">Back to Main Documentation</a></div>
 <section id="download-source">
 <h3>Hardware Compatibility &amp; Supported Realtek Cards</h3>
@@ -364,7 +365,8 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 <span class="new-label">REPLACE WITH THIS CODE</span>
 <pre><code>	if (efuse->share_ant) {
 		/* Shared-Ant */
-		if (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
+		if (rtwdev->chip->id == RTW_CHIP_TYPE_8723D &&
+		    !coex_stat->bt_hid_exist) {
 			table_case = 2;
 			tdma_case = 0;
 		} else if (!coex_stat->wl_gl_busy) {
@@ -394,10 +396,10 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 </div>
 </section>
 <section id="mod-a2dp">
-<h2>4. Dynamic 2-Slot PS-Null Timing During A2DP Audio</h2>
+<h2>5. Dynamic 2-Slot PS-Null Timing During A2DP Audio</h2>
 <div class="file"><strong>File:</strong> <code>drivers/net/wireless/realtek/rtw88/coex.c</code><br><strong>Location:</strong> Inside <code>rtw_coex_action_bt_a2dp()</code> (around line 2070)</div>
 <div class="change">
-<div class="change-header">Modification 3: Switch between 48% Wi-Fi (busy) and 32% Wi-Fi (idle) with PS-Null</div>
+<div class="change-header">Modification 4: Switch between 48% Wi-Fi (busy) and 32% Wi-Fi (idle) with PS-Null</div>
 <span class="old-label">FIND THIS EXISTING CODE (IN SOURCE)</span>
 <pre><code>	if (efuse->share_ant) {
 		/* Shared-Ant */
@@ -405,7 +407,6 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 			table_case = 12;
 		else
 			table_case = 9;
-
 		if (coex_stat->wl_connecting || !coex_stat->wl_gl_busy)
 			tdma_case = 14;
 		else
@@ -418,7 +419,6 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 			bool wl_need_wifi = coex_stat->wl_gl_busy ||
 					    (rtwdev->stats.tx_cnt +
 					     rtwdev->stats.rx_cnt > 20);
-
 			if (wl_need_wifi && coex_stat->wl_noisy_level == 0)
 				table_case = 14;
 			else
@@ -449,7 +449,7 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 </div>
 </section>
 <section id="verify">
-<h2>5. Verify the Modifications</h2>
+<h2>6. Verify the Modifications</h2>
 <pre><code># 1. Verify AMPDU clamp exception
 grep -n -A 8 "rtw_coex_limited_wl" drivers/net/wireless/realtek/rtw88/coex.c
 
@@ -460,7 +460,7 @@ grep -n -A 10 "rtw_coex_action_bt_idle" drivers/net/wireless/realtek/rtw88/coex.
 grep -n -A 22 "rtw_coex_action_bt_a2dp" drivers/net/wireless/realtek/rtw88/coex.c</code></pre>
 </section>
 <section id="build">
-<h2>6. Build and Install</h2>
+<h2>7. Build and Install</h2>
 <pre><code>cd ~/rtw88-manual/linux-rtw-fix/drivers/net/wireless/realtek/rtw88
 make -C /usr/lib/modules/$(uname -r)/build M=$(pwd) rtw88_core.ko -j$(nproc)
 sudo mkdir -p /usr/lib/modules/$(uname -r)/updates
