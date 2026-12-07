@@ -123,7 +123,7 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
 ---
 
 ## 12. `v6` Final Smart Coexistence (`install_v6.sh` / `rtw88-8723d-a2dp-coex-v6.patch`)
-### Key Improvements in `v6` (`srcversion: B0345CE999596A2B2BF6E19`)
+### Key Improvements in `v6` (`srcversion: AB30FCBA3CA5D1C9C946A5B`)
 1. **Unconnected & Paused-Audio Wi-Fi Authority (`rtw_coex_action_bt_idle`):**
    - Sets **`table_case = 2` (`0x66555555`)** and **`tdma_case = 0`** for `RTW_CHIP_TYPE_8723D` whenever Bluetooth is disconnected (`COEX_BTSTATUS_NCON_IDLE`) or connected with audio paused (`COEX_BTSTATUS_CON_IDLE`).
    - Prevents Bluetooth sniff/keep-alive polls from preempting Wi-Fi TCP packet trains (which occurred under `Table 14` `0xaaaa5aaa`), restoring **3.6–5.2 MB/s** download throughput even while TWS earbuds remain paired and connected.
@@ -149,11 +149,11 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
 ---
 
 ## 13. 10-Minute Idle Coexistence Stability Benchmark (Stock Cold Boot vs. `v6`)
-To verify long-duration link stability when Bluetooth is connected (`conn-idle` / audio paused) with no active downloads or browser traffic, 600 consecutive 1-second ICMP pings (`1,800` total packets across `192.168.0.1`, `1.1.1.1`, and `8.8.8.8`) were executed via `test_10min_idle.sh` on both a cold-booted stock kernel (`DE232D7C09CB58A219551C8`) and the active `v6` kernel (`B0345CE999596A2B2BF6E19`).
+To verify long-duration link stability when Bluetooth is connected (`conn-idle` / audio paused) with no active downloads or browser traffic, 600 consecutive 1-second ICMP pings (`1,800` total packets across `192.168.0.1`, `1.1.1.1`, and `8.8.8.8`) were executed via `test_10min_idle.sh` on both a cold-booted stock kernel (`DE232D7C09CB58A219551C8`) and the active `v6` kernel (`AB30FCBA3CA5D1C9C946A5B`).
 
 ### Side-by-Side 10-Minute Benchmark Comparison
 
-| Metric (600s / 600 Packets per Endpoint) | Stock Kernel (`DE232D7C09CB58A219551C8`) | `v6` Patched Kernel (`B0345CE999596A2B2BF6E19`) | Observation |
+| Metric (600s / 600 Packets per Endpoint) | Stock Kernel (`DE232D7C09CB58A219551C8`) | `v6` Patched Kernel (`AB30FCBA3CA5D1C9C946A5B`) | Observation |
 | :--- | :--- | :--- | :--- |
 | **Hardware State (`conn-idle`)** | `TDMA case-3` (`48%` Wi-Fi / `52%` BT), `Table 10(10)` | **`TDMA case-0` (`100%` Wi-Fi / `0%` BT), `Table 2(2)`** | Stock unnecessarily halves Wi-Fi airtime when audio is paused |
 | **Wi-Fi Link Rate** | `65.0 MBit/s MCS 7` | **`65.0 MBit/s MCS 7`** | Full 802.11n link rate sustained |
@@ -181,7 +181,7 @@ Table/ 0x6c0/ 0x6c4/ 0x6c8   = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
 Antenna Split               : 8% Wi-Fi / 92% Bluetooth (Live HW Reg 0x08)
 ```
 
-With `v6` active (`B0345CE999596A2B2BF6E19`), `RTW_CHIP_TYPE_8723D` switches to **48% Wi-Fi / 52% Bluetooth (`61 30 03 11 11`, `case-3` + PS-Null)** during active transfers (`6x` more Wi-Fi airtime) and **32% Wi-Fi / 68% Bluetooth (`61 20 03 11 11`, `case-4` + PS-Null)** when Wi-Fi is idle (`4x` more Wi-Fi airtime).
+With `v6` active (`AB30FCBA3CA5D1C9C946A5B`), `RTW_CHIP_TYPE_8723D` switches to **48% Wi-Fi / 52% Bluetooth (`61 30 03 11 11`, `case-3` + PS-Null)** during active transfers (`6x` more Wi-Fi airtime) and **32% Wi-Fi / 68% Bluetooth (`61 20 03 11 11`, `case-4` + PS-Null)** when Wi-Fi is idle (`4x` more Wi-Fi airtime).
 
 ---
 

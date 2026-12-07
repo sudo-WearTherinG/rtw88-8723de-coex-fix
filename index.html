@@ -298,7 +298,7 @@ chmod +x install_v6.sh
 <tr><td><strong>TWS Connected, Audio Paused (<code>CON_IDLE</code>) + Wi-Fi Idle (<code>&lt;=10</code> pkts)</strong></td><td><strong>32%</strong></td><td><strong>68%</strong></td><td><code>case-4</code> (<code>61 20 03 11 11</code>), <code>Table 12</code></td></tr>
 </tbody></table>
 <h2>12. <code>v6</code> Final Smart Coexistence (<code>install_v6.sh</code> / <code>rtw88-8723d-a2dp-coex-v6.patch</code>)</h2>
-<h3>Key Improvements in <code>v6</code> (<code>srcversion: B0345CE999596A2B2BF6E19</code>)</h3>
+<h3>Key Improvements in <code>v6</code> (<code>srcversion: AB30FCBA3CA5D1C9C946A5B</code>)</h3>
 <ol>
 <li>1. <strong>Unconnected &amp; Paused-Audio Wi-Fi Authority (<code>rtw_coex_action_bt_idle</code>):</strong></li>
 </ol>
@@ -335,9 +335,9 @@ chmod +x install_v6.sh
 <tr><td><strong>TWS Playing Audio + Wi-Fi Idle</strong></td><td><code>A2DP</code> + <code>&lt;=60</code> pkts</td><td><strong>32% / 68%</strong></td><td><code>case-4</code> (<code>61 20...</code>), <code>Table 12</code></td><td>Glitch-free lap-use playback (<code>0</code> retries)</td></tr>
 </tbody></table>
 <h2>13. 10-Minute Idle Coexistence Stability Benchmark (Stock Cold Boot vs. <code>v6</code>)</h2>
-<p>To verify long-duration link stability when Bluetooth is connected (<code>conn-idle</code> / audio paused) with no active downloads or browser traffic, 600 consecutive 1-second ICMP pings (<code>1,800</code> total packets across <code>192.168.0.1</code>, <code>1.1.1.1</code>, and <code>8.8.8.8</code>) were executed via <code>test_10min_idle.sh</code> on both a cold-booted stock kernel (<code>DE232D7C09CB58A219551C8</code>) and the active <code>v6</code> kernel (<code>B0345CE999596A2B2BF6E19</code>).</p>
+<p>To verify long-duration link stability when Bluetooth is connected (<code>conn-idle</code> / audio paused) with no active downloads or browser traffic, 600 consecutive 1-second ICMP pings (<code>1,800</code> total packets across <code>192.168.0.1</code>, <code>1.1.1.1</code>, and <code>8.8.8.8</code>) were executed via <code>test_10min_idle.sh</code> on both a cold-booted stock kernel (<code>DE232D7C09CB58A219551C8</code>) and the active <code>v6</code> kernel (<code>AB30FCBA3CA5D1C9C946A5B</code>).</p>
 <h3>Side-by-Side 10-Minute Benchmark Comparison</h3>
-<table><thead><tr><th>Metric (600s / 600 Packets per Endpoint)</th><th>Stock Kernel (<code>DE232D7C09CB58A219551C8</code>)</th><th><code>v6</code> Patched Kernel (<code>B0345CE999596A2B2BF6E19</code>)</th><th>Observation</th></tr></thead><tbody>
+<table><thead><tr><th>Metric (600s / 600 Packets per Endpoint)</th><th>Stock Kernel (<code>DE232D7C09CB58A219551C8</code>)</th><th><code>v6</code> Patched Kernel (<code>AB30FCBA3CA5D1C9C946A5B</code>)</th><th>Observation</th></tr></thead><tbody>
 <tr><td><strong>Hardware State (<code>conn-idle</code>)</strong></td><td><code>TDMA case-3</code> (<code>48%</code> Wi-Fi / <code>52%</code> BT), <code>Table 10(10)</code></td><td><strong><code>TDMA case-0</code> (<code>100%</code> Wi-Fi / <code>0%</code> BT), <code>Table 2(2)</code></strong></td><td>Stock unnecessarily halves Wi-Fi airtime when audio is paused</td></tr>
 <tr><td><strong>Wi-Fi Link Rate</strong></td><td><code>65.0 MBit/s MCS 7</code></td><td><strong><code>65.0 MBit/s MCS 7</code></strong></td><td>Full 802.11n link rate sustained</td></tr>
 <tr><td><strong>Router (<code>192.168.0.1</code>) Latency</strong></td><td><code>79.77 ms</code> avg (<code>5845.4 ms</code> max, <code>431.3 ms</code> mdev)</td><td><strong><code>46.08–76.95 ms</code> avg (<code>1979.8–3361.5 ms</code> max, <code>179.6–233.2 ms</code> mdev)</strong></td><td><strong>42–66% lower max tail latency</strong></td></tr>
@@ -365,7 +365,7 @@ TDMA                        = 51 08 03 10 54 (case-13)
 Table/ 0x6c0/ 0x6c4/ 0x6c8   = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
 Antenna Split               : 8% Wi-Fi / 92% Bluetooth (Live HW Reg 0x08)
 </code></pre>
-<p>With <code>v6</code> active (<code>B0345CE999596A2B2BF6E19</code>), <code>RTW_CHIP_TYPE_8723D</code> switches to <strong>48% Wi-Fi / 52% Bluetooth (<code>61 30 03 11 11</code>, <code>case-3</code> + PS-Null)</strong> during active transfers (<code>6x</code> more Wi-Fi airtime) and <strong>32% Wi-Fi / 68% Bluetooth (<code>61 20 03 11 11</code>, <code>case-4</code> + PS-Null)</strong> when Wi-Fi is idle (<code>4x</code> more Wi-Fi airtime).</p>
+<p>With <code>v6</code> active (<code>AB30FCBA3CA5D1C9C946A5B</code>), <code>RTW_CHIP_TYPE_8723D</code> switches to <strong>48% Wi-Fi / 52% Bluetooth (<code>61 30 03 11 11</code>, <code>case-3</code> + PS-Null)</strong> during active transfers (<code>6x</code> more Wi-Fi airtime) and <strong>32% Wi-Fi / 68% Bluetooth (<code>61 20 03 11 11</code>, <code>case-4</code> + PS-Null)</strong> when Wi-Fi is idle (<code>4x</code> more Wi-Fi airtime).</p>
 <h2>15. Visual Proof (Stock Starvation vs. <code>v6</code> Full Line Speed)</h2>
 <h3>Before (<code>Stock Kernel</code>): Wi-Fi Starved to <code>8%</code> During Active A2DP Audio</h3>
 <p><img src="screenshots/stock-a2dp-8pct-wifi-starvation.png" alt="Stock Kernel 8% Wi-Fi Starvation"></p>
