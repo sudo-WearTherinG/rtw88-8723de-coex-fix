@@ -1,19 +1,19 @@
 From c30f93b22ba7d6a953489058bf744726baaeb162 Mon Sep 17 00:00:00 2001
 From: Swapnil Shinde <shindeswapnil028@gmail.com>
-Date: Sat, 5 Dec 2026 19:04:19 +0530
+Date: Tue, 8 Dec 2026 01:36:00 +0530
 Subject: [PATCH] wifi: rtw88: coex: improve Wi-Fi throughput and A2DP
  coexistence on RTL8723D
 
 On shared-antenna RTL8723D combo adapters (10ec:d723 / 0bda:b009),
-Bluetooth coexistence currently degrades Wi-Fi throughput in three ways:
+Bluetooth coexistence currently degrades Wi-Fi throughput in four ways:
 
 1. In rtw_coex_action_bt_a2dp(), shared-antenna devices select TDMA
    case-13/14 (0x51, 0x08, 0x03, 0x10, 0x54/0x55) with 4-slot timing and
    PTA table 9/12. Both TDMA cases restrict the Wi-Fi window to 0x08
-   (~8%) and omit Power-Save Null-data notification (bit 0x20),
-   causing AP transmissions during BT slots to fail 802.11n HT CRC,
-   collapsing RX rate control to CCK_1M (1 Mbps / ~40-500 KB/s), and
-   triggering firmware TX report timeouts.
+   (~16% in 50 ms frame) and omit Power-Save Null-data notification (bit
+   0x20), causing AP transmissions during BT slots to fail 802.11n HT
+   CRC, collapsing RX rate control to CCK_1M (1 Mbps / ~40-500 KB/s),
+   and triggering firmware TX report timeouts.
 
 2. In rtw_coex_action_bt_idle(), shared-antenna setups enable TDMA
    time-slicing (tdma_case 3/7/17) and BT-priority PTA tables even when
@@ -21,7 +21,12 @@ Bluetooth coexistence currently degrades Wi-Fi throughput in three ways:
    with audio paused (COEX_BTSTATUS_CON_IDLE), needlessly throttling
    Wi-Fi downloads during passive BT states.
 
-3. In rtw_coex_limited_wl(), clamping AMPDU aggregation (ampdu_limit_en)
+3. In rtw_coex_action_bt_inquiry(), passive Bluetooth discovery while
+   Wi-Fi is busy selects TDMA case-18/26 (0x51, PS-Null disabled) and
+   PTA table 12, causing severe Wi-Fi packet drops whenever a desktop
+   Bluetooth settings panel is open.
+
+4. In rtw_coex_limited_wl(), clamping AMPDU aggregation (ampdu_limit_en)
    truncates 802.11n packet bursts during Wi-Fi's TDMA window, while
    relying solely on wl_gl_busy (updated every 2s at >100 packets) misses
    short web-browsing and media-buffering bursts.
@@ -30,6 +35,10 @@ For RTW_CHIP_TYPE_8723D shared-antenna setups:
 - Use PTA table 2 (0x66555555) and TDMA case-0 in rtw_coex_action_bt_idle()
   so Wi-Fi retains full throughput when Bluetooth is unconnected or
   connected-idle without active audio streaming or paired HID devices.
+- During Bluetooth inquiry/discovery while Wi-Fi is busy, use 2-slot
+  PS-Null TDMA case-1 (0x61, 0x45, 0x03, 0x11, 0x11) and PTA table 14
+  so Wi-Fi maintains ~69% airtime with AP packet buffering while BT
+  discovery still completes cleanly.
 - During A2DP streaming (outside initial Wi-Fi connection), react
   immediately to traffic bursts (>20 packets or wl_gl_busy) with 2-slot
   PS-Null TDMA case-3 (0x61, 0x30, 0x03, 0x11, 0x11) and PTA table
@@ -46,16 +55,16 @@ zero audio dropouts and zero firmware TX report timeouts.
 
 Signed-off-by: Swapnil Shinde <shindeswapnil028@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/coex.c | 53 ++++++++++++++++++++++++-------
- 1 file changed, 42 insertions(+), 11 deletions(-)
+drivers/net/wireless/realtek/rtw88/coex.c |   58 +++++++++++++++++++++++------
+ 1 file changed, 46 insertions(+), 12 deletions(-)
 
-diff --git i/drivers/net/wireless/realtek/rtw88/coex.c w/drivers/net/wireless/realtek/rtw88/coex.c
-index 37c336d..379a774 100644
---- i/drivers/net/wireless/realtek/rtw88/coex.c
-+++ w/drivers/net/wireless/realtek/rtw88/coex.c
+diff --git a/drivers/net/wireless/realtek/rtw88/coex.c b/drivers/net/wireless/realtek/rtw88/coex.c
+index 37c336d..3d12c95 100644
+--- a/drivers/net/wireless/realtek/rtw88/coex.c
++++ b/drivers/net/wireless/realtek/rtw88/coex.c
 @@ -102,8 +102,13 @@ static void rtw_coex_limited_wl(struct rtw_dev *rtwdev)
  	bool tx_agg_ctrl = false;
- 
+
  	if (!coex->under_5g && coex_dm->bt_status != COEX_BTSTATUS_NCON_IDLE) {
 -		tx_limit = true;
 -		tx_agg_ctrl = true;
@@ -67,10 +76,10 @@ index 37c336d..379a774 100644
 +			tx_agg_ctrl = true;
 +		}
  	}
- 
+
  	rtw_coex_limited_tx(rtwdev, tx_limit, tx_agg_ctrl);
 @@ -1747,7 +1752,11 @@ static void rtw_coex_action_bt_idle(struct rtw_dev *rtwdev)
- 
+
  	if (efuse->share_ant) {
  		/* Shared-Ant */
 -		if (!coex_stat->wl_gl_busy) {
@@ -82,8 +91,20 @@ index 37c336d..379a774 100644
  			table_case = 10;
  			tdma_case = 3;
  		} else if (coex_dm->bt_status == COEX_BTSTATUS_NCON_IDLE) {
-@@ -2069,15 +2078,37 @@ static void rtw_coex_action_bt_a2dp(struct rtw_dev *rtwdev)
- 
+@@ -1817,7 +1826,10 @@ static void rtw_coex_action_bt_inquiry(struct rtw_dev *rtwdev)
+ 		} else if (coex_stat->wl_gl_busy) {
+ 			rtw_dbg(rtwdev, RTW_DBG_COEX,
+ 				"[BTCoex], bt inq/page + wifi busy\n");
+-			if (coex_stat->bt_profile_num == 0) {
++			if (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
++				table_case = 14;
++				tdma_case = 1;
++			} else if (coex_stat->bt_profile_num == 0) {
+ 				table_case = 12;
+ 				tdma_case = 18;
+ 			} else if (coex_stat->bt_profile_num == 1 &&
+@@ -2069,15 +2081,37 @@ static void rtw_coex_action_bt_a2dp(struct rtw_dev *rtwdev)
+
  	if (efuse->share_ant) {
  		/* Shared-Ant */
 -		if (coex_stat->wl_gl_busy && coex_stat->wl_noisy_level == 0)
@@ -94,7 +115,7 @@ index 37c336d..379a774 100644
 +			bool wl_need_wifi = coex_stat->wl_gl_busy ||
 +					    (rtwdev->stats.tx_cnt +
 +					     rtwdev->stats.rx_cnt > 20);
- 
+
 -		if (coex_stat->wl_connecting || !coex_stat->wl_gl_busy)
 -			tdma_case = 14;
 -		else
@@ -128,5 +149,3 @@ index 37c336d..379a774 100644
  	} else {
  		/* Non-Shared-Ant */
  		table_case = 112;
--- 
-2.56.0

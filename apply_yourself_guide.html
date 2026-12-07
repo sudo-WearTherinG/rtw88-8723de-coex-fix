@@ -339,9 +339,13 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 	}</code></pre>
 <span class="new-label">REPLACE WITH THIS CODE</span>
 <pre><code>	if (!coex->under_5g && coex_dm->bt_status != COEX_BTSTATUS_NCON_IDLE) {
-		tx_limit = true;
-		if (rtwdev->chip->id != RTW_CHIP_TYPE_8723D)
+		if (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
+			if (coex_dm->bt_status == COEX_BTSTATUS_ACL_BUSY)
+				tx_limit = true;
+		} else {
+			tx_limit = true;
 			tx_agg_ctrl = true;
+		}
 	}</code></pre>
 </div>
 </section>
@@ -367,6 +371,26 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 			table_case = 10;
 			tdma_case = 3;
 		} else if (coex_dm->bt_status == COEX_BTSTATUS_NCON_IDLE) {</code></pre>
+</div>
+</section>
+<section id="mod-inq">
+<h2>4. Bluetooth UI Discovery Protection (69% Wi-Fi / 31% BT)</h2>
+<div class="file"><strong>File:</strong> <code>drivers/net/wireless/realtek/rtw88/coex.c</code><br><strong>Location:</strong> Inside <code>rtw_coex_action_bt_inquiry()</code> (around line 1825)</div>
+<div class="change">
+<div class="change-header">Modification 3: Use 2-slot PS-Null timing (case-1 / Table 14) during BT discovery</div>
+<span class="old-label">FIND THIS EXISTING CODE (IN SOURCE)</span>
+<pre><code>		} else if (coex_stat->wl_gl_busy) {
+			rtw_dbg(rtwdev, RTW_DBG_COEX,
+				"[BTCoex], bt inq/page + wifi busy\n");
+			if (coex_stat->bt_profile_num == 0) {</code></pre>
+<span class="new-label">REPLACE WITH THIS CODE</span>
+<pre><code>		} else if (coex_stat->wl_gl_busy) {
+			rtw_dbg(rtwdev, RTW_DBG_COEX,
+				"[BTCoex], bt inq/page + wifi busy\n");
+			if (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
+				table_case = 14;
+				tdma_case = 1;
+			} else if (coex_stat->bt_profile_num == 0) {</code></pre>
 </div>
 </section>
 <section id="mod-a2dp">

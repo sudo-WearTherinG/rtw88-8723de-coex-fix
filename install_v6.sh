@@ -173,6 +173,22 @@ new_a2dp = """\tif (efuse->share_ant) {
 \t\t}
 \t} else {"""
 
+old_inq = """\t\t} else if (coex_stat->wl_gl_busy) {
+\t\t\trtw_dbg(rtwdev, RTW_DBG_COEX,
+\t\t\t\t"[BTCoex], bt inq/page + wifi busy\\n");
+\t\t\tif (coex_stat->bt_profile_num == 0) {"""
+
+new_inq = """\t\t} else if (coex_stat->wl_gl_busy) {
+\t\t\trtw_dbg(rtwdev, RTW_DBG_COEX,
+\t\t\t\t"[BTCoex], bt inq/page + wifi busy\\n");
+\t\t\tif (rtwdev->chip->id == RTW_CHIP_TYPE_8723D) {
+\t\t\t\ttable_case = 14;
+\t\t\t\ttdma_case = 1;
+\t\t\t} else if (coex_stat->bt_profile_num == 0) {"""
+
+assert old_inq in src, "rtw_coex_action_bt_inquiry not found"
+src = src.replace(old_inq, new_inq, 1)
+
 assert old_wl in src, "rtw_coex_limited_wl not found"
 assert old_idle in src, "rtw_coex_action_bt_idle not found"
 assert old_a2dp in src, "rtw_coex_action_bt_a2dp not found"

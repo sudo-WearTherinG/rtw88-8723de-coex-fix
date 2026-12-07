@@ -314,7 +314,13 @@ chmod +x install_v6.sh
 <li>Drops smoothly to <strong><code>table_case = 12</code> + PS-Null <code>tdma_case = 4</code> (<code>61 20 03 11 11</code>, 32% Wi-Fi / 68% BT)</strong> during idle/background keepalives (<code>&lt;= 60</code> packets), preventing lap-distance RF attenuation from causing A2DP audio dropouts.</li>
 </ul>
 <ol>
-<li>3. <strong>Unclamped 802.11n AMPDU Aggregation (<code>rtw_coex_limited_wl</code>):</strong></li>
+<li>3. <strong>Bluetooth UI Discovery Protection (<code>rtw_coex_action_bt_inquiry</code>):</strong></li>
+</ol>
+<ul>
+<li>Uses <strong><code>table_case = 14</code> + 2-slot PS-Null <code>tdma_case = 1</code> (<code>61 45 03 11 11</code>, 69% Wi-Fi / 31% BT)</strong> when Bluetooth discovery runs while Wi-Fi is busy, preventing packet drops while a Bluetooth settings window is open, while preserving stock <code>bt_relink</code> (<code>16% / 84%</code> for 2s) so TWS earbuds connect reliably.</li>
+</ul>
+<ol>
+<li>4. <strong>Unclamped 802.11n AMPDU Aggregation (<code>rtw_coex_limited_wl</code>):</strong></li>
 </ol>
 <ul>
 <li>Keeps <code>tx_agg_ctrl = false</code> (<code>ampdu_limit_en = false</code>) on <code>RTW_CHIP_TYPE_8723D</code>, removing the <code>0x20</code> <code>REG_AMPDU_MAX_TIME_V1</code> burst truncation during coexistence.</li>
@@ -324,6 +330,7 @@ chmod +x install_v6.sh
 <tr><td><strong>Bluetooth OFF</strong></td><td><code>bt_disabled</code></td><td><strong>100% / 0%</strong></td><td><code>case-0</code>, <code>Table 2</code></td><td><strong>5.07–5.8 MB/s</strong>, zero regression</td></tr>
 <tr><td><strong>Bluetooth ON, Disconnected</strong></td><td><code>NCON_IDLE</code></td><td><strong>100% / 0%</strong></td><td><code>case-0</code>, <code>Table 2</code></td><td><strong>3.7–5.2 MB/s</strong>, full Wi-Fi authority</td></tr>
 <tr><td><strong>TWS Connected, Audio Paused</strong></td><td><code>CON_IDLE</code></td><td><strong>100% PTA / Keep-alive</strong></td><td><code>case-0</code>, <code>Table 2</code></td><td><strong>3.6–5.2 MB/s</strong>, earbuds stay connected</td></tr>
+<tr><td><strong>Bluetooth UI Open / Scanning</strong></td><td><code>bt_inquiry</code> + <code>wl_gl_busy</code></td><td><strong>69% / 31%</strong></td><td><code>case-1</code> (<code>61 45...</code>), <code>Table 14</code></td><td>Fast downloads while scanning; <code>16% / 84%</code> 2s relink handshake preserved</td></tr>
 <tr><td><strong>TWS Playing Audio + Browsing/Download</strong></td><td><code>A2DP</code> + <code>&gt;60</code> pkts / <code>wl_gl_busy</code></td><td><strong>48% / 52%</strong></td><td><code>case-3</code> (<code>61 30...</code>), <code>Table 14</code></td><td><strong>2.4–4.7 MB/s</strong>, smooth audio, zero FW timeouts</td></tr>
 <tr><td><strong>TWS Playing Audio + Wi-Fi Idle</strong></td><td><code>A2DP</code> + <code>&lt;=60</code> pkts</td><td><strong>32% / 68%</strong></td><td><code>case-4</code> (<code>61 20...</code>), <code>Table 12</code></td><td>Glitch-free lap-use playback (<code>0</code> retries)</td></tr>
 </tbody></table>

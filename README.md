@@ -130,7 +130,9 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
 2. **Instant Burst-Aware A2DP Coexistence (`rtw_coex_action_bt_a2dp`):**
    - Triggers **`table_case = 14` + 2-slot PS-Null `tdma_case = 3` (`61 30 03 11 11`, 48% Wi-Fi / 52% BT)** immediately when `coex_stat->wl_gl_busy` or `rtwdev->stats.tx_cnt + rtwdev->stats.rx_cnt > 20` (page loads, media chunks, downloads).
    - Drops smoothly to **`table_case = 12` + PS-Null `tdma_case = 4` (`61 20 03 11 11`, 32% Wi-Fi / 68% BT)** during idle/background keepalives (`<= 60` packets), preventing lap-distance RF attenuation from causing A2DP audio dropouts.
-3. **Unclamped 802.11n AMPDU Aggregation (`rtw_coex_limited_wl`):**
+3. **Bluetooth UI Discovery Protection (`rtw_coex_action_bt_inquiry`):**
+   - Uses **`table_case = 14` + 2-slot PS-Null `tdma_case = 1` (`61 45 03 11 11`, 69% Wi-Fi / 31% BT)** when Bluetooth discovery runs while Wi-Fi is busy, preventing packet drops while a Bluetooth settings window is open, while preserving stock `bt_relink` (`16% / 84%` for 2s) so TWS earbuds connect reliably.
+4. **Unclamped 802.11n AMPDU Aggregation (`rtw_coex_limited_wl`):**
    - Keeps `tx_agg_ctrl = false` (`ampdu_limit_en = false`) on `RTW_CHIP_TYPE_8723D`, removing the `0x20` `REG_AMPDU_MAX_TIME_V1` burst truncation during coexistence.
 
 ### Final `v6` Airtime & Benchmark Summary
@@ -140,6 +142,7 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
 | **Bluetooth OFF** | `bt_disabled` | **100% / 0%** | `case-0`, `Table 2` | **5.07–5.8 MB/s**, zero regression |
 | **Bluetooth ON, Disconnected** | `NCON_IDLE` | **100% / 0%** | `case-0`, `Table 2` | **3.7–5.2 MB/s**, full Wi-Fi authority |
 | **TWS Connected, Audio Paused** | `CON_IDLE` | **100% PTA / Keep-alive** | `case-0`, `Table 2` | **3.6–5.2 MB/s**, earbuds stay connected |
+| **Bluetooth UI Open / Scanning** | `bt_inquiry` + `wl_gl_busy` | **69% / 31%** | `case-1` (`61 45...`), `Table 14` | Fast downloads while scanning; `16% / 84%` 2s relink handshake preserved |
 | **TWS Playing Audio + Browsing/Download** | `A2DP` + `>60` pkts / `wl_gl_busy` | **48% / 52%** | `case-3` (`61 30...`), `Table 14` | **2.4–4.7 MB/s**, smooth audio, zero FW timeouts |
 | **TWS Playing Audio + Wi-Fi Idle** | `A2DP` + `<=60` pkts | **32% / 68%** | `case-4` (`61 20...`), `Table 12` | Glitch-free lap-use playback (`0` retries) |
 

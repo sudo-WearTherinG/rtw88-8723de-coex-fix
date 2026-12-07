@@ -1,0 +1,61 @@
+=== 10-Minute Idle Wi-Fi + BT Connected Stability Test (20261207_165154) ===
+Start Time: Mon Dec  7 04:51:57 PM IST 2026
+
+--- [1] Initial Hardware & Coex State ---
+
+==> Live Coexistence Status (Raw):
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = conn-idle/ -42dBm/ 0/ 402
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+
+==> Human Summary:
+Wi-Fi Speed / Signal : 58.5 MBit/s MCS 6 (-50 dBm)
+Bluetooth State      : Connected, Audio Paused / Silent
+Antenna Split        : 100% Wi-Fi / 0% Bluetooth (TDMA Off - Full Wi-Fi)
+Priority Mode        : Wi-Fi Wins Priority (Table 2)
+
+--- [2] Running 600-second (10-minute) simultaneous ping (1 packet/sec)... ---
+
+=== Router (192.168.0.1) Summary ===
+--- 192.168.0.1 ping statistics ---
+600 packets transmitted, 600 received, +14 duplicates, 0% packet loss, time 599956ms
+rtt min/avg/max/mdev = 0.887/5.041/159.452/10.429 ms
+
+=== Cloudflare (1.1.1.1) Summary ===
+--- 1.1.1.1 ping statistics ---
+600 packets transmitted, 600 received, +10 duplicates, 0% packet loss, time 599956ms
+rtt min/avg/max/mdev = 2.977/8.045/161.848/12.154 ms
+
+=== Google DNS (8.8.8.8) Summary ===
+--- 8.8.8.8 ping statistics ---
+600 packets transmitted, 588 received, +10 duplicates, 2% packet loss, time 600318ms
+rtt min/avg/max/mdev = 3.081/9.648/133.065/16.975 ms
+
+--- [3] Final Hardware & Coex State ---
+
+==> Live Coexistence Status (Raw):
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = conn-idle/ -54dBm/ 0/ 530
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+
+==> Human Summary:
+Wi-Fi Speed / Signal : 65.0 MBit/s MCS 7 (-45 dBm)
+Bluetooth State      : Connected, Audio Paused / Silent
+Antenna Split        : 100% Wi-Fi / 0% Bluetooth (TDMA Off - Full Wi-Fi)
+Priority Mode        : Wi-Fi Wins Priority (Table 2)
+
+--- [4] New Kernel Log (sudo dmesg) Lines During Test ---
+[ 2786.940475] [UFW BLOCK] IN=wlo1 OUT= MAC=01:00:5e:00:00:01:c0:06:c3:e3:bb:9f:08:00 SRC=192.168.0.1 DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0x00 TTL=1 ID=0 DF PROTO=2 
+[ 2911.868586] [UFW BLOCK] IN=wlo1 OUT= MAC=01:00:5e:00:00:01:c0:06:c3:e3:bb:9f:08:00 SRC=192.168.0.1 DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0x00 TTL=1 ID=0 DF PROTO=2 
+[ 3036.899240] [UFW BLOCK] IN=wlo1 OUT= MAC=01:00:5e:00:00:01:c0:06:c3:e3:bb:9f:08:00 SRC=192.168.0.1 DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0x00 TTL=1 ID=0 DF PROTO=2 
+[ 3161.725427] [UFW BLOCK] IN=wlo1 OUT= MAC=01:00:5e:00:00:01:c0:06:c3:e3:bb:9f:08:00 SRC=192.168.0.1 DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0x00 TTL=1 ID=0 DF PROTO=2 
+[ 3411.889061] [UFW BLOCK] IN=wlo1 OUT= MAC=01:00:5e:00:00:01:c0:06:c3:e3:bb:9f:08:00 SRC=192.168.0.1 DST=224.0.0.1 LEN=36 TOS=0x00 PREC=0x00 TTL=1 ID=0 DF PROTO=2 
+
