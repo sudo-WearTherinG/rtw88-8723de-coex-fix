@@ -456,7 +456,10 @@ grep -n -A 8 "rtw_coex_limited_wl" drivers/net/wireless/realtek/rtw88/coex.c
 # 2. Verify BT idle/paused 100% Wi-Fi allocation
 grep -n -A 10 "rtw_coex_action_bt_idle" drivers/net/wireless/realtek/rtw88/coex.c
 
-# 3. Verify dynamic A2DP 2-slot PS-Null timing
+# 3. Verify BT discovery 69/31 PS-Null timing
+grep -n -A 12 "rtw_coex_action_bt_inquiry" drivers/net/wireless/realtek/rtw88/coex.c
+
+# 4. Verify dynamic A2DP 2-slot PS-Null timing
 grep -n -A 22 "rtw_coex_action_bt_a2dp" drivers/net/wireless/realtek/rtw88/coex.c</code></pre>
 </section>
 <section id="build">
