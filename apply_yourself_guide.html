@@ -359,6 +359,7 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 			tx_agg_ctrl = true;
 		}
 	}</code></pre>
+<div style="margin-top:10px;padding:8px 12px;background:#fef2f2;border-left:4px solid #dc2626;border-radius:4px;color:#991b1b;font-size:0.9em;"><strong>Chip ID Notice:</strong> If you are adapting this for another 1x1 card (e.g., <code>RTL8821CE</code>), replace <code>RTW_CHIP_TYPE_8723D</code> above with your card's chip ID (<code>RTW_CHIP_TYPE_8821C</code>).</div>
 </div>
 </section>
 <section id="mod-idle">
@@ -373,6 +374,7 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 			table_case = 10;
 			tdma_case = 3;
 		} else if (coex_dm->bt_status == COEX_BTSTATUS_NCON_IDLE) {</code></pre>
+<div style="margin-top:10px;padding:8px 12px;background:#fef2f2;border-left:4px solid #dc2626;border-radius:4px;color:#991b1b;font-size:0.9em;"><strong>Chip ID Notice:</strong> If you are adapting this for another 1x1 card (e.g., <code>RTL8821CE</code>), replace <code>RTW_CHIP_TYPE_8723D</code> above with your card's chip ID (<code>RTW_CHIP_TYPE_8821C</code>).</div>
 <span class="new-label">REPLACE WITH THIS CODE</span>
 <pre><code>	if (efuse->share_ant) {
 		/* Shared-Ant */
@@ -404,6 +406,7 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 				table_case = 14;
 				tdma_case = 1;
 			} else if (coex_stat->bt_profile_num == 0) {</code></pre>
+<div style="margin-top:10px;padding:8px 12px;background:#fef2f2;border-left:4px solid #dc2626;border-radius:4px;color:#991b1b;font-size:0.9em;"><strong>Chip ID Notice:</strong> If you are adapting this for another 1x1 card (e.g., <code>RTL8821CE</code>), replace <code>RTW_CHIP_TYPE_8723D</code> above with your card's chip ID (<code>RTW_CHIP_TYPE_8821C</code>).</div>
 </div>
 </section>
 <section id="mod-a2dp">
@@ -457,6 +460,7 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 				tdma_case = 13;
 		}
 	} else {</code></pre>
+<div style="margin-top:10px;padding:8px 12px;background:#fef2f2;border-left:4px solid #dc2626;border-radius:4px;color:#991b1b;font-size:0.9em;"><strong>Chip ID Notice:</strong> If you are adapting this for another 1x1 card (e.g., <code>RTL8821CE</code>), replace <code>RTW_CHIP_TYPE_8723D</code> above with your card's chip ID (<code>RTW_CHIP_TYPE_8821C</code>).</div>
 </div>
 </section>
 <section id="verify">
@@ -482,6 +486,7 @@ sudo cp rtw88_core.ko /usr/lib/modules/$(uname -r)/updates/
 sudo depmod -a
 sudo modprobe -r rtw88_8723de rtw88_8723d rtw88_8723x rtw88_pci rtw88_core 2>/dev/null || true
 sudo modprobe rtw88_8723de</code></pre>
+<div style="margin-top:10px;padding:8px 12px;background:#fef2f2;border-left:4px solid #dc2626;border-radius:4px;color:#991b1b;font-size:0.9em;"><strong>Driver Module Notice:</strong> Replace <code>rtw88_8723de rtw88_8723d rtw88_8723x</code> above with your card's module names (e.g., <code>rtw88_8821ce rtw88_8821c</code> for RTL8821CE, or <code>rtw88_8723ds</code> / <code>rtw88_8723du</code>).</div>
 <h3>Verify Active Module</h3>
 <pre><code>modinfo -F filename rtw88_core
 sudo cat /sys/kernel/debug/ieee80211/phy*/rtw88/coex_info | grep -E "BT status|TDMA|Table"</code></pre>
@@ -491,6 +496,7 @@ sudo cat /sys/kernel/debug/ieee80211/phy*/rtw88/coex_info | grep -E "BT status|T
 sudo depmod -a
 sudo modprobe -r rtw88_8723de rtw88_8723d rtw88_8723x rtw88_pci rtw88_core 2>/dev/null || true
 sudo modprobe rtw88_8723de</code></pre>
+<div style="margin-top:10px;padding:8px 12px;background:#fef2f2;border-left:4px solid #dc2626;border-radius:4px;color:#991b1b;font-size:0.9em;"><strong>Driver Module Notice:</strong> Replace <code>rtw88_8723de rtw88_8723d rtw88_8723x</code> above with your card's module names (e.g., <code>rtw88_8821ce rtw88_8821c</code> for RTL8821CE, or <code>rtw88_8723ds</code> / <code>rtw88_8723du</code>).</div>
 <div class="note-box">
 <span class="note-title">[ Important ] Secure Boot &amp; Compressed Modules</span><br>
 <strong>Using Secure Boot or a distro with <code>.ko.zst</code> compressed kernel modules?</strong><br>
