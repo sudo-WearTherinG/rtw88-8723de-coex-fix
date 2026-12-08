@@ -1,9 +1,12 @@
 # Realtek RTL8723DE (`10ec:d723` / `0bda:b009`) 2.4 GHz Wi-Fi + Bluetooth Coexistence Analysis
 
-**Documentation:** [Interactive Web Guide](https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/index.html) · [Manual Patch Guide](https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/apply_yourself_guide.html)
+> [!NOTE]
+> **Web Documentation**  
+> [Interactive Analysis & Benchmarks](https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/index.html) · [Step-by-Step Manual Patch Guide](https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/apply_yourself_guide.html)
 
-**Companion Project (`btusb.c`):** Wi-Fi & Bluetooth disappearing after a warm reboot? On RTL8723DE cards, rebooting while Bluetooth is active can cause both radios to vanish (`failed to poll offset=0x5` / USB error `-71`). Use the companion `btusb.c` shutdown patch:  
-[linux-rtl8723de-driver-patch](https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch) · [Web Guide](https://sudo-wearthering.github.io/linux-rtl8723de-driver-patch/)
+> [!TIP]
+> **Companion Project (`bluetooth/btusb.c`):** Wi-Fi & Bluetooth disappearing after a warm reboot? On RTL8723DE cards, rebooting while Bluetooth is active can cause both radios to vanish (`failed to poll offset=0x5` / USB error `-71`). Use the companion `btusb.c` shutdown patch:  
+> [rtw88-8723de-coex-fix](https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch) · [Web Guide](https://sudo-wearthering.github.io/linux-rtl8723de-driver-patch/index.html)
 
 ## Quickstart (Any Linux Distro & Kernel)
 
