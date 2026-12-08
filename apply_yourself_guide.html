@@ -319,15 +319,15 @@ footer {
 </tbody>
 </table>
 
-<div class="warning" style="background:#fff5f5;border:2px solid #dc2626;border-left:6px solid #dc2626;border-radius:8px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 12px rgba(220,38,38,0.10);color:#111827;">
-<span class="badge" style="display:inline-block;background:#dc2626;color:#ffffff;font-weight:700;padding:4px 10px;border-radius:4px;margin-bottom:8px;letter-spacing:0.3px;">[ IMPORTANT ] Using a Different Realtek rtw88 Combo Card?</span>
-<p><strong>Adapt <code>RTW_CHIP_TYPE_8723D</code> to match your card's chip ID:</strong></p>
-<p>All four modifications below are guarded by <code>if (rtwdev-&gt;chip-&gt;id == RTW_CHIP_TYPE_8723D)</code> so other Realtek cards remain untouched by default. If you have a different single-antenna <code>rtw88</code> card (check with <code>lspci -nn | grep -i network</code>) and want to test this coexistence timing on it, replace <code>RTW_CHIP_TYPE_8723D</code> in all four blocks with your chip's enum from <code>drivers/net/wireless/realtek/rtw88/main.h</code>:</p>
+<div style="background:#181b22;border:2px solid #ef4444;border-left:6px solid #ef4444;border-radius:8px;padding:18px 20px;margin:20px 0;box-shadow:0 4px 14px rgba(0,0,0,0.35);color:#f3f4f6;line-height:1.6;">
+<span style="display:inline-block;background:#dc2626;color:#ffffff;font-weight:700;font-size:0.85em;padding:4px 10px;border-radius:4px;margin-bottom:10px;letter-spacing:0.4px;">[ IMPORTANT ] Using a Different Realtek rtw88 Combo Card?</span>
+<p><strong>Adapt <code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;border:1px solid #334155;">RTW_CHIP_TYPE_8723D</code> to match your card's chip ID:</strong></p>
+<p>All four modifications below are guarded by <code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;border:1px solid #334155;">if (rtwdev-&gt;chip-&gt;id == RTW_CHIP_TYPE_8723D)</code> so other Realtek cards remain untouched by default. If you have a different single-antenna <code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;border:1px solid #334155;">rtw88</code> card (check with <code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;border:1px solid #334155;">lspci -nn | grep -i network</code>) and want to test this coexistence timing on it, replace <code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;border:1px solid #334155;">RTW_CHIP_TYPE_8723D</code> in all four blocks with your chip's enum from <code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;border:1px solid #334155;">drivers/net/wireless/realtek/rtw88/main.h</code>:</p>
 <ul>
-<li><strong>RTL8723DE / DS / DU (1x1 Single Antenna):</strong> <code>RTW_CHIP_TYPE_8723D</code> (default, works automatically)</li>
-<li><strong>RTL8821CE / CU / CS (1x1 Single Antenna):</strong> <code>RTW_CHIP_TYPE_8821C</code> (only other single-antenna combo card; replace <code>RTW_CHIP_TYPE_8723D</code> manually to test on 2.4 GHz)</li>
+<li><strong>RTL8723DE / DS / DU (1x1 Single Antenna):</strong> <code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;border:1px solid #334155;">RTW_CHIP_TYPE_8723D</code> (default, works automatically)</li>
+<li><strong>RTL8821CE / CU / CS (1x1 Single Antenna):</strong> <code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;border:1px solid #334155;">RTW_CHIP_TYPE_8821C</code> (only other single-antenna combo card; replace <code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;border:1px solid #334155;">RTW_CHIP_TYPE_8723D</code> manually to test on 2.4 GHz)</li>
 </ul>
-<p><em>Note: Do <strong>not</strong> apply this patch to dual-antenna <code>2x2</code> MIMO cards (<code>RTL8822BE</code>, <code>RTL8822CE</code>), as they use separate antennas and do not suffer from single-antenna starvation.</em></p>
+<p><em>Note: Do <strong>not</strong> apply this patch to dual-antenna <code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;border:1px solid #334155;">2x2</code> MIMO cards (<code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;border:1px solid #334155;">RTL8822BE</code>, <code style="background:#0f172a;color:#38bdf8;padding:2px 6px;border-radius:4px;border:1px solid #334155;">RTL8822CE</code>), as they use separate antennas and do not suffer from single-antenna starvation.</em></p>
 </div>
 <h2>1. Download Your Running Kernel's Driver Source</h2>
 <pre><code>mkdir -p ~/rtw88-manual &amp;&amp; cd ~/rtw88-manual
@@ -374,7 +374,6 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 			table_case = 10;
 			tdma_case = 3;
 		} else if (coex_dm->bt_status == COEX_BTSTATUS_NCON_IDLE) {</code></pre>
-<div style="margin-top:10px;padding:10px 14px;background:#fff8f8;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:6px;color:#111827;font-size:0.92em;line-height:1.5;"><strong style="color:#b91c1c;">Chip ID Notice:</strong> If you are adapting this for another 1x1 card (e.g., <code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">RTL8821CE</code>), replace <code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">RTW_CHIP_TYPE_8723D</code> above with your card's chip ID (<code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">RTW_CHIP_TYPE_8821C</code>).</div>
 <span class="new-label">REPLACE WITH THIS CODE</span>
 <pre><code>	if (efuse->share_ant) {
 		/* Shared-Ant */
@@ -386,6 +385,7 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 			table_case = 10;
 			tdma_case = 3;
 		} else if (coex_dm->bt_status == COEX_BTSTATUS_NCON_IDLE) {</code></pre>
+<div style="margin-top:10px;padding:10px 14px;background:#fff8f8;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:6px;color:#111827;font-size:0.92em;line-height:1.5;"><strong style="color:#b91c1c;">Chip ID Notice:</strong> If you are adapting this for another 1x1 card (e.g., <code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">RTL8821CE</code>), replace <code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">RTW_CHIP_TYPE_8723D</code> above with your card's chip ID (<code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">RTW_CHIP_TYPE_8821C</code>).</div>
 </div>
 </section>
 <section id="mod-inq">
@@ -489,7 +489,7 @@ sudo modprobe rtw88_8723de</code></pre>
 <div style="margin-top:10px;padding:10px 14px;background:#fff8f8;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:6px;color:#111827;font-size:0.92em;line-height:1.5;"><strong style="color:#b91c1c;">Driver Module Notice:</strong> Replace <code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">rtw88_8723de rtw88_8723d rtw88_8723x</code> above with your card's module names (e.g., <code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">rtw88_8821ce rtw88_8821c</code> for RTL8821CE, or <code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">rtw88_8723ds</code> / <code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">rtw88_8723du</code>).</div>
 <h3>Verify Active Module</h3>
 <pre><code>modinfo -F filename rtw88_core
-sudo cat /sys/kernel/debug/ieee80211/phy*/rtw88/coex_info | grep -E "BT status|TDMA|Table"</code></pre>
+sudo sh -c "cat /sys/kernel/debug/ieee80211/phy*/rtw88/coex_info" | grep -E "BT status|TDMA|Table"</code></pre>
 <p><em>Tip: If you cloned the repository, you can also run <code>./install_v6.sh --verify</code> (read-only) for a human-readable summary of the live antenna split and priority mode.</em></p>
 <h3>Rollback</h3>
 <pre><code>sudo rm -f /usr/lib/modules/$(uname -r)/updates/rtw88_core.ko*
