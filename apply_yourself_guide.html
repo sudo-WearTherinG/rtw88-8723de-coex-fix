@@ -318,6 +318,18 @@ footer {
 <tr><td><span class="fail">UNCHANGED</span></td><td><strong>RTL8821CE / RTL8822BE / RTL8822CE</strong></td><td>Guarded by chip ID check; stock behavior preserved.</td></tr>
 </tbody>
 </table>
+
+<div class="warning">
+<span class="badge">[ Important ] Using a Different Realtek <code>rtw88</code> Combo Card?</span>
+<p><strong>Adapt <code>RTW_CHIP_TYPE_8723D</code> to match your card's chip ID:</strong></p>
+<p>All four modifications below are guarded by <code>if (rtwdev-&gt;chip-&gt;id == RTW_CHIP_TYPE_8723D)</code> so other Realtek cards remain untouched by default. If you have a different single-antenna <code>rtw88</code> card (check with <code>lspci -nn | grep -i network</code>) and want to test this coexistence timing on it, replace <code>RTW_CHIP_TYPE_8723D</code> in all four blocks with your chip's enum from <code>drivers/net/wireless/realtek/rtw88/main.h</code>:</p>
+<ul>
+<li><strong>RTL8723DE / DS / DU:</strong> <code>RTW_CHIP_TYPE_8723D</code> (default)</li>
+<li><strong>RTL8821CE / CU / CS:</strong> <code>RTW_CHIP_TYPE_8821C</code></li>
+<li><strong>RTL8822BE / BU / BS:</strong> <code>RTW_CHIP_TYPE_8822B</code></li>
+<li><strong>RTL8822CE / CU / CS:</strong> <code>RTW_CHIP_TYPE_8822C</code></li>
+</ul>
+</div>
 <h2>1. Download Your Running Kernel's Driver Source</h2>
 <pre><code>mkdir -p ~/rtw88-manual &amp;&amp; cd ~/rtw88-manual
 KFULL=$(uname -r | cut -d'-' -f1)
