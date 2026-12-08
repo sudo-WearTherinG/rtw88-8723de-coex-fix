@@ -21,6 +21,8 @@ chmod +x install_v6.sh
 ./install_v6.sh --uninstall  # Reverts cleanly to the stock distro kernel module
 ```
 
+> **Recommended After Installing:** Shut down your laptop completely, wait **30 seconds**, and power it back on so the RTL8723DE combo chip clears any stale firmware/PTA state from the stock driver.
+
 ---
 
 ## 1. Hardware & Test Platform

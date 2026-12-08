@@ -486,6 +486,7 @@ sudo cp rtw88_core.ko /usr/lib/modules/$(uname -r)/updates/
 sudo depmod -a
 sudo modprobe -r rtw88_8723de rtw88_8723d rtw88_8723x rtw88_pci rtw88_core 2>/dev/null || true
 sudo modprobe rtw88_8723de</code></pre>
+<p><strong>Recommended After Installing:</strong> Shut down your laptop completely, wait <strong>30 seconds</strong>, and power it back on so the RTL8723DE combo chip clears any stale firmware/PTA state from the stock driver.</p>
 <div style="margin-top:10px;padding:10px 14px;background:#fff8f8;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:6px;color:#111827;font-size:0.92em;line-height:1.5;"><strong style="color:#b91c1c;">Driver Module Notice:</strong> Replace <code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">rtw88_8723de rtw88_8723d rtw88_8723x</code> above with your card's module names (e.g., <code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">rtw88_8821ce rtw88_8821c</code> for RTL8821CE, or <code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">rtw88_8723ds</code> / <code style="background:#1e293b;color:#f8fafc;padding:2px 6px;border-radius:4px;">rtw88_8723du</code>).</div>
 <h3>Verify Active Module</h3>
 <pre><code>modinfo -F filename rtw88_core

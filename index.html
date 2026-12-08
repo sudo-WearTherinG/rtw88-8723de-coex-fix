@@ -205,6 +205,7 @@ chmod +x install_v6.sh
 ./install_v6.sh --verify     # Shows live hardware TDMA split, priority table, and human summary
 ./install_v6.sh --uninstall  # Reverts cleanly to the stock distro kernel module
 </code></pre>
+<p><strong>Recommended After Installing:</strong> Shut down your laptop completely, wait <strong>30 seconds</strong>, and power it back on so the RTL8723DE combo chip clears any stale firmware/PTA state from the stock driver.</p>
 <h2>1. Hardware &amp; Test Platform</h2>
 <ul>
 <li><strong>Adapter:</strong> Realtek RTL8723DE M.2 Combo (<code>10ec:d723</code> PCIe Wi-Fi + <code>0bda:b009</code> USB Bluetooth 4.2), 1x1 SISO 2.4 GHz single shared antenna (<code>Mech/ RFE = Shared/ 0</code>, <code>REG_BB_SEL_BTG</code> <code>0x948 = 0x99000080</code> / AUX path).</li>

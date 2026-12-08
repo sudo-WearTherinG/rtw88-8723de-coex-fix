@@ -323,6 +323,9 @@ case "${1:-}" in
         reload_modules
         sleep 2
         do_verify
+        echo ""
+        echo "[Recommended] Shut down your laptop completely, wait 30 seconds, and power it back on"
+        echo "              so the RTL8723DE hardware clears any stale stock firmware/PTA state."
         ;;
     --uninstall)
         sudo rm -f "${UPDATES_DIR}/rtw88_core.ko"
