@@ -242,6 +242,16 @@ index 37c336d..3d12c95 100644
  		table_case = 112;
 ```
 
+### Real-World Buffering Behavior (Stock vs. `v6`)
+
+On stock `coex.c`, a video buffer stall often spiraled into a wedged link: Wi-Fi stayed "connected" while unusable until you toggled or reconnected it, then broke again on the next burst.
+
+With `v6`, occasional 2–3 second buffering (midday ISP dips, CDN slowdowns, or seeks) still happens, **but the link recovers on its own** instead of collapsing:
+
+- **Stock:** `8%` Wi-Fi airtime without `PS-Null` plus `0x20` AMPDU clamping let missed bursts snowball into rate collapse and firmware TX timeouts.
+- **`v6`:** `PS-Null` buffering, the `> 20`-packet ramp from `case-4` (`32%`) to `case-3` (`48%`), and unclamped AMPDU let the queue drain on the next watchdog cycle (~2s) once bandwidth returns.
+- **Not a magic ISP fix:** `v6` removes driver starvation; it cannot speed up a congested server or share more than `48%` of one antenna during active A2DP.
+
 ---
 
 ## 13. 10-Minute Idle Coexistence Stability Benchmark (Stock Cold Boot vs. `v6`)
