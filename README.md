@@ -32,11 +32,14 @@ chmod +x install_v6.sh
 
 ---
 
+
+> **Upstream correction (Ping-Ke Shih / `linux-wireless`):** Byte 1 (`0x08` = `8 ms`, `0x20` = `32 ms`, `0x30` = `48 ms`, `0x45` = `69 ms`) is the `WL-1` beacon-catch window in a ~`100 ms` cycle (`WL-1 -> auto-ending BT -> WL-2`), not Wi-Fi's total percentage. Longer `WL-1` helped here, but can delay BT and lag A2DP elsewhere.
+
 ## 2. Root-Cause Findings in `drivers/net/wireless/realtek/rtw88/coex.c`
 
 ### Finding A: Starved TDMA Slice & Missing PS-Null Buffering (`rtw_coex_action_bt_a2dp`)
 - In stock `coex.c`, when `efuse->share_ant` is true and A2DP audio streams, `rtw_coex_action_bt_a2dp()` selects `TDMA case-13/14` (`51 08 03 10 54/55`) with `Table 9/12`.
-- Byte 1 (`0x08`) restricts Wi-Fi to the minimum possible airtime slice (**8% Wi-Fi / 92% Bluetooth**, live HW Reg `0x08`), while Byte 0 (`0x51`, bit `0x20` = 0) omits 802.11 Power-Save `Null` frame notification before switching the shared antenna to Bluetooth.
+- Byte 1 (`0x08`) restricts Wi-Fi to the minimum possible airtime slice (**8 ms WL-1 beacon window (auto-ending BT + WL-2)**, live HW Reg `0x08`), while Byte 0 (`0x51`, bit `0x20` = 0) omits 802.11 Power-Save `Null` frame notification before switching the shared antenna to Bluetooth.
 - As a result, the AP continues transmitting 802.11n HT frames during Bluetooth's slot, causing massive HT CRC errors, collapsing RX rate control to `CCK_1M` (1 Mbps / ~40–500 KB/s), and triggering `failed to get tx report from firmware`.
 - **Verified in `v1`:** Switching `RTW_CHIP_TYPE_8723D` to 2-slot PS-Null TDMA (`case-4` `61 20 03 11 11` idle / `case-3` `61 30 03 11 11` busy) + `Table 14/12` restored `MCS5–MCS7` RX rates, eliminated firmware TX timeouts, and raised simultaneous A2DP + download throughput to **1.8–3.4 MB/s** with zero audio dropouts.
 
@@ -60,16 +63,16 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Stock Kernel (`7.2.15`)** | `case-13/14` (`51 08...`), `Table 9` | `CCK_1M` (1 Mbps) | **40–500 KB/s** | Choppy / FW timeouts | `failed to get tx report from firmware` |
 | **Test 0: Antenna Pin Swap (`0x948` `0x80`->`0x200`)** | Reverted | Dead | **0 KB/s** | Dead | Proved HP `103c:8319` is physically wired to AUX (`0x80`) |
-| **v1: `case-3` (48% Wi-Fi PS-Null) + `Table 14`** | `61 30 03 11 11`, `Table 14` | `MCS5–MCS7` | **1.8–3.4 MB/s** | Smooth, zero drops | Zero `dmesg` errors; saved in `v1_patches/` |
-| **v1: `case-2` (58% Wi-Fi PS-Null) + `Table 14`** | `61 3a 03 11 11`, `Table 14` | `MCS6` | **2.0–3.4 MB/s** | Smooth (`retry/pop = 1/3`) | Slightly higher BT retry count |
+| **v1: `case-3` (48 ms WL-1 PS-Null) + `Table 14`** | `61 30 03 11 11`, `Table 14` | `MCS5–MCS7` | **1.8–3.4 MB/s** | Smooth, zero drops | Zero `dmesg` errors; saved in `v1_patches/` |
+| **v1: `case-2` (58 ms WL-1 PS-Null) + `Table 14`** | `61 3a 03 11 11`, `Table 14` | `MCS6` | **2.0–3.4 MB/s** | Smooth (`retry/pop = 1/3`) | Slightly higher BT retry count |
 | **v1: `case-0` (100% Wi-Fi / No TDMA) + `Table 14`** | `00 00 00 00 00`, `Table 14` | `MCS5–MCS6` | **1.5–2.4 MB/s** | Working | Still capped by `rtw_coex_limited_tx` AMPDU/retry clamp |
 | **v2 (Next): `v1` + Unclamped AMPDU / Retry Tuning** | `case-3` + `ampdu_limit_en = false` | *Testing next* | *Testing next* | *Testing next* | Testing whether lifting `0x20` AMPDU clamp unlocks full 50 Mbps |
 
 ### 4. Baseline Ceiling & Airtime Math (`BT OFF` vs. `v1` vs. `v2`)
 - **BT OFF Baseline (`Fedora-KDE-Desktop-Live-45-1.4.x86_64.iso`):** **5.0–5.3 MB/s** (~42 Mbps on 50 Mbps ISP plan, 100% antenna airtime).
-- **Physics of Single-Antenna Time-Division (`2G1PORT`):** Under `v1` (`TDMA case-3`, `61 30 03 11 11`), Wi-Fi receives **48% (`0x30`)** of the shared antenna's airtime while Bluetooth receives **52%** for glitch-free A2DP streaming:
-  - `5.2 MB/s × 48% = ~2.5 MB/s` physical ceiling.
-- **`v2` (`tx_agg_ctrl = false`) Result:** Measured **~2.0 MB/s** (`MCS3–MCS4`, `pop = 9–11`), confirming that `v1` already saturates the 48% Wi-Fi time slice and `rtw_coex_limited_wl()` does not need to be altered upstream.
+- **Physics of Single-Antenna Time-Division (`2G1PORT`):** Under `v1` (`TDMA case-3`, `61 30 03 11 11`), `0x30` sets a **48 ms `WL-1` slot** (not a 48% cap; BT still auto-ends and yields `WL-2`):
+  - Earlier estimate assumed a fixed 48% cap; actual speed depends on how fast BT yields into `WL-2`.
+- **`v2` (`tx_agg_ctrl = false`) Result:** Measured **~2.0 MB/s** (`MCS3–MCS4`, `pop = 9–11`), confirming that `v1` already saturates the 48 ms WL-1 time slice and `rtw_coex_limited_wl()` does not need to be altered upstream.
 - **Conclusion:** **`v1` (`v1_patches/install_advanced.sh` / `rtw88-8723d-a2dp-coex.patch`)** is the minimal, surgical upstream fix (touching only `rtw_coex_action_bt_a2dp()` for `RTW_CHIP_TYPE_8723D`).
 
 ### 5. `mac80211` Link & PHY Rate Verification (`iw dev wlo1 link`)
@@ -86,7 +89,7 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
 - **Test URL:** `https://omarchy.org`
 - **Active Build:** `v2` (`install_v2.sh` — `TDMA case-3` `61 30 03 11 11` + `Table 14` + `tx_agg_ctrl = false`)
 - **Measured Speed (BT ON + TWS A2DP Streaming):** **2.4–3.0 MB/s sustained** (starting at 1.4 MB/s, dipping briefly to 1.9 MB/s, peaking at 2.9–3.0 MB/s).
-- **Airtime Efficiency:** `2.8 MB/s ÷ 5.8 MB/s (BT-OFF baseline) = 48.3%`, matching the 48% (`0x30`) Wi-Fi TDMA time allocation with near-zero scheduling overhead.
+- **Airtime Efficiency:** `2.8 MB/s ÷ 5.8 MB/s (BT-OFF baseline) = 48.3%`, ratio against BT-OFF baseline (`0x30` is a 48 ms `WL-1` window, not a fixed 48% share).
 
 # (`iso.omarchy.org` + TWS A2DP Streaming)
 - **Active Build:** Stock `rtw88_core.ko.zst` (`DE232D7C09CB58A219551C8`) after `./install_v2.sh --uninstall`
@@ -100,7 +103,7 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
 
 ### 10. Reproducible 30-Second `curl` Benchmark (`v2`)
 - **BT Disconnected (`100%` Wi-Fi):** `5.07 MB/s` average (`4.89 MB/s` steady).
-- **BT Connected + TWS A2DP Audio Streaming (`case-3` `48%` Wi-Fi):** `57,253,892 bytes` in `30.00s` = **`1.82 MB/s` (`1,908,451 B/s`) average, `1.95 MB/s` steady** — zero audio dropouts and zero firmware TX timeouts.
+- **BT Connected + TWS A2DP Audio Streaming (`case-3`, `48 ms` `WL-1`):** `57,253,892 bytes` in `30.00s` = **`1.82 MB/s` (`1,908,451 B/s`) average, `1.95 MB/s` steady** — zero audio dropouts and zero firmware TX timeouts.
 
 ---
 
@@ -111,14 +114,14 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
 
 ### `v3` Airtime Split Matrix (`RTW_CHIP_TYPE_8723D`)
 
-| State | Wi-Fi Share | BT Share | TDMA / PTA Profile |
+| State | WL-1 Slot | BT Slot | TDMA / PTA Profile |
 | :--- | :--- | :--- | :--- |
 | **BT OFF (`bt_disabled`)** | **100%** | **0%** | `case-0` (`00 00...`), `Table 2` |
 | **BT ON, Disconnected (`NCON_IDLE`)** | **100%** | **0%** | `case-0` (`00 00...`), `Table 2` |
-| **A2DP Streaming + Wi-Fi Active (`>10` pkts or `wl_gl_busy`)** | **48%** | **52%** | `case-3` (`61 30 03 11 11`), `Table 14`, unclamped AMPDU |
-| **A2DP Streaming + Wi-Fi Idle (`<=10` pkts)** | **32%** | **68%** | `case-4` (`61 20 03 11 11`), `Table 12` |
-| **TWS Connected, Audio Paused (`CON_IDLE`) + Wi-Fi Active (`>10` pkts)** | **58%** | **42%** | `case-2` (`61 3a 03 11 11`), `Table 14` |
-| **TWS Connected, Audio Paused (`CON_IDLE`) + Wi-Fi Idle (`<=10` pkts)** | **32%** | **68%** | `case-4` (`61 20 03 11 11`), `Table 12` |
+| **A2DP Streaming + Wi-Fi Active (`>10` pkts or `wl_gl_busy`)** | **48 ms** | Auto-end | `case-3` (`61 30 03 11 11`), `Table 14`, unclamped AMPDU |
+| **A2DP Streaming + Wi-Fi Idle (`<=10` pkts)** | **32 ms** | Auto-end | `case-4` (`61 20 03 11 11`), `Table 12` |
+| **TWS Connected, Audio Paused (`CON_IDLE`) + Wi-Fi Active (`>10` pkts)** | **58 ms** | Auto-end | `case-2` (`61 3a 03 11 11`), `Table 14` |
+| **TWS Connected, Audio Paused (`CON_IDLE`) + Wi-Fi Idle (`<=10` pkts)** | **32 ms** | Auto-end | `case-4` (`61 20 03 11 11`), `Table 12` |
 
 ---
 
@@ -128,23 +131,23 @@ Even when TDMA time-slicing was disabled (`case-0`), `rtw_coex_limited_wl()` con
    - Sets **`table_case = 2` (`0x66555555`)** and **`tdma_case = 0`** for `RTW_CHIP_TYPE_8723D` whenever Bluetooth is disconnected (`COEX_BTSTATUS_NCON_IDLE`) or connected with audio paused (`COEX_BTSTATUS_CON_IDLE`).
    - Prevents Bluetooth sniff/keep-alive polls from preempting Wi-Fi TCP packet trains (which occurred under `Table 14` `0xaaaa5aaa`), restoring **3.6–5.2 MB/s** download throughput even while TWS earbuds remain paired and connected.
 2. **Instant Burst-Aware A2DP Coexistence (`rtw_coex_action_bt_a2dp`):**
-   - Triggers **`table_case = 14` + 2-slot PS-Null `tdma_case = 3` (`61 30 03 11 11`, 48% Wi-Fi / 52% BT)** immediately when `coex_stat->wl_gl_busy` or `rtwdev->stats.tx_cnt + rtwdev->stats.rx_cnt > 20` (page loads, media chunks, downloads).
-   - Drops smoothly to **`table_case = 12` + PS-Null `tdma_case = 4` (`61 20 03 11 11`, 32% Wi-Fi / 68% BT)** during idle/background keepalives (`<= 20` packets), preventing lap-distance RF attenuation from causing A2DP audio dropouts.
+   - Triggers **`table_case = 14` + 2-slot PS-Null `tdma_case = 3` (`61 30 03 11 11`, 48 ms WL-1)** immediately when `coex_stat->wl_gl_busy` or `rtwdev->stats.tx_cnt + rtwdev->stats.rx_cnt > 20` (page loads, media chunks, downloads).
+   - Drops smoothly to **`table_case = 12` + PS-Null `tdma_case = 4` (`61 20 03 11 11`, 32 ms WL-1)** during idle/background keepalives (`<= 20` packets), preventing lap-distance RF attenuation from causing A2DP audio dropouts.
 3. **Bluetooth UI Discovery Protection (`rtw_coex_action_bt_inquiry`):**
-   - Uses **`table_case = 14` + 2-slot PS-Null `tdma_case = 1` (`61 45 03 11 11`, 69% Wi-Fi / 31% BT)** when Bluetooth discovery runs while Wi-Fi is busy, preventing packet drops while a Bluetooth settings window is open, while preserving stock `bt_relink` (`16% / 84%` for 2s) so TWS earbuds connect reliably.
+   - Uses **`table_case = 14` + 2-slot PS-Null `tdma_case = 1` (`61 45 03 11 11`, 69 ms WL-1 window)** when Bluetooth discovery runs while Wi-Fi is busy, preventing packet drops while a Bluetooth settings window is open, while preserving stock `bt_relink` (`16% / 84%` for 2s) so TWS earbuds connect reliably.
 4. **Unclamped 802.11n AMPDU Aggregation (`rtw_coex_limited_wl`):**
    - Keeps `tx_agg_ctrl = false` (`ampdu_limit_en = false`) on `RTW_CHIP_TYPE_8723D`, removing the `0x20` `REG_AMPDU_MAX_TIME_V1` burst truncation during coexistence.
 
 ### Final `v6` Airtime & Benchmark Summary
 
-| Real-World State | Driver State | Wi-Fi / BT Share | TDMA & PTA Table | Measured Throughput & Audio |
+| Real-World State | Driver State | WL-1 / Mode | TDMA & PTA Table | Measured Throughput & Audio |
 | :--- | :--- | :--- | :--- | :--- |
 | **Bluetooth OFF** | `bt_disabled` | **100% / 0%** | `case-0`, `Table 2` | **5.07–5.8 MB/s**, zero regression |
 | **Bluetooth ON, Disconnected** | `NCON_IDLE` | **100% / 0%** | `case-0`, `Table 2` | **3.7–5.2 MB/s**, full Wi-Fi authority |
 | **TWS Connected, Audio Paused** | `CON_IDLE` | **100% PTA / Keep-alive** | `case-0`, `Table 2` | **3.6–5.2 MB/s**, earbuds stay connected |
-| **Bluetooth UI Open / Scanning** | `bt_inquiry` + `wl_gl_busy` | **69% / 31%** | `case-1` (`61 45...`), `Table 14` | Fast downloads while scanning; `16% / 84%` 2s relink handshake preserved |
-| **TWS Playing Audio + Browsing/Download** | `A2DP` + `> 20` pkts / `wl_gl_busy` | **48% / 52%** | `case-3` (`61 30...`), `Table 14` | **2.4–4.7 MB/s**, smooth audio, zero FW timeouts |
-| **TWS Playing Audio + Wi-Fi Idle** | `A2DP` + `<= 20` pkts | **32% / 68%** | `case-4` (`61 20...`), `Table 12` | Glitch-free lap-use playback (`0` retries) |
+| **Bluetooth UI Open / Scanning** | `bt_inquiry` + `wl_gl_busy` | **69 ms WL-1** | `case-1` (`61 45...`), `Table 14` | Fast downloads while scanning; `16% / 84%` 2s relink handshake preserved |
+| **TWS Playing Audio + Browsing/Download** | `A2DP` + `> 20` pkts / `wl_gl_busy` | **48 ms WL-1** | `case-3` (`61 30...`), `Table 14` | **2.4–4.7 MB/s**, smooth audio, zero FW timeouts |
+| **TWS Playing Audio + Wi-Fi Idle** | `A2DP` + `<= 20` pkts | **32 ms WL-1** | `case-4` (`61 20...`), `Table 12` | Glitch-free lap-use playback (`0` retries) |
 
 ### Final Verified Kernel Patch (`drivers/net/wireless/realtek/rtw88/coex.c`)
 
@@ -248,9 +251,9 @@ On stock `coex.c`, a video buffer stall often spiraled into a wedged link: Wi-Fi
 
 With `v6`, occasional 2–3 second buffering (midday ISP dips, CDN slowdowns, or seeks) still happens, **but the link recovers on its own** instead of collapsing:
 
-- **Stock:** `8%` Wi-Fi airtime without `PS-Null` plus `0x20` AMPDU clamping let missed bursts snowball into rate collapse and firmware TX timeouts.
-- **`v6`:** `PS-Null` buffering, the `> 20`-packet ramp from `case-4` (`32%`) to `case-3` (`48%`), and unclamped AMPDU let the queue drain on the next watchdog cycle (~2s) once bandwidth returns.
-- **Not a magic ISP fix:** `v6` removes driver starvation; it cannot speed up a congested server or share more than `48%` of one antenna during active A2DP.
+- **Stock:** `8 ms` `WL-1` without `PS-Null` plus `0x20` AMPDU clamping let missed bursts snowball into rate collapse and firmware TX timeouts.
+- **`v6`:** `PS-Null` buffering, the `> 20`-packet ramp from `case-4` (`32 ms` `WL-1`) to `case-3` (`48 ms` `WL-1`), and unclamped AMPDU let the queue drain on the next watchdog cycle (~2s) once bandwidth returns.
+- **Not a magic ISP fix:** `v6` removes driver starvation; it cannot speed up a congested server or skip sharing one 2.4 GHz antenna during active A2DP.
 
 ---
 
@@ -261,7 +264,7 @@ To verify long-duration link stability when Bluetooth is connected (`conn-idle` 
 
 | Metric (600s / 600 Packets per Endpoint) | Stock Kernel (`DE232D7C09CB58A219551C8`) | `v6` Patched Kernel (`AB30FCBA3CA5D1C9C946A5B`) | Observation |
 | :--- | :--- | :--- | :--- |
-| **Hardware State (`conn-idle`)** | `TDMA case-3` (`48%` Wi-Fi / `52%` BT), `Table 10(10)` | **`TDMA case-0` (`100%` Wi-Fi / `0%` BT), `Table 2(2)`** | Stock unnecessarily halves Wi-Fi airtime when audio is paused |
+| **Hardware State (`conn-idle`)** | `TDMA case-3` (`48 ms` `WL-1`), `Table 10(10)` | **`TDMA case-0` (no TDMA), `Table 2(2)`** | Stock still runs TDMA when audio is paused |
 | **Wi-Fi Link Rate** | `65.0 MBit/s MCS 7` | **`65.0 MBit/s MCS 7`** | Full 802.11n link rate sustained |
 | **Router (`192.168.0.1`) Latency** | `79.77 ms` avg (`5845.4 ms` max, `431.3 ms` mdev) | **`46.08–76.95 ms` avg (`1979.8–3361.5 ms` max, `179.6–233.2 ms` mdev)** | **42–66% lower max tail latency** |
 | **Cloudflare (`1.1.1.1`) Latency** | `87.98 ms` avg (`5845.5 ms` max, `433.4 ms` mdev) | **`47.75–84.77 ms` avg (`2047.6–3338.5 ms` max, `180.9–237.9 ms` mdev)** | **43–65% lower max tail latency** |
@@ -276,8 +279,8 @@ To verify long-duration link stability when Bluetooth is connected (`conn-idle` 
    - `test_10min_idle.sh` & `test_logs/` (archived raw reports for stock cold boot and `v6`)
    - `0001-wifi-rtw88-coex-improve-Wi-Fi-throughput-and-A2DP-co.patch` (`scripts/checkpatch.pl --strict`: **0 errors, 0 warnings, 0 checks**)
 
-### 14. Live Stock Register Proof During Active A2DP (`8% Wi-Fi / 92% Bluetooth`)
-## 14. Live Stock Register Proof During Active A2DP (8% Wi-Fi / 92% Bluetooth)
+### 14. Live Stock Register Proof During Active A2DP (`8 ms WL-1 beacon window (auto-ending BT + WL-2)`)
+## 14. Live Stock Register Proof During Active A2DP (8 ms WL-1 beacon window (auto-ending BT + WL-2))
 
 Running `./install_v6.sh --verify` on the stock kernel (`DE232D7C09CB58A219551C8`) while streaming A2DP audio directly confirmed the hardware register starvation:
 
@@ -286,17 +289,17 @@ BT status/ rssi/ retry/ pop  = busy/ -46dBm/ 0/ 0
 Profiles                    = A2DP, (multi-link 0)
 TDMA                        = 51 08 03 10 54 (case-13)
 Table/ 0x6c0/ 0x6c4/ 0x6c8   = 12(12)/ 0x66555555/ 0x5a5a5aaa/ 0xf0ffffff
-Antenna Split               : 8% Wi-Fi / 92% Bluetooth (Live HW Reg 0x08)
+Antenna Split               : 8 ms WL-1 beacon window (auto-ending BT + WL-2) (Live HW Reg 0x08)
 ```
 
-With `v6` active (`AB30FCBA3CA5D1C9C946A5B`), `RTW_CHIP_TYPE_8723D` switches to **48% Wi-Fi / 52% Bluetooth (`61 30 03 11 11`, `case-3` + PS-Null)** during active transfers (`6x` more Wi-Fi airtime) and **32% Wi-Fi / 68% Bluetooth (`61 20 03 11 11`, `case-4` + PS-Null)** when Wi-Fi is idle (`4x` more Wi-Fi airtime).
+With `v6` active (`AB30FCBA3CA5D1C9C946A5B`), `RTW_CHIP_TYPE_8723D` switches to **`61 30 03 11 11` (`case-3`, `48 ms` `WL-1` + PS-Null)** during active transfers and **`61 20 03 11 11` (`case-4`, `32 ms` `WL-1` + PS-Null)** when Wi-Fi is idle.
 
 ---
 
 ## 15. Visual Proof (Stock Starvation vs. `v6` Full Line Speed)
 
-### Before (`Stock Kernel`): Wi-Fi Starved to `8%` During Active A2DP Audio
-![Stock Kernel 8% Wi-Fi Starvation](screenshots/stock-a2dp-8pct-wifi-starvation.png)
+### Before (`Stock Kernel`): 8 ms `WL-1`, No PS-Null During Active A2DP Audio
+![Stock Kernel 8 ms WL-1 Starvation](screenshots/stock-a2dp-8pct-wifi-starvation.png)
 
 ### After (`v6` Patch): Full `5.0–6.5 MB/s` Line-Rate Throughput Restored
 ![v6 Patched Full Speed Download](screenshots/v6-patched-full-speed-download.png)

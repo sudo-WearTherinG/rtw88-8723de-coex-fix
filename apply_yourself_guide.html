@@ -305,7 +305,7 @@ footer {
 <header><h1>Realtek RTL8723DE Wi-Fi + Bluetooth A2DP Coexistence Fix</h1><p class="muted">Manual kernel source modification guide for <code>drivers/net/wireless/realtek/rtw88/coex.c</code>.</p></header>
 <section><h2>1. Overview</h2><p>This guide explains how to manually apply the RTL8723DE Wi-Fi + Bluetooth A2DP coexistence fix (<code>v6</code>) to <code>drivers/net/wireless/realtek/rtw88/coex.c</code>.</p><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>drivers/net/wireless/realtek/rtw88/coex.c</code></td><td>Wi-Fi + Bluetooth coexistence TDMA &amp; PTA priority tables</td></tr></tbody></table>
 <div class="instruction warning"><strong>Important:</strong> Replace only the specified code blocks. Preserve surrounding kernel source code.</div></section>
-<nav class="toc"><strong>Contents</strong><ol><li><a href="#download-source">Download kernel driver source</a></li><li><a href="#mod-ampdu">Lift 0x20 AMPDU aggregation clamp</a></li><li><a href="#mod-idle">Full Wi-Fi airtime when Bluetooth is idle/paused</a></li><li><a href="#mod-inq">Bluetooth UI discovery protection (69% Wi-Fi / 31% BT)</a></li>
+<nav class="toc"><strong>Contents</strong><ol><li><a href="#download-source">Download kernel driver source</a></li><li><a href="#mod-ampdu">Lift 0x20 AMPDU aggregation clamp</a></li><li><a href="#mod-idle">Full Wi-Fi airtime when Bluetooth is idle/paused</a></li><li><a href="#mod-inq">Bluetooth UI discovery protection (69 ms WL-1 window)</a></li>
 <li><a href="#mod-a2dp">Dynamic 2-slot PS-Null timing during A2DP audio</a></li><li><a href="#verify">Verify modifications</a></li><li><a href="#build">Build and install</a></li></ol></nav>
 <div class="page-navigation"><a href="index.html" class="nav-button">Back to Main Documentation</a></div>
 <section id="download-source">
@@ -389,7 +389,7 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 </div>
 </section>
 <section id="mod-inq">
-<h2>4. Bluetooth UI Discovery Protection (69% Wi-Fi / 31% BT)</h2>
+<h2>4. Bluetooth UI Discovery Protection (69 ms WL-1 window)</h2>
 <div class="file"><strong>File:</strong> <code>drivers/net/wireless/realtek/rtw88/coex.c</code><br><strong>Location:</strong> Inside <code>rtw_coex_action_bt_inquiry()</code> (around line 1825)</div>
 <div class="change">
 <div class="change-header">Modification 3: Use 2-slot PS-Null timing (case-1 / Table 14) during BT discovery</div>
@@ -413,7 +413,7 @@ cd linux-rtw-fix &amp;&amp; git sparse-checkout set drivers/net/wireless/realtek
 <h2>5. Dynamic 2-Slot PS-Null Timing During A2DP Audio</h2>
 <div class="file"><strong>File:</strong> <code>drivers/net/wireless/realtek/rtw88/coex.c</code><br><strong>Location:</strong> Inside <code>rtw_coex_action_bt_a2dp()</code> (around line 2070)</div>
 <div class="change">
-<div class="change-header">Modification 4: Switch between 48% Wi-Fi (busy) and 32% Wi-Fi (idle) with PS-Null</div>
+<div class="change-header">Modification 4: Switch between 48 ms WL-1 (busy) and 32 ms WL-1 (idle) with PS-Null</div>
 <span class="old-label">FIND THIS EXISTING CODE (IN SOURCE)</span>
 <pre><code>	if (efuse->share_ant) {
 		/* Shared-Ant */
@@ -471,7 +471,7 @@ grep -n -A 8 "rtw_coex_limited_wl" drivers/net/wireless/realtek/rtw88/coex.c
 # 2. Verify BT idle/paused 100% Wi-Fi allocation
 grep -n -A 10 "rtw_coex_action_bt_idle" drivers/net/wireless/realtek/rtw88/coex.c
 
-# 3. Verify BT discovery 69/31 PS-Null timing
+# 3. Verify BT discovery 69 ms WL-1 PS-Null timing
 grep -n -A 12 "rtw_coex_action_bt_inquiry" drivers/net/wireless/realtek/rtw88/coex.c
 
 # 4. Verify dynamic A2DP 2-slot PS-Null timing
