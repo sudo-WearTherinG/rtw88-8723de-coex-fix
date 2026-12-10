@@ -15,9 +15,11 @@ ensure_source() {
     local url="https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/linux.git"
     if [[ ! -d "$REPO_DIR/.git" ]]; then
         echo "==> Downloading Linux rtw88 source for kernel ${KVER}..."
-        git clone --progress --depth 1 --branch "v${KFULL}" --filter=blob:none --sparse "$url" "$REPO_DIR" || \
-        git clone --progress --depth 1 --branch "v${KMAJOR}" --filter=blob:none --sparse "$url" "$REPO_DIR" || \
-        git clone --progress --depth 1 --filter=blob:none --sparse "$url" "$REPO_DIR"
+        if ! git clone --progress --depth 1 --branch "v${KFULL}" --filter=blob:none --sparse "$url" "$REPO_DIR" && \
+           ! git clone --progress --depth 1 --branch "v${KMAJOR}" --filter=blob:none --sparse "$url" "$REPO_DIR"; then
+            echo "ERROR: Could not fetch kernel source matching v${KFULL} or v${KMAJOR}; refusing master fallback." >&2
+            exit 1
+        fi
         git -C "$REPO_DIR" sparse-checkout set drivers/net/wireless/realtek/rtw88
     else
         local tag
@@ -29,6 +31,9 @@ ensure_source() {
                 git -C "$REPO_DIR" checkout -f "v${KFULL}" -q
             elif git -C "$REPO_DIR" fetch --depth 1 "$url" "refs/tags/v${KMAJOR}:refs/tags/v${KMAJOR}" 2>/dev/null; then
                 git -C "$REPO_DIR" checkout -f "v${KMAJOR}" -q
+            else
+                echo "ERROR: Could not update ${REPO_DIR} to v${KFULL} or v${KMAJOR}." >&2
+                exit 1
             fi
         fi
     fi
@@ -245,14 +250,26 @@ do_verify() {
     installed_src="$(modinfo -F srcversion rtw88_core 2>/dev/null || echo 'unknown')"
     loaded_src="$(cat /sys/module/rtw88_core/srcversion 2>/dev/null || echo 'not loaded')"
 
-    echo "Active module path : ${mod_path}"
-    echo "Installed srcversion: ${installed_src}"
-    echo "Loaded srcversion   : ${loaded_src}"
-
-    if [[ "$mod_path" == *"/updates/rtw88_core.ko"* ]] && [[ "$installed_src" == "$loaded_src" ]]; then
-        echo "Status              : INSTALLED & ACTIVE (loaded in running kernel)"
+    local taint rc=0 c_ok="" c_warn="" c_rst=""
+    if [[ -t 1 ]]; then
+        c_ok='\033[1;32m'
+        c_warn='\033[1;33m'
+        c_rst='\033[0m'
+    fi
+    taint="$(cat /sys/module/rtw88_core/taint 2>/dev/null || true)"
+    if [[ "$mod_path" == *"/updates/rtw88_core.ko"* ]] && [[ -n "$installed_src" && "$installed_src" != "unknown" && "$installed_src" == "$loaded_src" ]]; then
+        printf "%b[OK] v6 installed and active%b\n" "$c_ok" "$c_rst"
+    elif [[ "$mod_path" == *"/updates/rtw88_core.ko"* ]] && [[ -d /sys/module/rtw88_core ]] && [[ "$taint" == *O* ]]; then
+        printf "%b[OK] v6 installed and active%b (taint: %s)\n" "$c_ok" "$c_rst" "$taint"
     else
-        echo "Status              : STOCK OR RELOAD NEEDED"
+        printf "%b[WARN] stock module active or reload needed%b\n" "$c_warn" "$c_rst"
+        rc=1
+    fi
+
+    echo "Active module path : ${mod_path}"
+    if [[ -n "$installed_src" && "$installed_src" != "unknown" ]]; then
+        echo "Installed srcversion: ${installed_src}"
+        echo "Loaded srcversion   : ${loaded_src}"
     fi
 
     echo ""
@@ -292,14 +309,15 @@ do_verify() {
     local tdma_b0 tdma_b1 wifi_pct bt_pct
     tdma_b0="$(echo "$tdma_line" | awk '{print $1}')"
     tdma_b1="$(echo "$tdma_line" | awk '{print $2}')"
-    if [[ "$tdma_b0" == "00" ]] || [[ -z "$tdma_b0" ]]; then
-        echo "Antenna Split        : 100% Wi-Fi / 0% Bluetooth (TDMA Off - Full Wi-Fi)"
+    if [[ -z "$raw_coex" ]]; then
+        echo "WL-1 Window          : debugfs coex_info unavailable (CONFIG_RTW88_DEBUGFS not built)"
+    elif [[ "$tdma_b0" == "00" ]]; then
+        echo "WL-1 Window          : TDMA Off (PTA-only)"
     elif [[ "$tdma_b1" =~ ^[0-9a-fA-F]{2}$ ]]; then
         wifi_pct=$((16#$tdma_b1))
-        bt_pct=$((100 - wifi_pct))
-        echo "Antenna Split        : ${wifi_pct}% Wi-Fi / ${bt_pct}% Bluetooth (Live HW Reg 0x${tdma_b1})"
+        echo "WL-1 Window          : ${wifi_pct} ms beacon window (auto-ending BT + WL-2; HW Reg 0x${tdma_b1})"
     else
-        echo "Antenna Split        : ${tdma_line:-Unknown}"
+        echo "WL-1 Window          : ${tdma_line:-Unknown}"
     fi
 
     if [[ "$table_line" == 2* ]]; then
@@ -311,6 +329,7 @@ do_verify() {
     else
         echo "Priority Mode        : Table ${table_line:-Unknown}"
     fi
+    return "$rc"
 }
 
 case "${1:-}" in
@@ -332,7 +351,7 @@ case "${1:-}" in
         sudo depmod -a
         reload_modules
         sleep 2
-        do_verify
+        do_verify || true
         ;;
     --verify)
         do_verify
