@@ -10,7 +10,7 @@ Ubuntu / Debian:
   sudo apt update && sudo apt install -y build-essential linux-headers-$(uname -r)
 
 Fedora:
-  sudo dnf install -y kernel-devel-$(uname -r) gcc make
+  sudo dnf install -y "kernel-devel-$(uname -r)" gcc make git python3
 
 
 NOTE: Tested only on Omarchy.
