@@ -1,17 +1,17 @@
-Before running ./install.sh, install your kernel headers and build tools:
+Before running ./install_v6.sh, install your kernel headers and build tools:
 
 Arch Linux:
-  sudo pacman -S --needed base-devel linux-headers
+sudo pacman -S --needed base-devel linux-headers git python3
 
 Omarchy:
-  sudo pacman -S --needed base-devel linux-omarchy-headers
+sudo pacman -S --needed base-devel linux-omarchy-headers git python3
 
 Ubuntu / Debian:
-  sudo apt update && sudo apt install -y build-essential linux-headers-$(uname -r)
+sudo apt update && sudo apt install -y build-essential linux-headers-$(uname -r) git python3
 
 Fedora:
-  sudo dnf install -y "kernel-devel-$(uname -r)" gcc make git python3
+sudo dnf install -y "kernel-devel-$(uname -r)" gcc make git python3
 
-
-NOTE: Tested only on Omarchy.
-Note: On Ubuntu/Debian with Secure Boot enabled, disable Secure Boot or sign the modules. (UN-tested outside Omarchy)
+NOTE: Tested on Omarchy and Fedora (7.2.11-300.fc45.x86_64, Secure Boot disabled).
+Note: On Fedora, out-of-tree builds may omit debugfs coex_info, so --verify falls back to module taint instead of full TDMA/table details.
+Note: On Ubuntu/Debian (untested) or Fedora with Secure Boot enabled, disable Secure Boot or sign rtw88_core.ko.
