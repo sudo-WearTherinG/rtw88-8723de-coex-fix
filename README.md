@@ -6,7 +6,7 @@
 
 > [!TIP]
 > **Companion Project (`bluetooth/btusb.c`):** Wi-Fi & Bluetooth disappearing after a warm reboot? On RTL8723DE cards, rebooting while Bluetooth is active can cause both radios to vanish (`failed to poll offset=0x5` / USB error `-71`). Use the companion `btusb.c` shutdown patch:  
-> [rtw88-8723de-coex-fix](https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch) · [Web Guide](https://sudo-wearthering.github.io/linux-rtl8723de-driver-patch/index.html)
+> [linux-rtl8723de-driver-patch](https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch) · [Web Guide](https://sudo-wearthering.github.io/linux-rtl8723de-driver-patch/index.html)
 
 ## Quickstart (Any Linux Distro & Kernel)
 
