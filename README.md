@@ -35,6 +35,15 @@ chmod +x install_v6.sh
 
 > **Upstream correction (Ping-Ke Shih / `linux-wireless`):** Byte 1 (`0x08` = `8 ms`, `0x20` = `32 ms`, `0x30` = `48 ms`, `0x45` = `69 ms`) is the `WL-1` beacon-catch window in a ~`100 ms` cycle (`WL-1 -> auto-ending BT -> WL-2`), not Wi-Fi's total percentage. Longer `WL-1` helped here, but can delay BT and lag A2DP elsewhere.
 
+### Hardware Compatibility & Supported Realtek Cards
+
+| Status | Chip Models | Notes |
+| :--- | :--- | :--- |
+| **Verified** | **RTL8723DE** (`10ec:d723` / `0bda:b009`, PCIe) | Physically tested on Omarchy and Fedora across idle, A2DP audio, and downloads. |
+| **Expected (Untested)** | **RTL8723DS** (SDIO), **RTL8723DU** (USB) | Shares `RTW_CHIP_TYPE_8723D`, `1x1` shared antenna, `tdma_sant_8723d` tables, and `install_v6.sh` auto-detect. |
+| **Unchanged (`rtw88`)** | **RTL8821CE**, **RTL8822BE**, **RTL8822CE**, **RTL8814AE** | Uses different TDMA tables or `2x2` dual antennas; intentionally skipped by the `RTW_CHIP_TYPE_8723D` chip-ID guard. |
+| **Not Applicable** | **RTL8851BE**, **RTL8852AE/BE/CE**, **RTL8922AE**, **RTL8723AE/BE**, **RTL8821AE** | Uses `rtw89` or legacy `rtlwifi` drivers instead of `rtw88`. |
+
 ## 2. Root-Cause Findings in `drivers/net/wireless/realtek/rtw88/coex.c`
 
 ### Finding A: Starved TDMA Slice & Missing PS-Null Buffering (`rtw_coex_action_bt_a2dp`)

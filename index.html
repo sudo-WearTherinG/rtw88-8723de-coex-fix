@@ -213,6 +213,13 @@ chmod +x install_v6.sh
 <li><strong>Companion Fix:</strong> Stacked cleanly on top of the <code>btusb.c</code> warm-reboot shutdown/autosuspend patch (<code>linux-rtl8723de-driver-patch</code>).</li>
 </ul>
 <p><strong>Upstream correction (Ping-Ke Shih / <code>linux-wireless</code>):</strong> Byte 1 (<code>0x08</code> = <code>8 ms</code>, <code>0x20</code> = <code>32 ms</code>, <code>0x30</code> = <code>48 ms</code>, <code>0x45</code> = <code>69 ms</code>) is the <code>WL-1</code> beacon-catch window in a ~<code>100 ms</code> cycle (<code>WL-1 -&gt; auto-ending BT -&gt; WL-2</code>), not Wi-Fi's total percentage. Longer <code>WL-1</code> helped here, but can delay BT and lag A2DP elsewhere.</p>
+<h3>Hardware Compatibility &amp; Supported Realtek Cards</h3>
+<table><thead><tr><th>Status</th><th>Chip Models</th><th>Notes</th></tr></thead><tbody>
+<tr><td><strong>Verified</strong></td><td><strong>RTL8723DE</strong> (<code>10ec:d723</code> / <code>0bda:b009</code>, PCIe)</td><td>Physically tested on Omarchy and Fedora across idle, A2DP audio, and downloads.</td></tr>
+<tr><td><strong>Expected (Untested)</strong></td><td><strong>RTL8723DS</strong> (SDIO), <strong>RTL8723DU</strong> (USB)</td><td>Shares <code>RTW_CHIP_TYPE_8723D</code>, <code>1x1</code> shared antenna, <code>tdma_sant_8723d</code> tables, and <code>install_v6.sh</code> auto-detect.</td></tr>
+<tr><td><strong>Unchanged (<code>rtw88</code>)</strong></td><td><strong>RTL8821CE</strong>, <strong>RTL8822BE</strong>, <strong>RTL8822CE</strong>, <strong>RTL8814AE</strong></td><td>Uses different TDMA tables or <code>2x2</code> dual antennas; intentionally skipped by the <code>RTW_CHIP_TYPE_8723D</code> chip-ID guard.</td></tr>
+<tr><td><strong>Not Applicable</strong></td><td><strong>RTL8851BE</strong>, <strong>RTL8852AE/BE/CE</strong>, <strong>RTL8922AE</strong>, <strong>RTL8723AE/BE</strong>, <strong>RTL8821AE</strong></td><td>Uses <code>rtw89</code> or legacy <code>rtlwifi</code> drivers instead of <code>rtw88</code>.</td></tr>
+</tbody></table>
 <h2>2. Root-Cause Findings in <code>drivers/net/wireless/realtek/rtw88/coex.c</code></h2>
 <h3>Finding A: Starved TDMA Slice &amp; Missing PS-Null Buffering (<code>rtw_coex_action_bt_a2dp</code>)</h3>
 <ul>
