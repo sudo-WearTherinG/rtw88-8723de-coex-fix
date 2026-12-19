@@ -1,17 +1,17 @@
 Before running ./install_v6.sh, install your kernel headers and build tools:
 
 Arch Linux:
-sudo pacman -S --needed base-devel linux-headers git python3
+  sudo pacman -S --needed base-devel linux-headers git patch unzip python3
 
 Omarchy:
-sudo pacman -S --needed base-devel linux-omarchy-headers git python3
+  sudo pacman -S --needed base-devel linux-omarchy-headers git patch unzip python3
 
 Ubuntu / Debian:
-sudo apt update && sudo apt install -y build-essential linux-headers-$(uname -r) git python3
+  sudo apt update && sudo apt install -y build-essential linux-headers-$(uname -r) git patch unzip python3
 
 Fedora:
-sudo dnf install -y "kernel-devel-$(uname -r)" gcc make git python3
+  sudo dnf install -y "kernel-devel-$(uname -r)" gcc make git patch unzip python3
 
-NOTE: Tested on Omarchy and Fedora (7.2.11-300.fc45.x86_64, Secure Boot disabled).
-Note: On Fedora, out-of-tree builds may omit debugfs coex_info, so --verify falls back to module taint instead of full TDMA/table details.
-Note: On Ubuntu/Debian (untested) or Fedora with Secure Boot enabled, disable Secure Boot or sign rtw88_core.ko.
+NOTE: Tested on Omarchy (7.3.6-17-omarchy), Debian 13 (6.12.122+deb13-amd64), and Fedora 45 (7.3.9-300.fc45.x86_64) with Secure Boot disabled.
+Note: On Debian and Fedora, stock kernels omit CONFIG_RTW88_DEBUGFS (coex_info), so --verify falls back to module taint (OE) instead of full TDMA/table details.
+Note: If Secure Boot is enabled on Ubuntu, Debian, or Fedora, disable Secure Boot or sign the modules in /lib/modules/$(uname -r)/updates/rtw88/.

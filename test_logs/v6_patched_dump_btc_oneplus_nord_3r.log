@@ -1,0 +1,1656 @@
+
+
+------------
+Sat, 12 Dec 2026 01:16:42 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -43dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = conn-idle/ -44dBm/ 0/ 193
+Profiles                                 =  (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0003/ 0x0002
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 12/12, 0/0
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 01 10 17 00 00 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 56
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 00 00 00 00 00 (case-0)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2022/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 34/ 0/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 59/ 0/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x7050302/ 0x3030/ 0x30/ 0x0
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -28/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 35/ 1/ 509/ 540
+CRC OK CCK/11g/11n/11ac                  = 34/ 0/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 59/ 0/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:16:44 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -43dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = conn-idle/ -44dBm/ 0/ 193
+Profiles                                 =  (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0003/ 0x0002
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 12/12, 0/0
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 01 10 17 00 00 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 55
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 00 00 00 00 00 (case-0)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2024/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 36/ 13/ 3/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 1/ 6/ 8/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x7050302/ 0x3030/ 0x30/ 0x0
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -24/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 37/ 0/ 119/ 101
+CRC OK CCK/11g/11n/11ac                  = 36/ 13/ 3/ 0
+CRC Err CCK/11g/11n/11ac                 = 1/ 6/ 8/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:16:47 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -43dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = conn-idle/ -50dBm/ 0/ 193
+Profiles                                 =  (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0003/ 0x0002
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 12/12, 0/0
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 01 10 14 00 00 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 55
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 00 00 00 00 00 (case-0)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2025/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 46/ 5/ 7/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 5/ 2/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x7050302/ 0x3030/ 0x30/ 0x0
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -27/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 48/ 2/ 77/ 59
+CRC OK CCK/11g/11n/11ac                  = 46/ 5/ 7/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 5/ 2/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:16:49 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -43dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = conn-idle/ -50dBm/ 0/ 193
+Profiles                                 =  (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0003/ 0x0002
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 15/15, 0/0
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 01 10 14 00 00 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 56
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 00 00 00 00 00 (case-0)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2025/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 59/ 588/ 12/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 100/ 453/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x7050302/ 0x3030/ 0x30/ 0x0
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -27/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 62/ 1/ 1190/ 41
+CRC OK CCK/11g/11n/11ac                  = 59/ 588/ 12/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 100/ 453/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:16:51 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -43dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = conn-idle/ -50dBm/ 0/ 193
+Profiles                                 =  (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0003/ 0x0002
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 12/12, 0/0
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 01 10 14 00 00 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 56
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 00 00 00 00 00 (case-0)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2027/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 26/ 1/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 1/ 0/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x7050302/ 0x3030/ 0x30/ 0x0
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -27/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 27/ 1/ 9/ 7
+CRC OK CCK/11g/11n/11ac                  = 26/ 1/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 1/ 0/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:16:53 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -43dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = conn-idle/ -50dBm/ 0/ 193
+Profiles                                 =  (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0003/ 0x0002
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 12/12, 0/0
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 01 10 14 00 00 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 56
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 00 00 00 00 00 (case-0)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2027/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 38/ 1/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 4/ 1/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x7050302/ 0x3030/ 0x30/ 0x0
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -27/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 40/ 2/ 25/ 19
+CRC OK CCK/11g/11n/11ac                  = 38/ 1/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 4/ 1/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:16:55 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -43dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = conn-idle/ -50dBm/ 0/ 193
+Profiles                                 =  (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0003/ 0x0002
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 12/12, 0/0
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 01 10 14 00 00 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 56
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 00 00 00 00 00 (case-0)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2027/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 30/ 13/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 1/ 6/ 13/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x7050302/ 0x3030/ 0x30/ 0x0
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -27/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 31/ 0/ 60/ 29
+CRC OK CCK/11g/11n/11ac                  = 30/ 13/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 1/ 6/ 13/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:16:57 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -43dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = conn-idle/ -50dBm/ 0/ 193
+Profiles                                 =  (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0003/ 0x0002
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 12/12, 0/0
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 01 10 14 00 00 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 57
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 00 00 00 00 00 (case-0)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2027/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 46/ 434/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 5/ 377/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x7050302/ 0x3030/ 0x30/ 0x0
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -27/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 46/ 0/ 833/ 22
+CRC OK CCK/11g/11n/11ac                  = 46/ 434/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 5/ 377/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:16:59 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -43dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = conn-idle/ -50dBm/ 0/ 193
+Profiles                                 =  (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0003/ 0x0002
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 12/12, 0/0
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 01 10 14 00 00 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 57
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 00 00 00 00 00 (case-0)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2027/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 22/ 0/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 4/ 0/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x7050302/ 0x3030/ 0x30/ 0x0
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -27/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 30/ 6/ 25/ 25
+CRC OK CCK/11g/11n/11ac                  = 22/ 0/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 4/ 0/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:01 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -43dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = conn-idle/ -50dBm/ 0/ 193
+Profiles                                 =  (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0003/ 0x0002
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 12/12, 0/0
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 01 10 14 00 00 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 57
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 00 00 00 00 00 (case-0)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2029/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 30/ 1/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 4/ 1/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x7050302/ 0x3030/ 0x30/ 0x0
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -27/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 30/ 0/ 24/ 22
+CRC OK CCK/11g/11n/11ac                  = 30/ 1/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 4/ 1/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:03 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -44dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = conn-idle/ -50dBm/ 0/ 193
+Profiles                                 =  (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0003/ 0x0002
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 12/12, 0/0
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 01 10 14 00 00 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 57
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 00 00 00 00 00 (case-0)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2029/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 21/ 0/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 0/ 0/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x7050302/ 0x3030/ 0x30/ 0x0
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -27/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 21/ 0/ 12/ 10
+CRC OK CCK/11g/11n/11ac                  = 21/ 0/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 0/ 0/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:05 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -50dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS7     (0x13)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -52dBm/ 0/ 193
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0003/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 12/12, 0/0
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 13 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 52
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x18000018/ 2031/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 0/ 1
+CRC OK CCK/ OFDM/ HT/ VHT                = 35/ 407/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 1/ 13/ 360/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -31/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 36/ 0/ 795/ 11
+CRC OK CCK/11g/11n/11ac                  = 35/ 407/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 1/ 13/ 360/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:07 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -50dBm/ 1
+TP {Tx, Rx} = {0, 1}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS5     (0x11)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -52dBm/ 0/ 193
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0007/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 6/5, 322/248
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 13 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 1/ TX 0 Mbps/ RX 1 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 50
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2034/ reason (WLSTATUS)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 1
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 36/ 101/ 13/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 4/ 10/ 78/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -33/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 73/ 22/ 259/ 64
+CRC OK CCK/11g/11n/11ac                  = 36/ 101/ 13/ 0
+CRC Err CCK/11g/11n/11ac                 = 4/ 10/ 78/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:09 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -49dBm/ 1
+TP {Tx, Rx} = {0, 13}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS5     (0x11)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -52dBm/ 0/ 193
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0007/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/0, 927/249
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 13 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 1/ TX 0 Mbps/ RX 13 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 50
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2034/ reason (WLSTATUS)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 1
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 20/ 658/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 14/ 619/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -30/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 48/ 19/ 1314/ 22
+CRC OK CCK/11g/11n/11ac                  = 20/ 658/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 14/ 619/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:11 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -50dBm/ 1
+TP {Tx, Rx} = {0, 20}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS5     (0x11)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -52dBm/ 0/ 193
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0007/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/0, 824/199
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 13 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 1/ TX 0 Mbps/ RX 20 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 50
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x18000018/ 2034/ reason (WLSTATUS)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 1
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 29/ 675/ 1/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 1/ 7/ 645/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -33/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 44/ 10/ 1339/ 13
+CRC OK CCK/11g/11n/11ac                  = 29/ 675/ 1/ 0
+CRC Err CCK/11g/11n/11ac                 = 1/ 7/ 645/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:13 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -49dBm/ 1
+TP {Tx, Rx} = {0, 24}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS5     (0x11)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -52dBm/ 0/ 193
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0007/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/0, 825/216
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 13 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 1/ TX 0 Mbps/ RX 24 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 50
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2034/ reason (WLSTATUS)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 1
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 33/ 674/ 3/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 1/ 20/ 721/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -19/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 134/ 52/ 1451/ 33
+CRC OK CCK/11g/11n/11ac                  = 33/ 674/ 3/ 0
+CRC Err CCK/11g/11n/11ac                 = 1/ 20/ 721/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:15 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -48dBm/ 1
+TP {Tx, Rx} = {0, 25}Mbps
+[Tx Rate] =  MCS6     (0x12)
+[Rx Rate] =  MCS5     (0x11)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -54dBm/ 0/ 193
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0007/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/0, 804/222
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 12 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 1/ TX 0 Mbps/ RX 25 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 51
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x18000018/ 2036/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 1
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 32/ 691/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 1/ 13/ 812/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -25/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 48/ 9/ 1537/ 18
+CRC OK CCK/11g/11n/11ac                  = 32/ 691/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 1/ 13/ 812/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:17 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -50dBm/ 1
+TP {Tx, Rx} = {0, 24}Mbps
+[Tx Rate] =  MCS6     (0x12)
+[Rx Rate] =  MCS5     (0x11)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -54dBm/ 0/ 193
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0007/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/0, 848/212
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 12 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 1/ TX 0 Mbps/ RX 24 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 49
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x18000018/ 2036/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 1
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 34/ 786/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 3/ 18/ 778/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -20/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 71/ 22/ 1643/ 61
+CRC OK CCK/11g/11n/11ac                  = 34/ 786/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 3/ 18/ 778/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:19 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -49dBm/ 1
+TP {Tx, Rx} = {0, 24}Mbps
+[Tx Rate] =  MCS6     (0x12)
+[Rx Rate] =  MCS5     (0x11)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -54dBm/ 0/ 193
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0007/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/0, 859/233
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 12 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 1/ TX 0 Mbps/ RX 24 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 50
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2038/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 1
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 0/ 1
+CRC OK CCK/ OFDM/ HT/ VHT                = 38/ 627/ 9/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 16/ 620/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -25/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 92/ 35/ 1303/ 33
+CRC OK CCK/11g/11n/11ac                  = 38/ 627/ 9/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 16/ 620/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:21 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -50dBm/ 1
+TP {Tx, Rx} = {0, 23}Mbps
+[Tx Rate] =  MCS6     (0x12)
+[Rx Rate] =  MCS5     (0x11)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -52dBm/ 0/ 193
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0007/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/0, 927/219
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 13 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 1/ TX 0 Mbps/ RX 23 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 50
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x18000018/ 2040/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 1
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 31/ 641/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 1/ 21/ 577/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -27/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 71/ 27/ 1273/ 41
+CRC OK CCK/11g/11n/11ac                  = 31/ 641/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 1/ 21/ 577/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:23 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -51dBm/ 1
+TP {Tx, Rx} = {0, 22}Mbps
+[Tx Rate] =  MCS6     (0x12)
+[Rx Rate] =  MCS5     (0x11)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -52dBm/ 0/ 193
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0007/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/0, 852/201
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 13 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 1/ TX 0 Mbps/ RX 22 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 50
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2040/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 1
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 0/ 1
+CRC OK CCK/ OFDM/ HT/ VHT                = 22/ 578/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 24/ 567/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -25/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 33/ 5/ 1186/ 22
+CRC OK CCK/11g/11n/11ac                  = 22/ 578/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 24/ 567/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:25 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -49dBm/ 1
+TP {Tx, Rx} = {0, 22}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS5     (0x11)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -52dBm/ 0/ 193
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0007/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/0, 843/209
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 13 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 1/ TX 0 Mbps/ RX 22 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 50
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x18000018/ 2042/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 1
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 24/ 602/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 19/ 550/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -21/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 32/ 5/ 1184/ 15
+CRC OK CCK/11g/11n/11ac                  = 24/ 602/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 19/ 550/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:27 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -49dBm/ 1
+TP {Tx, Rx} = {0, 21}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS5     (0x11)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -52dBm/ 0/ 194
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0007/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/0, 848/208
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 13 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 1/ TX 0 Mbps/ RX 21 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 51
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x18000018/ 2044/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 1
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 1/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 44/ 797/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 1/ 31/ 672/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -22/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 87/ 26/ 1523/ 24
+CRC OK CCK/11g/11n/11ac                  = 44/ 797/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 1/ 31/ 672/ 0
+
+
+------------
+Sat, 12 Dec 2026 01:17:29 +0530
+**********************************************
+		BT Coexist info 2
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 2007022f/ 0x2f/ 0x0000002f (Match)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 48.0/ 0x96f1/ 0x0/ D
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -49dBm/ 1
+TP {Tx, Rx} = {0, 21}Mbps
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  MCS5     (0x11)
+**********************************************
+		BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -52dBm/ 0/ 194
+Profiles                                 = A2DP, (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 6/ 0/ 0x00000677
+Page/ Inq/ iqk/ iqk fail                 = 1/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0x0001/ 0x9000/ 0x0007/ 0x0012
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/0, 744/254
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 00 10 00 00 00 00
+BT_ACT                                   = 02 49 10 13 00 04 00
+**********************************************
+		WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 1/ TX 0 Mbps/ RX 21 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+	Beacon interval                  = 100
+	Network Type                     = 2
+	Peer   0
+		RSSI                     = 50
+		BW mode                  = 0
+**********************************************
+		Mechanism
+**********************************************
+TDMA                                     = 61 30 03 11 11 (case-3)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 14(14)/ 0x66555555/ 0xaaaa5aaa/ 0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 2044/ reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 1
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+		HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ WL
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 0/ 1
+CRC OK CCK/ OFDM/ HT/ VHT                = 30/ 765/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 0/ 26/ 731/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+948/ 67[7]                               = 0x99000080/ 0x1
+964[1]/ 864[0]/ ab7[5]/ a01[7]           = 0x0/ 0x1/ 0x1/ 0x0
+430/ 434/ 42a/ 426/ 45e[3]               = 0x1000000/ 0x4030201/ 0x808/ 0x3f/ 0x1
+4c6[4]/ 40[5]/ 550/ 522/ 953[1]          = 0x1/ 0x1/ 0x1008/ 0x0/ 0x0
+EVM A/ EVM B/ SNR A/ SNR B               = 0/ 0/ -23/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 101/ 45/ 1554/ 33
+CRC OK CCK/11g/11n/11ac                  = 30/ 765/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 0/ 26/ 731/ 0

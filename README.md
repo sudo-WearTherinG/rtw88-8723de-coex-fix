@@ -39,7 +39,7 @@ chmod +x install_v6.sh
 
 | Status | Chip Models | Notes |
 | :--- | :--- | :--- |
-| **Verified** | **RTL8723DE** (`10ec:d723` / `0bda:b009`, PCIe) | Physically tested on Omarchy and Fedora across idle, A2DP audio, and downloads. |
+| **Verified** | **RTL8723DE** (`10ec:d723` / `0bda:b009`, PCIe) | Physically tested on Omarchy, Debian 13, and Fedora 45 across idle, A2DP audio, and downloads. |
 | **Expected (Untested)** | **RTL8723DS** (SDIO), **RTL8723DU** (USB) | Shares `RTW_CHIP_TYPE_8723D`, `1x1` shared antenna, `tdma_sant_8723d` tables, and `install_v6.sh` auto-detect. |
 | **Unchanged (`rtw88`)** | **RTL8821CE**, **RTL8822BE**, **RTL8822CE**, **RTL8814AE** | Uses different TDMA tables or `2x2` dual antennas; intentionally skipped by the `RTW_CHIP_TYPE_8723D` chip-ID guard. |
 | **Not Applicable** | **RTL8851BE**, **RTL8852AE/BE/CE**, **RTL8922AE**, **RTL8723AE/BE**, **RTL8821AE** | Uses `rtw89` or legacy `rtlwifi` drivers instead of `rtw88`. |

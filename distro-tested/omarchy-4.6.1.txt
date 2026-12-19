@@ -1,0 +1,333 @@
+:: [ OS / KERNEL DETAILS. ] ::
+
+…/Videos/distro-tested ❯ uname -r
+7.3.8-4-omarchy
+
+…/Videos/distro-tested ❯ cat /etc/os-release 
+NAME="Omarchy"
+PRETTY_NAME="Omarchy"
+ID=omarchy
+ID_LIKE=arch
+BUILD_ID="4.6.1"
+VERSION_ID="4.6.1"
+ANSI_COLOR="38;2;158;206;106"
+HOME_URL="https://omarchy.org/"
+DOCUMENTATION_URL="https://learn.omacom.io/2/the-omarchy-manual"
+SUPPORT_URL="https://discord.gg/tXFUdasqhY"
+BUG_REPORT_URL="https://github.com/omacom/omarchy/issues"
+LOGO=omarchy
+
+…/Videos/distro-tested ❯ 
+
+:: [ PATCH INSTALLATION OUTPUT ] ::
+
+rtw88-8723de-coex-fix main  ? ❯ ./install_v6.sh --install
+==> Downloading Linux rtw88 source for kernel 7.3.8-4-omarchy...
+Cloning into '/tmp/rtw88-coex-build'...
+remote: Counting objects: 101745, done
+remote: Finding sources: 100% (6284/6284)
+remote: Total 6284 (delta 8), reused 2507 (delta 8)
+Receiving objects: 100% (6284/6284), 2.96 MiB | 4.63 MiB/s, done.
+Resolving deltas: 100% (8/8), done.
+warning: refs/tags/v7.3.8 53df84e4449b39a4d2c77931ef3da4e1743832e8 is not a commit!
+Note: switching to '5c986616994475d0e5f56f22dfddd2fadcd2c07b'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+remote: Sending approximately 3.72 GiB ...
+remote: Counting objects: 17, done
+remote: Finding sources: 100% (17/17)
+remote: Total 17 (delta 0), reused 4 (delta 0)
+Receiving objects: 100% (17/17), 311.33 KiB | 811.00 KiB/s, done.
+Updating files: 100% (17/17), done.
+remote: Sending approximately 3.72 GiB ...
+remote: Counting objects: 137, done
+remote: Finding sources: 100% (137/137)
+remote: Total 137 (delta 6), reused 27 (delta 6)
+Receiving objects: 100% (137/137), 824.82 KiB | 2.95 MiB/s, done.
+Resolving deltas: 100% (6/6), done.
+Updating files: 100% (137/137), done.
+==> Patch exported to: /home/penguine/Work/rtw88-8723de-coex-fix/rtw88-8723d-a2dp-coex-v6.patch
+make: Entering directory '/usr/lib/modules/7.3.8-4-omarchy/build'
+make[1]: Entering directory '/tmp/rtw88-coex-build/drivers/net/wireless/realtek/rtw88'
+  CC [M]  main.o
+  CC [M]  mac80211.o
+  CC [M]  util.o
+  CC [M]  debug.o
+  CC [M]  tx.o
+  CC [M]  rx.o
+  CC [M]  mac.o
+  CC [M]  phy.o
+  CC [M]  coex.o
+  CC [M]  efuse.o
+  CC [M]  fw.o
+  CC [M]  ps.o
+  CC [M]  sec.o
+  CC [M]  bf.o
+  CC [M]  sar.o
+  CC [M]  regd.o
+  CC [M]  wow.o
+  CC [M]  led.o
+  CC [M]  rtw8822b.o
+  CC [M]  rtw8822b_table.o
+  CC [M]  rtw8822be.o
+  CC [M]  rtw8822bs.o
+  CC [M]  rtw8822bu.o
+  CC [M]  rtw8822c.o
+  CC [M]  rtw8822c_table.o
+  CC [M]  rtw8822ce.o
+  CC [M]  rtw8822cs.o
+  CC [M]  rtw8822cu.o
+  CC [M]  rtw8723x.o
+  CC [M]  rtw8703b.o
+  CC [M]  rtw8703b_tables.o
+  CC [M]  rtw8723cs.o
+  CC [M]  rtw8723d.o
+  CC [M]  rtw8723d_table.o
+  CC [M]  rtw8723de.o
+  CC [M]  rtw8723ds.o
+  CC [M]  rtw8723du.o
+  CC [M]  rtw8821c.o
+  CC [M]  rtw8821c_table.o
+  CC [M]  rtw8821ce.o
+  CC [M]  rtw8821cs.o
+  CC [M]  rtw8821cu.o
+  CC [M]  rtw88xxa.o
+  CC [M]  rtw8821a.o
+  CC [M]  rtw8821a_table.o
+  CC [M]  rtw8812a.o
+  CC [M]  rtw8812a_table.o
+  CC [M]  rtw8821au.o
+  CC [M]  rtw8812au.o
+  CC [M]  rtw8814a.o
+  CC [M]  rtw8814a_table.o
+  CC [M]  rtw8814ae.o
+  CC [M]  rtw8814au.o
+  CC [M]  pci.o
+  CC [M]  sdio.o
+  CC [M]  usb.o
+  LD [M]  rtw88_core.o
+  LD [M]  rtw88_8822b.o
+  LD [M]  rtw88_8822be.o
+  LD [M]  rtw88_8822bs.o
+  LD [M]  rtw88_8822bu.o
+  LD [M]  rtw88_8822c.o
+  LD [M]  rtw88_8822ce.o
+  LD [M]  rtw88_8822cs.o
+  LD [M]  rtw88_8822cu.o
+  LD [M]  rtw88_8723x.o
+  LD [M]  rtw88_8703b.o
+  LD [M]  rtw88_8723cs.o
+  LD [M]  rtw88_8723d.o
+  LD [M]  rtw88_8723de.o
+  LD [M]  rtw88_8723ds.o
+  LD [M]  rtw88_8723du.o
+  LD [M]  rtw88_8821c.o
+  LD [M]  rtw88_8821ce.o
+  LD [M]  rtw88_8821cs.o
+  LD [M]  rtw88_8821cu.o
+  LD [M]  rtw88_88xxa.o
+  LD [M]  rtw88_8821a.o
+  LD [M]  rtw88_8812a.o
+  LD [M]  rtw88_8821au.o
+  LD [M]  rtw88_8812au.o
+  LD [M]  rtw88_8814a.o
+  LD [M]  rtw88_8814ae.o
+  LD [M]  rtw88_8814au.o
+  LD [M]  rtw88_sdio.o
+  LD [M]  rtw88_pci.o
+  LD [M]  rtw88_usb.o
+  MODPOST Module.symvers
+  CC [M]  rtw88_core.mod.o
+  CC [M]  .module-common.o
+  CC [M]  rtw88_8822b.mod.o
+  CC [M]  rtw88_8822be.mod.o
+  CC [M]  rtw88_8822bs.mod.o
+  CC [M]  rtw88_8822bu.mod.o
+  CC [M]  rtw88_8822c.mod.o
+  CC [M]  rtw88_8822ce.mod.o
+  CC [M]  rtw88_8822cs.mod.o
+  CC [M]  rtw88_8822cu.mod.o
+  CC [M]  rtw88_8723x.mod.o
+  CC [M]  rtw88_8703b.mod.o
+  CC [M]  rtw88_8723cs.mod.o
+  CC [M]  rtw88_8723d.mod.o
+  CC [M]  rtw88_8723de.mod.o
+  CC [M]  rtw88_8723ds.mod.o
+  CC [M]  rtw88_8723du.mod.o
+  CC [M]  rtw88_8821c.mod.o
+  CC [M]  rtw88_8821ce.mod.o
+  CC [M]  rtw88_8821cs.mod.o
+  CC [M]  rtw88_8821cu.mod.o
+  CC [M]  rtw88_88xxa.mod.o
+  CC [M]  rtw88_8821a.mod.o
+  CC [M]  rtw88_8812a.mod.o
+  CC [M]  rtw88_8821au.mod.o
+  CC [M]  rtw88_8812au.mod.o
+  CC [M]  rtw88_8814a.mod.o
+  CC [M]  rtw88_8814ae.mod.o
+  CC [M]  rtw88_8814au.mod.o
+  CC [M]  rtw88_pci.mod.o
+  CC [M]  rtw88_sdio.mod.o
+  CC [M]  rtw88_usb.mod.o
+  LD [M]  rtw88_core.ko
+  LD [M]  rtw88_8822b.ko
+  BTF [M] rtw88_8822b.ko
+  LD [M]  rtw88_8822be.ko
+  BTF [M] rtw88_core.ko
+  BTF [M] rtw88_8822be.ko
+  LD [M]  rtw88_8822bs.ko
+  BTF [M] rtw88_8822bs.ko
+  LD [M]  rtw88_8822bu.ko
+  LD [M]  rtw88_8822c.ko
+  BTF [M] rtw88_8822bu.ko
+  BTF [M] rtw88_8822c.ko
+  LD [M]  rtw88_8822ce.ko
+  BTF [M] rtw88_8822ce.ko
+  LD [M]  rtw88_8822cs.ko
+  BTF [M] rtw88_8822cs.ko
+  LD [M]  rtw88_8822cu.ko
+  BTF [M] rtw88_8822cu.ko
+  LD [M]  rtw88_8723x.ko
+  LD [M]  rtw88_8703b.ko
+  BTF [M] rtw88_8723x.ko
+  BTF [M] rtw88_8703b.ko
+  LD [M]  rtw88_8723cs.ko
+  BTF [M] rtw88_8723cs.ko
+  LD [M]  rtw88_8723d.ko
+  BTF [M] rtw88_8723d.ko
+  LD [M]  rtw88_8723de.ko
+  BTF [M] rtw88_8723de.ko
+  LD [M]  rtw88_8723ds.ko
+  BTF [M] rtw88_8723ds.ko
+  LD [M]  rtw88_8723du.ko
+  BTF [M] rtw88_8723du.ko
+  LD [M]  rtw88_8821c.ko
+  BTF [M] rtw88_8821c.ko
+  LD [M]  rtw88_8821ce.ko
+  LD [M]  rtw88_8821cs.ko
+  BTF [M] rtw88_8821ce.ko
+  BTF [M] rtw88_8821cs.ko
+  LD [M]  rtw88_8821cu.ko
+  BTF [M] rtw88_8821cu.ko
+  LD [M]  rtw88_88xxa.ko
+  BTF [M] rtw88_88xxa.ko
+  LD [M]  rtw88_8821a.ko
+  BTF [M] rtw88_8821a.ko
+  LD [M]  rtw88_8812a.ko
+  BTF [M] rtw88_8812a.ko
+  LD [M]  rtw88_8821au.ko
+  BTF [M] rtw88_8821au.ko
+  LD [M]  rtw88_8812au.ko
+  BTF [M] rtw88_8812au.ko
+  LD [M]  rtw88_8814a.ko
+  LD [M]  rtw88_8814ae.ko
+  BTF [M] rtw88_8814a.ko
+  BTF [M] rtw88_8814ae.ko
+  LD [M]  rtw88_8814au.ko
+  BTF [M] rtw88_8814au.ko
+  LD [M]  rtw88_pci.ko
+  BTF [M] rtw88_pci.ko
+  LD [M]  rtw88_sdio.ko
+  BTF [M] rtw88_sdio.ko
+  LD [M]  rtw88_usb.ko
+  BTF [M] rtw88_usb.ko
+make[1]: Leaving directory '/tmp/rtw88-coex-build/drivers/net/wireless/realtek/rtw88'
+make: Leaving directory '/usr/lib/modules/7.3.8-4-omarchy/build'
+[sudo] password for penguine: 
+==> Detected Realtek Wi-Fi driver: rtw88_8723de
+==> Reloading rtw88 modules...
+==> Checking rtw88_core v6 status for kernel 7.3.8-4-omarchy...
+[OK] v6 installed and active
+Active core module : /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_core.ko
+Active chip driver : /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723de.ko
+
+==> Contents of /lib/modules/7.3.8-4-omarchy/updates/rtw88:
+-rw-r--r-- 1 root root 790K Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723cs.ko
+-rw-r--r-- 1 root root 800K Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723de.ko
+-rw-r--r-- 1 root root 1.8M Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723d.ko
+-rw-r--r-- 1 root root 790K Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723ds.ko
+-rw-r--r-- 1 root root 795K Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723du.ko
+-rw-r--r-- 1 root root 984K Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723x.ko
+-rw-r--r-- 1 root root  14M Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_core.ko
+-rw-r--r-- 1 root root 1.3M Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_pci.ko
+-rw-r--r-- 1 root root 1.2M Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_sdio.ko
+-rw-r--r-- 1 root root 1.2M Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_usb.ko
+Installed srcversion: AB30FCBA3CA5D1C9C946A5B
+Loaded srcversion   : AB30FCBA3CA5D1C9C946A5B
+
+==> Live Coexistence Status (Raw):
+[Tx Rate] =  CCK_1M   (0x0)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = conn-idle/ -44dBm/ 0/ 0
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+
+==> Human Summary:
+Wi-Fi Speed / Signal : 1.0 MBit/s (-45 dBm)
+Bluetooth State      : Connected, Audio Paused / Silent
+WL-1 Window          : TDMA Off (PTA-only)
+Priority Mode        : Wi-Fi Wins Priority (Table 2)
+
+[Recommended] Shut down your laptop completely, wait 30 seconds, and power it back on
+              so the RTL8723DE hardware clears any stale stock firmware/PTA state.
+
+rtw88-8723de-coex-fix main  ? ❯ 
+
+:: [ PATCH INSTALLATION VERIFICATION ] ::
+
+rtw88-8723de-coex-fix main  ? ❯ ./install_v6.sh --verify
+==> Checking rtw88_core v6 status for kernel 7.3.8-4-omarchy...
+[OK] v6 installed and active
+Active core module : /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_core.ko
+Active chip driver : /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723de.ko
+
+==> Contents of /lib/modules/7.3.8-4-omarchy/updates/rtw88:
+-rw-r--r-- 1 root root 790K Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723cs.ko
+-rw-r--r-- 1 root root 800K Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723de.ko
+-rw-r--r-- 1 root root 1.8M Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723d.ko
+-rw-r--r-- 1 root root 790K Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723ds.ko
+-rw-r--r-- 1 root root 795K Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723du.ko
+-rw-r--r-- 1 root root 984K Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_8723x.ko
+-rw-r--r-- 1 root root  14M Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_core.ko
+-rw-r--r-- 1 root root 1.3M Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_pci.ko
+-rw-r--r-- 1 root root 1.2M Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_sdio.ko
+-rw-r--r-- 1 root root 1.2M Dec 20 03:42 /lib/modules/7.3.8-4-omarchy/updates/rtw88/rtw88_usb.ko
+Installed srcversion: AB30FCBA3CA5D1C9C946A5B
+Loaded srcversion   : AB30FCBA3CA5D1C9C946A5B
+
+==> Live Coexistence Status (Raw):
+[sudo] password for penguine: 
+[Tx Rate] =  MCS7     (0x13)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = conn-idle/ -52dBm/ 0/ 1
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 00 00 00 00 00 (case-0)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 2(2)/ 0x66555555/ 0x66555555/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+
+==> Human Summary:
+Wi-Fi Speed / Signal : 65.0 MBit/s MCS 7 (-47 dBm)
+Bluetooth State      : Connected, Audio Paused / Silent
+WL-1 Window          : TDMA Off (PTA-only)
+Priority Mode        : Wi-Fi Wins Priority (Table 2)
+
+rtw88-8723de-coex-fix main  ? ❯ 
+
+:: [ PATCH UN-INSTALLATION OUTPUT ] ::
+

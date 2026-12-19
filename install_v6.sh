@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export PATH="$PATH:/usr/sbin:/sbin"
 
 KVER="$(uname -r)"
-KFULL="$(echo "$KVER" | cut -d- -f1)"
+KFULL="$(echo "$KVER" | sed -E 's/[-+~].*$//')"
 KMAJOR="$(echo "$KVER" | cut -d. -f1,2)"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="/tmp/rtw88-coex-build"
@@ -257,16 +258,24 @@ do_verify() {
         c_rst='\033[0m'
     fi
     taint="$(cat /sys/module/rtw88_core/taint 2>/dev/null || true)"
-    if [[ "$mod_path" == *"/updates/rtw88_core.ko"* ]] && [[ -n "$installed_src" && "$installed_src" != "unknown" && "$installed_src" == "$loaded_src" ]]; then
+    if [[ "$mod_path" == *"/updates/"*"rtw88_core.ko"* ]] && [[ -n "$installed_src" && "$installed_src" != "unknown" && "$installed_src" == "$loaded_src" ]]; then
         printf "%b[OK] v6 installed and active%b\n" "$c_ok" "$c_rst"
-    elif [[ "$mod_path" == *"/updates/rtw88_core.ko"* ]] && [[ -d /sys/module/rtw88_core ]] && [[ "$taint" == *O* ]]; then
+    elif [[ "$mod_path" == *"/updates/"*"rtw88_core.ko"* ]] && [[ -d /sys/module/rtw88_core ]] && [[ "$taint" == *O* ]]; then
         printf "%b[OK] v6 installed and active%b (taint: %s)\n" "$c_ok" "$c_rst" "$taint"
     else
         printf "%b[WARN] stock module active or reload needed%b\n" "$c_warn" "$c_rst"
         rc=1
     fi
 
-    echo "Active module path : ${mod_path}"
+    local target_drv drv_path
+    target_drv="$(detect_rtw_driver)"
+    drv_path="$(modinfo -F filename "$target_drv" 2>/dev/null || echo 'not found')"
+    echo "Active core module : ${mod_path}"
+    echo "Active chip driver : ${drv_path}"
+
+    echo ""
+    echo "==> Contents of ${UPDATES_DIR}/rtw88:"
+    ls -lh "${UPDATES_DIR}/rtw88"/rtw88_{core,pci,usb,sdio,8723*}.ko 2>/dev/null || ls -lh "${UPDATES_DIR}/rtw88"
     if [[ -n "$installed_src" && "$installed_src" != "unknown" ]]; then
         echo "Installed srcversion: ${installed_src}"
         echo "Loaded srcversion   : ${loaded_src}"
@@ -285,7 +294,7 @@ do_verify() {
     profiles="$(echo "$raw_coex" | awk -F'= ' '/Profiles/ {print $2}' | cut -d'(' -f1 | tr -d ',' | xargs)"
     tdma_line="$(echo "$raw_coex" | awk -F'= ' '/^TDMA / {print $2}')"
     table_line="$(echo "$raw_coex" | awk -F'= ' '/Table\// {print $2}' | cut -d'/' -f1 | xargs)"
-    link_info="$(iw dev "$(iw dev | awk '/Interface/ {print $2; exit}')" link 2>/dev/null || true)"
+    link_info="$(command -v iw >/dev/null 2>&1 && iw dev "$(iw dev | awk '/Interface/ {print $2; exit}')" link 2>/dev/null || true)"
     rx_rate="$(echo "$link_info" | awk -F': ' '/rx bitrate/ {print $2}')"
     signal="$(echo "$link_info" | awk -F': ' '/signal/ {print $2}')"
 
@@ -335,9 +344,10 @@ do_verify() {
 case "${1:-}" in
     --install)
         apply_patch
-        make -C "$BUILD_DIR" M="$RTW_DIR" rtw88_core.ko -j"$(nproc)"
-        sudo mkdir -p "$UPDATES_DIR"
-        sudo cp "${RTW_DIR}/rtw88_core.ko" "${UPDATES_DIR}/"
+        make -C "$BUILD_DIR" M="$RTW_DIR" modules -j"$(nproc)"
+        sudo rm -rf "${UPDATES_DIR}/rtw88" "${UPDATES_DIR}"/rtw88_core.ko*
+        sudo mkdir -p "${UPDATES_DIR}/rtw88"
+        sudo cp "${RTW_DIR}"/rtw88*.ko "${UPDATES_DIR}/rtw88/"
         sudo depmod -a
         reload_modules
         sleep 2
@@ -347,7 +357,7 @@ case "${1:-}" in
         echo "              so the RTL8723DE hardware clears any stale stock firmware/PTA state."
         ;;
     --uninstall)
-        sudo rm -f "${UPDATES_DIR}/rtw88_core.ko"
+        sudo rm -rf "${UPDATES_DIR}/rtw88" "${UPDATES_DIR}"/rtw88_core.ko*
         sudo depmod -a
         reload_modules
         sleep 2
