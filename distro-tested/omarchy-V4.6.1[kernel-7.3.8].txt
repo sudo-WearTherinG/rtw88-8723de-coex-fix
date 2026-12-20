@@ -331,3 +331,32 @@ rtw88-8723de-coex-fix main  ? ❯
 
 :: [ PATCH UN-INSTALLATION OUTPUT ] ::
 
+rtw88-8723de-coex-fix main  ❯ ./install_v6.sh --uninstall
+==> Detected Realtek Wi-Fi driver: rtw88_8723de
+==> Reloading rtw88 modules...
+==> Checking rtw88_core v6 status for kernel 7.3.10-1-omarchy...
+[WARN] stock module active or reload needed
+Active core module : /lib/modules/7.3.10-1-omarchy/kernel/drivers/net/wireless/realtek/rtw88/rtw88_core.ko.zst
+Active chip driver : /lib/modules/7.3.10-1-omarchy/kernel/drivers/net/wireless/realtek/rtw88/rtw88_8723de.ko.zst
+
+==> Contents of /lib/modules/7.3.10-1-omarchy/updates/rtw88:
+ls: cannot access '/lib/modules/7.3.10-1-omarchy/updates/rtw88': No such file or directory
+Installed srcversion: CDD4DB03611C0FE62F0C7F3
+Loaded srcversion   : CDD4DB03611C0FE62F0C7F3
+
+==> Live Coexistence Status (Raw):
+[Tx Rate] =  CCK_1M   (0x0)
+[Rx Rate] =  CCK_1M   (0x0)
+BT status/ rssi/ retry/ pop              = non-conn/ -100dBm/ 0/ 0
+Profiles                                 =  (multi-link 0)
+TDMA                                     = 61 30 03 11 11 (case-3)
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 10(10)/ 0x66555555/ 0x6a5a5a5a/ 0xf0ffffff
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+
+==> Human Summary:
+Wi-Fi Speed / Signal : 65.0 MBit/s MCS 7 (-54 dBm)
+Bluetooth State      : Disconnected / Off
+WL-1 Window          : 48 ms beacon window (auto-ending BT + WL-2; HW Reg 0x30)
+Priority Mode        : Table 10(10)
+
+rtw88-8723de-coex-fix main  ❯ 
