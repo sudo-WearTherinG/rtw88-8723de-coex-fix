@@ -272,14 +272,14 @@ do_verify() {
     drv_path="$(modinfo -F filename "$target_drv" 2>/dev/null || echo 'not found')"
     echo "Active core module : ${mod_path}"
     echo "Active chip driver : ${drv_path}"
-
-    echo ""
-    echo "==> Contents of ${UPDATES_DIR}/rtw88:"
-    ls -lh "${UPDATES_DIR}/rtw88"/rtw88_{core,pci,usb,sdio,8723*}.ko 2>/dev/null || ls -lh "${UPDATES_DIR}/rtw88"
     if [[ -n "$installed_src" && "$installed_src" != "unknown" ]]; then
         echo "Installed srcversion: ${installed_src}"
         echo "Loaded srcversion   : ${loaded_src}"
     fi
+
+    echo ""
+    echo "==> Contents of ${UPDATES_DIR}/rtw88:"
+    ls -lh "${UPDATES_DIR}/rtw88"/rtw88_{core,pci,usb,sdio,8723*}.ko 2>/dev/null || ls -lh "${UPDATES_DIR}/rtw88"
 
     echo ""
     echo "==> Live Coexistence Status (Raw):"
