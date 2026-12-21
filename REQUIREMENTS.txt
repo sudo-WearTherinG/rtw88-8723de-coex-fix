@@ -12,6 +12,6 @@ Ubuntu / Debian:
 Fedora:
   sudo dnf install -y "kernel-devel-$(uname -r)" gcc make git patch unzip python3
 
-NOTE: Tested on Omarchy (7.3.6-17-omarchy), Debian 13 (6.12.122+deb13-amd64), and Fedora 45 (7.3.9-300.fc45.x86_64) with Secure Boot disabled.
-Note: On Debian and Fedora, stock kernels omit CONFIG_RTW88_DEBUGFS (coex_info), so --verify falls back to module taint (OE) instead of full TDMA/table details.
+NOTE: Tested on Omarchy (7.3.10-4-omarchy), Debian 13.8 (6.12.122+deb13-amd64), Fedora 45 (7.3.9-300.fc45.x86_64), Linux Mint 22.3 (7.0.0-44-generic), and Zorin OS 18.2 (7.0.0-44-generic) with Secure Boot disabled.
+Note: On Debian, Ubuntu/Mint/Zorin, and Fedora, stock kernels omit CONFIG_RTW88_DEBUGFS (coex_info), so --verify falls back to module taint (OE) instead of full TDMA/table details.
 Note: If Secure Boot is enabled on Ubuntu, Debian, or Fedora, disable Secure Boot or sign the modules in /lib/modules/$(uname -r)/updates/rtw88/.
