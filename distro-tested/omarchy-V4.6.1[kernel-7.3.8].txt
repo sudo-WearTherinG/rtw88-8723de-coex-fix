@@ -330,6 +330,7 @@ Priority Mode        : Wi-Fi Wins Priority (Table 2)
 rtw88-8723de-coex-fix main  ? ❯ 
 
 :: [ PATCH UN-INSTALLATION OUTPUT ] ::
+
 rtw88-8723de-coex-fix main ❯ ./install_v6.sh --uninstall
 [sudo] password for penguine: 
 ==> Detected Realtek Wi-Fi driver: rtw88_8723de
