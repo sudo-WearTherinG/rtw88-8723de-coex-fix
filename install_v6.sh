@@ -353,8 +353,13 @@ case "${1:-}" in
         sleep 2
         do_verify
         echo ""
-        echo "[Recommended] Shut down your laptop completely, wait 30 seconds, and power it back on"
-        echo "              so the RTL8723DE hardware clears any stale stock firmware/PTA state."
+        if [[ -t 1 ]]; then
+            printf '\033[1;31m[Recommended] Shut down your laptop completely, wait 30 seconds, and power it back on\n'
+            printf '              so the RTL8723DE hardware clears any stale stock firmware/PTA state.\033[0m\n'
+        else
+            echo "[Recommended] Shut down your laptop completely, wait 30 seconds, and power it back on"
+            echo "              so the RTL8723DE hardware clears any stale stock firmware/PTA state."
+        fi
         ;;
     --uninstall)
         sudo rm -rf "${UPDATES_DIR}/rtw88" "${UPDATES_DIR}"/rtw88_core.ko*
