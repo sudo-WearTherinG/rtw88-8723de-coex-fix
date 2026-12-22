@@ -2,7 +2,7 @@
 
 > **Release & Testing Status:** Hardware-verified across five Linux distributions (--install, --verify, and --uninstall logs archived in `distro-tested/`).
 >
-> <img src="https://cdn.simpleicons.org/omarchy" height="24" valign="middle"/> `Omarchy/Arch (7.3.10)` · <img src="https://cdn.simpleicons.org/debian/D70A53" height="24" valign="middle"/> `Debian 13.8 (6.12.122)` · <img src="https://cdn.simpleicons.org/fedora/51A2DA" height="24" valign="middle"/> `Fedora 45 (7.3.9)` · <img src="https://cdn.simpleicons.org/linuxmint/86BE43" height="24" valign="middle"/> `Mint 22.3 (7.0.0-44)` · <img src="https://cdn.simpleicons.org/zorin/15A6F0" height="24" valign="middle"/> `Zorin OS 18.2 (7.0.0-44)`
+> <img src="https://cdn.simpleicons.org/omarchy" height="24" valign="middle"/> `Omarchy/Arch` · <img src="https://cdn.simpleicons.org/debian/D70A53" height="24" valign="middle"/> `Debian 13.8` · <img src="https://cdn.simpleicons.org/fedora/51A2DA" height="24" valign="middle"/> `Fedora 45` · <img src="https://cdn.simpleicons.org/linuxmint/86BE43" height="24" valign="middle"/> `Mint 22.3` · <img src="https://cdn.simpleicons.org/zorin/15A6F0" height="24" valign="middle"/> `Zorin 18.2`
 >
 > **Maintainer Feedback (linux-wireless):** Realtek rtw88 coexistence maintainer DeanKu reviewed the `dump_btc-rtw88.sh` diagnostic captures from this investigation, identified an unpopulated Bluetooth channel-avoidance map (`AFH Map = 0/ 0/ 0/ ch-(1)`), and confirmed Realtek is planning an upstream fix.
 >
