@@ -1,5 +1,13 @@
 # Realtek RTL8723DE (`10ec:d723` / `0bda:b009`) 2.4 GHz Wi-Fi + Bluetooth Coexistence Analysis
 
+> **Release & Testing Status:** Hardware-verified across five Linux distributions (--install, --verify, and --uninstall logs archived in `distro-tested/`).
+>
+> <img src="https://cdn.simpleicons.org/omarchy" height="24" valign="middle"/> `Omarchy/Arch (7.3.10)` · <img src="https://cdn.simpleicons.org/debian/D70A53" height="24" valign="middle"/> `Debian 13.8 (6.12.122)` · <img src="https://cdn.simpleicons.org/fedora/51A2DA" height="24" valign="middle"/> `Fedora 45 (7.3.9)` · <img src="https://cdn.simpleicons.org/linuxmint/86BE43" height="24" valign="middle"/> `Mint 22.3 (7.0.0-44)` · <img src="https://cdn.simpleicons.org/zorin/15A6F0" height="24" valign="middle"/> `Zorin OS 18.2 (7.0.0-44)`
+>
+> **Maintainer Feedback (linux-wireless):** Realtek rtw88 coexistence maintainer DeanKu reviewed the `dump_btc-rtw88.sh` diagnostic captures from this investigation, identified an unpopulated Bluetooth channel-avoidance map (`AFH Map = 0/ 0/ 0/ ch-(1)`), and confirmed Realtek is planning an upstream fix.
+>
+> **Scope & Upstream Status:** This patch resolves 2.4 GHz single-antenna (1x1) Wi-Fi throughput starvation and A2DP audio stuttering via TDMA window tuning (`48 ms WL-1`), PS-Null buffering (`Table 14`), PTA-only idle mode (`Table 2`), and lifting the `0x20` AMPDU clamp. An initial [PATCH] and diagnostic logs were shared on linux-wireless while Realtek prepares the upstream AFH fix; this repository remains maintained as a working out-of-tree fix (v6) and is separate from the `btusb` warm-reboot patch.
+
 > [!NOTE]
 > **Web Documentation**  
 > [Interactive Analysis & Benchmarks](https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/index.html) · [Step-by-Step Manual Patch Guide](https://sudo-wearthering.github.io/rtw88-8723de-coex-fix/apply_yourself_guide.html)
