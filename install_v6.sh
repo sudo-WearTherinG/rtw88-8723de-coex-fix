@@ -354,10 +354,10 @@ case "${1:-}" in
         do_verify
         echo ""
         if [[ -t 1 ]]; then
-            printf '\033[1;31m[Recommended] Shut down your laptop completely, wait 30 seconds, and power it back on\n'
+            printf '\033[1;31m[Recommended] Shut down your laptop completely, wait 5 seconds, and power it back on\n'
             printf '              so the RTL8723DE hardware clears any stale stock firmware/PTA state.\033[0m\n'
         else
-            echo "[Recommended] Shut down your laptop completely, wait 30 seconds, and power it back on"
+            echo "[Recommended] Shut down your laptop completely, wait 5 seconds, and power it back on"
             echo "              so the RTL8723DE hardware clears any stale stock firmware/PTA state."
         fi
         ;;
